@@ -44,7 +44,7 @@ button.addInputListener( new FireListener( {
 | `activeElement` | `document.activeElement` at the time the event fired |
 | `currentTarget` | The Node the listener was attached to; `null` when the event is being fired directly on a `Pointer` rather than dispatched through the scene graph |
 | `target` | The leaf-most Node in `trail` — the actual Node that was hit |
-| `isPrimary` | `true` for touches, and for the mouse only when it's the primary (left) button |
+| `isPrimary` | `true` for every non-mouse pointer (touch, pen, PDOM), and for the mouse only when it's the primary (left) button |
 | `handled` / `aborted` | Set by `handle()`/`abort()`, see below |
 
 ## Methods

@@ -57,9 +57,9 @@ new PreferencesModel( providedOptions?: PreferencesModelOptions )
 | `visualOptions` | The "Visual" tab | `supportsProjectorMode`, `supportsInteractiveHighlights`, plus `customPreferences` |
 | `audioOptions` | The "Audio" tab | `supportsSound`, `supportsExtraSound`, `supportsVoicing`, `supportsCoreVoicing`, plus `customPreferences` (which can specify a `column: 'left' \| 'right'`) |
 | `inputOptions` | The "Input" tab | `supportsGestureControl`, plus `customPreferences` |
-| `localizationOptions` | The "Localization" tab | `supportsDynamicLocale`, `includeLocalePanel`, plus `customPreferences` |
+| `localizationOptions` | The "Localization" tab | `supportsDynamicLocale`, `includeLocalePanel` (default `true`), plus `customPreferences`; the tab also appears when more than one region-and-culture value is supported |
 
-Every one of these is optional — an untouched `new PreferencesModel()` supports nothing extra, and `Sim`'s Preferences button only appears at all if `shouldShowDialog()` (below) is `true`.
+Every one of these is optional. Unspecified `supports*` flags (other than `supportsProjectorMode`, which defaults to `false`) default to the matching `phet.chipper.queryParameters` value (i.e. the `init()` flags / query parameters), so an untouched `new PreferencesModel()` supports whatever those enable; and `Sim`'s Preferences button only appears at all if `shouldShowDialog()` (below) is `true`.
 
 ### Public API
 
@@ -76,6 +76,8 @@ Every one of these is optional — an untouched `new PreferencesModel()` support
 ```ts
 new PreferencesDialog( preferencesModel: PreferencesModel, providedOptions?: PreferencesDialogOptions )
 ```
+
+(`PreferencesDialogOptions` is `DialogOptions` with `tandem` required.)
 
 You won't call this yourself in ordinary sim code — it's what `Sim`'s `NavigationBarPreferencesButton` constructs internally, once, the first time a user opens Preferences. `PreferencesDialog` is a `Dialog` subclass (see `scenerystack/sim`'s `Dialog`/`Popupable` re-exports), and is never disposed once created (`isDisposable: false`) — subsequent opens reuse the same instance.
 

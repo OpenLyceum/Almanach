@@ -97,7 +97,7 @@ onReadyToLaunch( () => {
 } );
 ```
 
-Nothing about `introScreen`/`advancedScreen`'s own code changes — `createModel`/`createView` are still called lazily by `Sim`, only when each screen is actually selected, so adding a third screen doesn't add startup cost to the existing two.
+Nothing about `introScreen`/`advancedScreen`'s own code changes — `Sim.start()` calls every screen's `createModel`/`createView` once, in array order, during startup (behind the loading progress bar), so the new screen simply adds its own construction cost to launch without affecting the existing two.
 
 ## What to double-check afterward
 

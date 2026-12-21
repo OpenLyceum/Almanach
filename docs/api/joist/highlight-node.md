@@ -46,7 +46,7 @@ new HighlightNode( width: number, height: number, providedOptions?: HighlightNod
 | `fill` | `'white'` | The color at the gradient's center; `HighlightNode` derives a fully-transparent version of the same color for the gradient's top/bottom stops |
 | `highlightWidth` | `1` | The width (thickness) of each of the two vertical bars |
 
-`HighlightNode` also forces `pickable: false` (a highlight should never intercept input meant for the button it's decorating) and sets `children` internally — passing either as an option is redundant with what the constructor already does.
+`HighlightNode` also defaults `pickable: false` (a highlight should never intercept input meant for the button it's decorating), and sets `spacing` and `children` internally — passing either of those asserts.
 
 ::: tip `HighlightNode` is purely decorative — visibility is your responsibility
 `HighlightNode` doesn't listen to any pointer/focus state itself; it's a static pair of gradient rectangles. The Node that owns it (e.g. a navigation bar screen button) is responsible for toggling its `visible` property in response to hover/press/focus, typically via a [`PressListener`](/api/scenery/press-listener)'s `isHighlightedProperty`.

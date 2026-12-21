@@ -110,7 +110,7 @@ class MoleculePreviewScreenView extends ScreenView {
     this.moleculeThreeNode.layout();
   }
 
-  public step( dt: number ): void {
+  public override step( dt: number ): void {
     if ( this.model.rotationEnabledProperty.value ) {
       this.moleculeMesh.rotation.y += dt;
     }
@@ -137,7 +137,7 @@ A few things worth noticing:
 | No 2D scenery siblings need to share layout with the 3D content | The 3D viewport needs to sit inside a `VBox`/`HBox`/`Panel` with 2D Nodes |
 
 ::: tip Both paths share the same ThreeStage underneath
-Whichever Node you reach for, the actual three.js objects (`THREE.Scene`, `THREE.PerspectiveCamera`, `THREE.WebGLRenderer`) live on the same `ThreeStage` type — `.stage` is available on both `ThreeIsometricNode`/`MobiusScreenView.sceneNode` and `ThreeNode`. Anything documented on [ThreeStage](/api/mobius/scene-and-camera-setup) (projecting points, checking `isWebGLEnabled()`, disposing) works identically regardless of which hosting Node you chose.
+Whichever Node you reach for, the actual three.js objects (`THREE.Scene`, `THREE.PerspectiveCamera`, `THREE.WebGLRenderer`) live on the same `ThreeStage` type — `.stage` is available on both `ThreeIsometricNode`/`MobiusScreenView.sceneNode` and `ThreeNode`. Anything documented on [ThreeStage](/api/mobius/scene-and-camera-setup) (projecting points, disposing) works identically regardless of which hosting Node you chose.
 :::
 
 ## Where to go next

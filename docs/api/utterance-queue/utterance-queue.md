@@ -60,7 +60,7 @@ new UtteranceQueue<A extends Announcer>( announcer: A, providedOptions?: Utteran
 
 | Method | Description |
 | --- | --- |
-| `addToBack( utterance )` | Enqueues an `Utterance` (or raw `TAlertable` content, auto-wrapped). Removes any existing occurrence of the same `Utterance` instance first |
+| `addToBack( utterance, alert? )` | Enqueues an `Utterance` (or raw `TAlertable` content, auto-wrapped). Removes any existing occurrence of the same `Utterance` instance first. The optional `alert` (only with an `Utterance`) replaces its content first. Until the announcer has spoken once (`announcer.hasSpoken`), it calls `announceImmediately()` instead of queuing |
 | `announceImmediately( utterance )` | Bypasses queue ordering, subject to `priorityProperty`: if nothing is currently announcing, or this Utterance should cancel what is, it's moved to the front of the queue and announced synchronously (or left queued at the front if the announcer isn't ready yet); otherwise it is dropped without being queued at all. Needed for effects that must originate from a synchronous user gesture (browser speech-synthesis restrictions) |
 | `removeUtterance( utterance )` | Removes a specific `Utterance` from the queue (not gated by `enabled`) |
 | `hasUtterance( utterance )` | Whether the given `Utterance` is currently queued |

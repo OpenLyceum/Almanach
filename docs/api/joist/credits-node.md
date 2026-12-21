@@ -15,7 +15,7 @@ sourceRefs:
 
 # CreditsNode
 
-`CreditsNode` (from `scenerystack/joist`) is a `VBox` that renders a fixed, ordered set of credits fields — lead design, software development, team, contributors, quality assurance, graphic arts, sound design, and a final "thanks" note — as the content of the simulation's About dialog. `Sim`'s `credits` option (a `CreditsData` object) is what you actually populate; `CreditsNode` is what turns it into a laid-out `Node`, built automatically by joist's `AboutDialog` when credits are present.
+`CreditsNode` (from `scenerystack/joist`) is a `VBox` that renders a fixed, ordered set of credits fields — lead design, software development, team, contributors, quality assurance, graphic arts, sound design, and a final "thanks" note — as the content of the simulation's About dialog. `Sim`'s `credits` option (a `CreditsData` object) is what you actually populate; `CreditsNode` is what turns it into a laid-out `Node`, built automatically by joist's `AboutDialog` when the brand is `phet` or `phet-io` (other brands show no credits section).
 
 ```ts
 import { Sim, onReadyToLaunch } from 'scenerystack/sim';
@@ -51,7 +51,7 @@ Every field is an optional string; a field only renders a line if it's provided 
 | `qualityAssurance` | "Quality Assurance: ..." |
 | `graphicArts` | "Graphic Arts: ..." |
 | `soundDesign` | "Sound Design: ..." |
-| `thanks` | Rendered last, under its own "Thanks!" heading, with extra spacing above it if any other field was present |
+| `thanks` | Rendered last, under its own "Thanks!" heading, with extra spacing (a 13px `VStrut`) above it |
 
 ## Constructor
 
@@ -59,7 +59,7 @@ Every field is an optional string; a field only renders a line if it's provided 
 new CreditsNode( credits: CreditsData, options: CreditsNodeOptions )
 ```
 
-Unlike most Node subclasses, `options` here is not optional — `AboutDialog` always passes at least a `tandem`.
+Unlike most Node subclasses, `options` here is not optional — `AboutDialog` always passes `titleFont`, `textFont`, and `maxWidth`.
 
 ## Options
 

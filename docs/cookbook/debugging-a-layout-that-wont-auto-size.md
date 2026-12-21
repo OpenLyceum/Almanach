@@ -55,7 +55,7 @@ class StretchyBar extends Sizable( Node ) {
   public constructor() {
     super();
     this.addChild( this.background );
-    this.mutate( { minimumWidth: 20 } ); // set AFTER super(), not in super()'s options
+    this.minimumWidth = 20; // set AFTER super(), not in super()'s options
     this.preferredWidthProperty.link( preferredWidth => {
       this.background.rectWidth = preferredWidth ?? this.minimumWidth ?? 0;
     } );

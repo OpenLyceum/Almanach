@@ -42,7 +42,7 @@ const row = new FlowBox( {
 | --- | --- |
 | `orientation` | `'horizontal'` or `'vertical'` — which axis children flow along |
 | `spacing` | Gap between adjacent children |
-| `align` | Cross-axis alignment: `'start'` / `'center'` / `'end'` / `'stretch'`, etc. |
+| `align` | Cross-axis alignment: `'top'`/`'bottom'` (horizontal flow) or `'left'`/`'right'` (vertical flow), plus `'center'` (default) and `'origin'`; stretching is the separate `stretch` option |
 | `justify` | Main-axis distribution: `'left'`/`'top'`, `'center'`, `'right'`/`'bottom'`, `'spaceBetween'`, `'spaceAround'`, `'spaceEvenly'` |
 | `wrap` | Whether children wrap to a new line when they overflow the preferred size |
 | `stretch` | Whether children stretch to fill the cross-axis by default |

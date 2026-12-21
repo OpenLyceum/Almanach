@@ -65,9 +65,9 @@ class TimeSpeed extends EnumerationValue {
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `radius` | Half the height of a rendered label `Text` | Radius of each Aqua radio button circle, computed so buttons visually match the label text size unless overridden |
+| `radioButtonOptions.radius` | Half the height of a rendered label `Text` | Radius of each Aqua radio button circle, computed so buttons visually match the label text size unless overridden. (A top-level `radius` option is also declared in `TimeSpeedRadioButtonGroupOptions`, but the constructor never reads it — set `radioButtonOptions.radius` instead.) |
 | `labelOptions` | `{ font: new PhetFont( 14 ), maxWidth: 130 }` | Options for each speed's `Text` label |
-| `spacing` | `9` | Vertical spacing between radio button rows (inherited from `VerticalAquaRadioButtonGroup`) |
+| `spacing` | `9` | Vertical spacing between radio button rows (a `VerticalAquaRadioButtonGroup` option, defaulted here) |
 
 ::: tip The label-to-`TimeSpeed` mapping is fixed
 `TimeSpeedRadioButtonGroup` builds its items from an internal map of `TimeSpeed` to a localized string and PhET-iO tandem name — there's no option to relabel or reorder an individual speed's text. If you need custom labels, build your own `VerticalAquaRadioButtonGroup<TimeSpeed>` directly instead.

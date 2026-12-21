@@ -53,7 +53,7 @@ If you already have a bundler-based project and just want the library:
 npm install scenerystack
 ```
 
-Then import from the subpath for whichever library you need — `scenerystack` is not meant to be imported from its bare package root:
+Then import from the subpath for whichever library you need — that is the convention, rather than importing from the bare `scenerystack` package root:
 
 ```ts
 import { Node, Text } from 'scenerystack/scenery';
@@ -61,7 +61,7 @@ import { Property } from 'scenerystack/axon';
 ```
 
 ::: tip Import from subpaths, not the package root
-Every SceneryStack library — `axon`, `dot`, `kite`, `scenery`, `sun`, `scenery-phet`, `joist`, `sim`, `tandem`, `phetcommon`, and others — is its own subpath export (`scenerystack/<library>`). There is no flat `scenerystack` import; see [What is SceneryStack?](/getting-started/what-is-scenerystack) for the full library table.
+Every SceneryStack library — `axon`, `dot`, `kite`, `scenery`, `sun`, `scenery-phet`, `joist`, `sim`, `tandem`, `phetcommon`, and others — is its own subpath export (`scenerystack/<library>`). The bare `scenerystack` root does re-export most libraries, but not `sim` (`Sim`/`Screen`/`ScreenView`), so stick to subpaths; see [What is SceneryStack?](/getting-started/what-is-scenerystack) for the full library table.
 :::
 
 ## Where to go next

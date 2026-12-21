@@ -45,7 +45,8 @@ Other factory methods:
 | `createOffsetScaleMapping( offset, scale )` | Translate + uniform scale, no y inversion |
 | `createSinglePointScaleMapping( modelPoint, viewPoint, scale )` | Like the inverted-y version, but y-down in the model too |
 | `createSinglePointScaleInvertedYMapping( modelPoint, viewPoint, scale )` | The standard choice for physics (y-up model) |
-| `createRectangleMapping( modelBounds, viewBounds )` | Fit a model rectangle onto a view rectangle |
+| `createOffsetXYScaleMapping( offset, xScale, yScale )` / `createSinglePointXYScaleMapping( modelPoint, viewPoint, xScale, yScale )` | Same as the uniform versions, with separate x and y scales (pass a negative `yScale` to invert y) |
+| `createRectangleMapping( modelBounds, viewBounds )` | Map a model rectangle exactly onto a view rectangle (independent x and y scales, so the aspect ratio is not preserved unless the rectangles match) |
 | `createRectangleInvertedYMapping( modelBounds, viewBounds )` | Same, with y inversion |
 
 ## Converting values
@@ -71,6 +72,8 @@ const viewShape = modelViewTransform.modelToViewShape( orbitShape );
 ## Typical wiring in a view component
 
 ```ts
+import { Circle } from 'scenerystack/scenery';
+
 class BodyNode extends Circle {
   public constructor( body: Body, modelViewTransform: ModelViewTransform2 ) {
     super( modelViewTransform.modelToViewDeltaX( body.radius ), { fill: 'teal' } );

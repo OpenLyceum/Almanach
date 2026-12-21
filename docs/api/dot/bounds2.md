@@ -21,7 +21,7 @@ sourceRefs:
 `Bounds2` (from `scenerystack/dot`) is an axis-aligned bounding box, stored as `minX`/`minY`/`maxX`/`maxY` (not `x`/`y`/`width`/`height`, though those are available as convenience getters). It's used constantly for layout bounds, drag bounds, hit-testing, and `Node.bounds`/`localBounds`.
 
 ```ts
-import { Bounds2 } from 'scenerystack/dot';
+import { Bounds2, Vector2 } from 'scenerystack/dot';
 
 const dragBounds = new Bounds2( 0, 0, 768, 504 );
 
@@ -78,7 +78,7 @@ Like the vector types, most operations come in an immutable form (new `Bounds2`)
 Queries: `containsCoordinates( x, y )`, `containsPoint( point )`, `containsBounds( bounds )`, `intersectsBounds( bounds )`, `closestPointTo( point )`, `getConstrainedPoint( point )` (clamp a point into the bounds), `equals`/`equalsEpsilon`, and `toString()`.
 
 ::: warning `Bounds2.NOTHING` and `Bounds2.EVERYTHING` are frozen
-Both constants throw if you call a mutating method (`setMinMax`, `dilate`, `transform`, ...) on them directly — they exist purely as identity elements for `union`/`intersection` chains. Start an accumulation with `Bounds2.NOTHING.copy()` (or just `Bounds2.NOTHING.union(...)`, which returns a fresh instance) rather than mutating the shared constant.
+When assertions are enabled, both constants throw if you call a mutating method (`setMinMax`, `dilate`, `transform`, ...) on them directly — they exist purely as identity elements for `union`/`intersection` chains. Start an accumulation with `Bounds2.NOTHING.copy()` (or just `Bounds2.NOTHING.union(...)`, which returns a fresh instance) rather than mutating the shared constant.
 :::
 
 ## Related

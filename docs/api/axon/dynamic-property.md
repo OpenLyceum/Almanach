@@ -55,7 +55,7 @@ new DynamicProperty( valuePropertyProperty, providedOptions? )
 | `defaultValue` | `null` | The `InnerValueType` used (before `map`) when `valuePropertyProperty.value` is `null` |
 | `map` | identity | Maps the inner Property's value to `ThisValueType` — lets `DynamicProperty` change type, not just source |
 | `inverseMap` | identity | Required alongside `map` only if `bidirectional: true` and the mapping isn't its own inverse |
-| `bidirectional` | `false` | If `true`, setting `dynamicProperty.value` writes back through `inverseMap` into the currently-active inner Property, instead of throwing |
+| `bidirectional` | `false` | If `true`, setting `dynamicProperty.value` writes back through `inverseMap` into the currently-active inner Property (otherwise `set` asserts) |
 
 ```ts
 // Bidirectional example, plus a map that changes the exposed type

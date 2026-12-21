@@ -61,6 +61,8 @@ Clicking the title bar (or its expand/collapse button) toggles `isControlsExpand
 Because `isControlsExpandedProperty` is supplied externally (rather than using `expandedDefaultValue`), it needs to be reset explicitly alongside the model's own Properties — `AccordionBox.reset()` is a no-op for externally-supplied Properties:
 
 ```ts
+import { ResetAllButton } from 'scenerystack/scenery-phet';
+
 class MyScreenModel {
   public reset(): void {
     gravityEnabledProperty.reset();
@@ -69,7 +71,7 @@ class MyScreenModel {
 }
 
 // in the ResetAllButton's listener (see The Reset-All Pattern):
-resetAllButton = new ResetAllButton( {
+const resetAllButton = new ResetAllButton( {
   listener: () => {
     model.reset();
     isControlsExpandedProperty.reset(); // view-owned, but still reset with everything else

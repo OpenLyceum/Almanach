@@ -48,7 +48,7 @@ All of these filters live under `scenerystack/scenery`. Most take a single `amou
 | `Saturate` | `new Saturate( amount )` | `0` = fully desaturated (grayscale), `1` = normal, greater = over-saturated. Non-negative, required |
 | `HueRotate` | `new HueRotate( amount )` | Hue rotation **in radians** (converted to degrees internally for the CSS string). Non-negative, required |
 
-`Brightness` and `Grayscale` each expose a convenience static: `Brightness.BLACKEN` (`new Brightness( 0 )`) and `Grayscale.FULL` (`new Grayscale( 1 )`); `Contrast.GRAY` (`new Contrast( 0 )`) similarly turns content flat gray.
+Several expose a convenience static: `Brightness.BLACKEN` (`new Brightness( 0 )`), `Grayscale.FULL` (`new Grayscale( 1 )`), `Invert.FULL` (`new Invert( 1 )`) and `Sepia.FULL` (`new Sepia( 1 )`); `Contrast.GRAY` (`new Contrast( 0 )`) similarly turns content flat gray.
 
 ## `ColorMatrixFilter`
 

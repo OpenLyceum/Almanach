@@ -83,5 +83,5 @@ As with plain `ComboBox`, `listParent` needs to be added to the scene graph as a
 | `align` | `'right'` | Inherited from `ComboBoxOptions` — right-aligned suits numeric content better than `ComboBox`'s usual default |
 
 ::: tip Each item's `NumberDisplay` is capped to its initial size
-`ComboBoxDisplay` sets `maxWidth`/`maxHeight` on each item's `NumberDisplay` to its size at construction time, so a value growing wider later (more digits, a longer unit string) gets clipped rather than resizing the dropdown. Pick a `range` (and `decimalPlaces`, if you override `numberDisplayOptions`) generous enough to cover every value the item will ever show.
+`ComboBoxDisplay` sets `maxWidth`/`maxHeight` on each item's `NumberDisplay` to its size at construction time, so a value growing wider later (more digits, a longer unit string) gets scaled down to fit (that's what `maxWidth`/`maxHeight` do) rather than resizing the dropdown. Pick a `range` (and `decimalPlaces`, if you override `numberDisplayOptions`) generous enough to cover every value the item will ever show.
 :::

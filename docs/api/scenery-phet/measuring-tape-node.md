@@ -23,6 +23,7 @@ sourceRefs:
 ```ts
 import { MeasuringTapeNode } from 'scenerystack/scenery-phet';
 import { Property } from 'scenerystack/axon';
+import { Vector2 } from 'scenerystack/dot';
 ```
 
 ## A minimal example
@@ -39,7 +40,7 @@ measuringTapeNode.basePositionProperty.value = new Vector2( 0, 0 );
 measuringTapeNode.tipPositionProperty.value = new Vector2( 1, 0 );
 ```
 
-The `multiplier` in `unitsProperty`'s value converts the internal model-coordinate distance into display units before formatting the readout — a `multiplier: 100` reading of `0.5` model units displays as `50 cm`.
+The `multiplier` in `unitsProperty`'s value converts the internal model-coordinate distance into display units before formatting the readout — a `multiplier: 100` reading of `0.5` model units displays as `50.0 cm` with the default `significantFigures: 1`.
 
 ## Constructor
 
@@ -61,7 +62,7 @@ where `MeasuringTapeUnits = { name: string; multiplier: number }`.
 | `hasValue` | `true` | Set `false` to hide the text readout entirely (useful when building an icon) |
 | `dragBounds` | `Bounds2.EVERYTHING` | Model-coordinate bounds constraining the base (and, if `isTipDragBounded`, the tip) |
 | `modelViewTransform` | identity | Must have equal x/y scale factors — asserted at construction |
-| `significantFigures` | `1` | Digits shown in the distance readout |
+| `significantFigures` | `1` | Despite the name, passed to `toFixed`, so it is the number of **decimal places** shown in the distance readout |
 | `isTipDragBounded` | `true` | Whether the tip is also constrained to `dragBounds`, or free to roam anywhere |
 | `interactive` | `true` | Set `false` to disable the built-in drag/keyboard-drag listeners, e.g. when using `MeasuringTapeNode.createIcon()` |
 | `baseScale` | `0.8` | Scales the base image, and with it the crosshair/text layout that's positioned relative to it |

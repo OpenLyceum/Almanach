@@ -49,7 +49,7 @@ new HomeScreen(
 )
 ```
 
-Constructed once by `Sim` during startup, when `allSimScreens.length > 1`; not intended to be called from simulation code.
+Constructed once by `Sim` during startup (via `selectScreens`), when more than one screen is selected for the run and `?homeScreen=false` isn't set; not intended to be called from simulation code.
 
 ## Behavior worth knowing
 
@@ -58,7 +58,7 @@ Constructed once by `Sim` during startup, when `allSimScreens.length > 1`; not i
 | `sim.screens` vs `sim.simScreens` | `sim.screens` includes the auto-created `HomeScreen` first (when one exists); `sim.simScreens` excludes it — use `simScreens` when iterating "the sim's actual content screens" |
 | `BACKGROUND_COLOR` (static) | Black — also what [`NavigationBar`](/api/joist/navigation-bar)'s fill matches while the home screen is selected, so the bar blends in rather than reading as a separate strip |
 | `name` | Defaults to a localized "Home" label; not usually overridden |
-| Icon buttons | Each button is built from the corresponding screen's `homeScreenIcon` (a [`ScreenIcon`](/api/joist/screen-icon)) and `name`; clicking one sets `sim.selectedScreenProperty` to that screen |
+| Icon buttons | Each button is built from the corresponding screen's `homeScreenIcon` (a [`ScreenIcon`](/api/joist/screen-icon)) and `name`; clicking an unselected button only selects (enlarges) it, and clicking the already-selected button sets `sim.selectedScreenProperty` to that screen |
 | `instrumentNameProperty` | `false` by default for `HomeScreen` (unlike ordinary screens) — its name isn't independently PhET-iO instrumented |
 
 ## Related

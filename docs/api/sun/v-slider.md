@@ -44,6 +44,8 @@ As with `HSlider`, dragging the thumb (now vertically) or clicking the track set
 Tick marks work identically to `HSlider` — `addMajorTick`/`addMinorTick` place ticks perpendicular to the (now vertical) track:
 
 ```ts
+import { Text } from 'scenerystack/scenery';
+
 volumeSlider.addMajorTick( 0, new Text( '0%' ) );
 volumeSlider.addMajorTick( 100, new Text( '100%' ) );
 ```

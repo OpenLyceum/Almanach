@@ -42,7 +42,7 @@ const carousel = new Carousel( items, {
 ```
 
 ::: tip In practice, configure it through `Carousel`'s `buttonOptions`
-The snippet above imports `CarouselButton` only conceptually — you rarely instantiate it yourself. `Carousel` creates two internally (previous/next), passing your `buttonOptions` through to both while filling in `arrowDirection` itself based on `orientation`.
+The snippet above never constructs a `CarouselButton` itself — you rarely instantiate it yourself. `Carousel` creates two internally (previous/next), passing your `buttonOptions` through to both while filling in `arrowDirection` itself based on `orientation`.
 :::
 
 <SceneryDemo demo="carousel-button" />

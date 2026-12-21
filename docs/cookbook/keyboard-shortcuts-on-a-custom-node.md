@@ -16,7 +16,7 @@ sourceRefs:
 
 # Keyboard Shortcuts on a Custom Node
 
-**Task:** a custom `Node` you've built (a selectable item, a rotatable dial) needs a keyboard shortcut beyond simple activation or dragging — deleting the item with <kbd>Delete</kbd>, rotating it a fixed step with <kbd>[</kbd>/<kbd>]</kbd>, and so on.
+**Task:** a custom `Node` you've built (a selectable item, a rotatable dial) needs a keyboard shortcut beyond simple activation or dragging — deleting the item with <kbd>Delete</kbd>, rotating it a fixed step with <kbd>←</kbd>/<kbd>→</kbd>, and so on.
 
 [`KeyboardListener`](/api/scenery/keyboard-listener) (from `scenerystack/scenery`) is the general-purpose tool for this: declare the key combination(s) as strings, attach it via `addInputListener`, and the Node must be focusable (`tagName`/`focusable`) so it participates in the [Parallel DOM](/accessibility/pdom) at all — the listener only fires while its target (or a descendant) has focus.
 
@@ -52,9 +52,9 @@ class RotatableDial extends Node {
     const ROTATE_STEP = Math.PI / 12; // 15 degrees
 
     this.addInputListener( new KeyboardListener( {
-      keys: [ '[', ']' ],
+      keys: [ 'arrowLeft', 'arrowRight' ],
       fire: ( event, keysPressed ) => {
-        const direction = keysPressed === ']' ? 1 : -1;
+        const direction = keysPressed === 'arrowRight' ? 1 : -1;
         this.angleProperty.value += direction * ROTATE_STEP;
       },
       fireOnHold: true // holding the key keeps rotating, not just one step per press
@@ -63,7 +63,7 @@ class RotatableDial extends Node {
 }
 ```
 
-Pressing <kbd>[</kbd>/<kbd>]</kbd> while `RotatableDial` (or a descendant) has focus rotates `angleProperty` by a fixed step each time; `fireOnHold: true` lets holding the key repeat the rotation instead of requiring separate presses.
+Pressing <kbd>←</kbd>/<kbd>→</kbd> while `RotatableDial` (or a descendant) has focus rotates `angleProperty` by a fixed step each time; `fireOnHold: true` lets holding the key repeat the rotation instead of requiring separate presses.
 
 ## A delete/remove shortcut
 
@@ -80,13 +80,13 @@ selectedItemNode.addInputListener( new KeyboardListener( {
 
 ## Handling a modifier variant of the same key
 
-If the same key should do something different when a modifier is held (a larger step with <kbd>Shift</kbd>+<kbd>]</kbd>), list both combinations and branch on `keysPressed`:
+If the same key should do something different when a modifier is held (a larger step with <kbd>Shift</kbd>+<kbd>→</kbd>), list both combinations and branch on `keysPressed`:
 
 ```ts
 this.addInputListener( new KeyboardListener( {
-  keys: [ ']', 'shift+]' ],
+  keys: [ 'arrowRight', 'shift+arrowRight' ],
   fire: ( event, keysPressed ) => {
-    const step = keysPressed === 'shift+]' ? ROTATE_STEP * 4 : ROTATE_STEP;
+    const step = keysPressed === 'shift+arrowRight' ? ROTATE_STEP * 4 : ROTATE_STEP;
     this.angleProperty.value += step;
   }
 } ) );
@@ -96,7 +96,7 @@ this.addInputListener( new KeyboardListener( {
 
 | Option | Effect |
 | --- | --- |
-| `keys` | Array of key combination strings this listener responds to |
+| `keys` | Array of key combination strings this listener responds to; each key must be one of scenery's named keys (letters, digits, `arrowLeft`, `delete`, `minus`, …) — punctuation such as `[`/`]` is not supported |
 | `fire` | `( event, keysPressed, listener ) => void`, called when a combination fires; `keysPressed` says which one |
 | `fireOnHold` | Whether holding the combination repeats `fire` (default `false`) |
 
@@ -105,5 +105,5 @@ A hotkey with no visible affordance is easy for a keyboard user to never find. R
 :::
 
 ::: warning A hotkey with no matching pointer/PDOM-visible affordance is only half the interaction
-Adding `[`/`]` rotation via `KeyboardListener` doesn't by itself give a mouse/touch user any way to rotate the dial — make sure an equivalent pointer interaction exists too (e.g. a `DragListener` on the dial itself), the same "every interaction needs both an input modality and its accessible equivalent" principle covered in [Alternative Input Overview](/accessibility/alternative-input-overview).
+Adding arrow-key rotation via `KeyboardListener` doesn't by itself give a mouse/touch user any way to rotate the dial — make sure an equivalent pointer interaction exists too (e.g. a `DragListener` on the dial itself), the same "every interaction needs both an input modality and its accessible equivalent" principle covered in [Alternative Input Overview](/accessibility/alternative-input-overview).
 :::

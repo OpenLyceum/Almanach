@@ -61,11 +61,12 @@ const MySimConstants = {
 
 // Usage
 import { combineOptions } from 'scenerystack/phet-core';
+import type { PanelOptions } from 'scenerystack/sun';
 
 const controlPanel = new Panel( controlsVBox, MySimConstants.PANEL_OPTIONS );
 
 const wideControlPanel = new Panel( otherControlsVBox,
-  combineOptions( {}, MySimConstants.PANEL_OPTIONS, { minWidth: 220 } )
+  combineOptions<PanelOptions>( {}, MySimConstants.PANEL_OPTIONS, { minWidth: 220 } )
 );
 ```
 

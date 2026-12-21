@@ -45,7 +45,7 @@ The typical lifecycle is: build a root `Node`, construct a `Display` around it, 
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `width` / `height` | `640` / `480` | Initial size of the Display's DOM element |
+| `width` / `height` | `640` / `480` (or the `container`'s `clientWidth`/`clientHeight`, if provided) | Initial size of the Display's DOM element |
 | `backgroundColor` | `null` | A CSS color string or `Color` applied to the root DOM element |
 | `allowCSSHacks` | `true` | Applies CSS (disables text selection, touch callouts, drag) that makes the element behave like an interactive app surface rather than a document |
 | `allowSceneOverflow` | `false` | When `false`, content outside the Display's bounds is clipped |

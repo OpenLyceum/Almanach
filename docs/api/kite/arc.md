@@ -35,7 +35,7 @@ const shape = new Shape().arc( 0, 0, 50, 0, Math.PI, false );
 ```
 
 ::: tip Angles are in radians, and `anticlockwise` follows the Canvas 2D convention
-`startAngle`/`endAngle` are radians, not degrees, and `anticlockwise` matches the [HTML Canvas `arc()`](http://www.w3.org/TR/2dcontext/#dom-context-2d-arc) parameter of the same name — it's easy to get a swept direction backwards by assuming it means "counterclockwise in screen space," when scenery's y-axis points down, so `anticlockwise: true` sweeps what looks like *clockwise* on screen. If an arc looks like it's going the wrong way, flip this flag before touching the angles.
+`startAngle`/`endAngle` are radians, not degrees, and `anticlockwise` matches the [HTML Canvas `arc()`](http://www.w3.org/TR/2dcontext/#dom-context-2d-arc) parameter of the same name — because the y-axis points down, increasing angles already run *clockwise* on screen, and `anticlockwise: true` sweeps the other way (visually counterclockwise), exactly as Canvas does (`writeToContext()` passes the flag straight to `context.arc()`). If an arc looks like it's going the wrong way, flip this flag before touching the angles.
 :::
 
 ## Constructor
@@ -44,7 +44,7 @@ const shape = new Shape().arc( 0, 0, 50, 0, Math.PI, false );
 new Arc( center: Vector2, radius: number, startAngle: number, endAngle: number, anticlockwise: boolean )
 ```
 
-If `startAngle`/`endAngle` differ by (approximately) a full turn, the `Arc` represents a complete circle rather than a partial arc — see `isFullPerimeter` below.
+If `startAngle`/`endAngle` differ by at least a full turn (`2π`) in the swept direction, the `Arc` represents a complete circle rather than a partial arc — see `isFullPerimeter` below.
 
 ## Public API
 
@@ -54,8 +54,8 @@ If `startAngle`/`endAngle` differ by (approximately) a full turn, the `Arc` repr
 | `start` / `end` | The endpoint `Vector2`s, derived from `center` + `radius` at `startAngle`/`endAngle` |
 | `startTangent` / `endTangent` | Normalized tangent direction at each endpoint |
 | `actualEndAngle` | `endAngle` remapped relative to `startAngle` so it always represents the actual angular sweep direction |
-| `angleDifference` | The signed angular sweep of the arc, accounting for `anticlockwise` |
-| `isFullPerimeter` | `true` if the arc is (approximately) a complete circle rather than a partial sweep |
+| `angleDifference` | The angular sweep of the arc in the direction given by `anticlockwise`; always `>= 0` (and can exceed `2π`) |
+| `isFullPerimeter` | `true` if the arc sweeps at least `2π` in its direction (a complete circle) rather than a partial sweep |
 | `bounds` | The tight `Bounds2` around the swept arc (not the full circle, unless `isFullPerimeter`) |
 | `positionAtAngle( angle )` / `tangentAtAngle( angle )` | Position/tangent at a raw angle, rather than a parametric `t` |
 | `transformed( matrix )` | Returns `Arc \| EllipticalArc` — a uniform-scale/rotation transform stays a circular `Arc`, but a non-uniform scale turns it into an [`EllipticalArc`](/api/kite/elliptical-arc), since circles don't stay circular under non-uniform scaling |

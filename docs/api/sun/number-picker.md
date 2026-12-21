@@ -63,7 +63,7 @@ As with `NumberSpinner`, the range argument is a `TReadOnlyProperty<Range>` (not
 | Method | Effect |
 | --- | --- |
 | `setArrowsVisible( visible )` | Shows/hides both arrows, interrupting any in-progress press when hidden |
-| `NumberPicker.createIcon( value, options? )` | Static — builds a non-interactive `NumberPicker` instance for use as an icon, with `pickable: false` and removed from the PDOM by default |
+| `NumberPicker.createIcon( value, options? )` | Static — builds a non-interactive `NumberPicker` instance for use as an icon, with `pickable: false` by default and always removed from the PDOM |
 
 ::: tip Arrows disable themselves automatically at the range's edges — same as NumberSpinner
 `NumberPicker` derives `incrementEnabledProperty`/`decrementEnabledProperty` from `incrementEnabledFunction`/`decrementEnabledFunction` and keeps each arrow's `pickable` state (and its keyboard equivalent) in sync automatically. If you need non-default enabling logic — e.g. disabling early before the true range boundary — override these two functions rather than trying to intercept `onInput`.

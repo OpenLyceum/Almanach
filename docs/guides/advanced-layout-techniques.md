@@ -51,7 +51,7 @@ const legend = new VBox( {
 
 Each inner `HBox` reports its own computed bounds up to the outer `VBox` exactly as any other child would — the outer container has no idea it's laying out other layout containers rather than leaf Nodes. This is the main tool for building anything more structured than "one row" or "one column": decompose the screen into the smallest one-axis pieces, then compose them.
 
-The one thing to watch when nesting is that both levels are trying to manage size. If an inner `HBox` has `stretch: true` children but the outer `VBox` never gives it a `preferredWidth` to stretch into (because, say, the outer container's own `align` is `'left'` rather than `'stretch'`), the inner stretch option silently has nothing to do. Match `align`/`stretch` intentionally through the nesting rather than copying it reflexively at every level.
+The one thing to watch when nesting is that both levels are trying to manage size. If an inner `HBox` has `grow`/`stretch` children but the outer `VBox` never gives it a `preferredWidth` to expand into (because, say, the outer container doesn't set `stretch: true` for it, so it just gets `align: 'left'` at its natural width), the inner options silently have nothing to do. Match `align`/`stretch` intentionally through the nesting rather than copying it reflexively at every level.
 
 ## ManualConstraint: escaping to imperative positioning without losing reactivity
 
@@ -78,7 +78,8 @@ The first argument is the common ancestor Node whose coordinate frame the constr
 `AlignBox` (covered briefly in [Scenery Layout](/guides/scenery-layout)) wraps one child and reserves alignment space for it — but the interesting behavior shows up when several `AlignBox`es share one `AlignGroup`. Every box in the group reports the same size to whatever lays *it* out: the largest content among them, recomputed as any member's content changes. This is exactly the case where a set of sibling panels (say, one per element in a periodic-table-style grid, or one per row of a settings panel) need to occupy equal-sized cells even though their actual content — a short label versus a long one — doesn't.
 
 ```ts
-import { AlignGroup, AlignBox, HBox, Text, Panel } from 'scenerystack/scenery';
+import { AlignGroup, AlignBox, HBox, Text } from 'scenerystack/scenery';
+import { Panel } from 'scenerystack/sun';
 
 const group = new AlignGroup( { matchHorizontal: true, matchVertical: true } );
 

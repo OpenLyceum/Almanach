@@ -122,7 +122,7 @@ function createPanelContent( model: PanelModel ) {
 
 ## Explicit focus order
 
-Scene-graph order determines *paint* order, which is not always the order a keyboard user should traverse controls in — set `pdomOrder` on the `ScreenView` (or any ancestor `Node`) to make the two independent, as described in [The Parallel DOM](/accessibility/pdom):
+Scene-graph order determines *paint* order, which is not always the order a keyboard user should traverse controls in — set `pdomOrder` to make the two independent, as described in [The Parallel DOM](/accessibility/pdom). On a `ScreenView`, set it on the protected `pdomPlayAreaNode`/`pdomControlAreaNode` — setting `pdomOrder` on the `ScreenView` itself throws:
 
 ```ts
 import { ScreenView, type ScreenViewOptions } from 'scenerystack/sim';
@@ -137,13 +137,13 @@ class PanelScreenView extends ScreenView {
 
     // speedSlider, gravityCheckbox, etc. would need to be exposed from createPanelContent
     // to be listed here explicitly; omitted controls simply follow in scene-graph order.
-    this.pdomOrder = [ panel ];
+    this.pdomControlAreaNode.pdomOrder = [ panel ];
   }
 }
 ```
 
 ::: tip Every control needs BOTH a visible label and an `accessibleName`
-`sun` components render a visible label (the `Text` you pass as `content`, or an adjacent `Text`) and expose an `accessibleName` to the PDOM — but these are two different things, set two different ways. `Checkbox` infers `accessibleName` from a `Text`/string-backed `content` automatically; `HSlider` and `RectangularRadioButtonGroup` do not derive their own name from anything visual and need `accessibleName` set explicitly, or a screen reader announces nothing useful when the control receives focus.
+`sun` components render a visible label (the `Text` you pass as `content`, or an adjacent `Text`) and expose an `accessibleName` to the PDOM — but these are two different things, set two different ways. `Checkbox` infers `accessibleName` from a `Text`/string-backed `content` automatically; `HSlider` and `RectangularRadioButtonGroup` do not derive their own name from anything visual (the group's individual radio buttons do infer theirs from each item's `Text`, but the group as a whole does not) and need `accessibleName` set explicitly, or a screen reader announces nothing useful when the control receives focus.
 :::
 
 ::: warning `accessibleHelpText` supplements `accessibleName`, it doesn't replace it

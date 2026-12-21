@@ -63,7 +63,10 @@ new Drawer( contentsNode: Node, provideOptions?: DrawerOptions )
 | `handleTouchAreaXDilation` / `handleTouchAreaYDilation` | `0` / `0` | Touch-area dilation around the handle |
 | `grippyDotRows` / `grippyDotColumns` | `2` / `4` | Layout of the small "grippy" dots drawn on the handle |
 | `beforeOpen` | makes `contentsNode` visible | Called immediately before opening starts |
-| `afterClose` | hides `contentsNode` | Called immediately after closing finishes — the default behavior is why the drawer's content can safely keep updating only while visible |
+| `afterClose` | hides `contentsNode` | Called immediately after closing — but only when animation is disabled; the animated close path never calls it |
+| `handleCornerRadius` | `5` | Corner radius of the handle's rounded corners |
+| `handleMouseAreaXDilation` / `handleMouseAreaYDilation` | `0` / `0` | Mouse-area dilation around the handle |
+| `stepEmitter` | `stepTimer` | Emitter that drives the open/close `Animation` |
 | `animationEnabled` | `true` | Whether opening/closing is animated at all; `false` snaps instantly |
 | `animationDuration` | `0.5` | Duration of the open/close animation, in seconds, using [`Animation`](/api/twixt/animation)'s `QUADRATIC_IN_OUT` easing |
 
@@ -77,7 +80,7 @@ new Drawer( contentsNode: Node, provideOptions?: DrawerOptions )
 | `animationEnabled` (get/set) | Whether future open/close transitions are animated |
 
 ::: tip `beforeOpen` / `afterClose` are how `contentsNode` avoids updating while hidden
-By default, `Drawer` makes `contentsNode` invisible only *after* the close animation finishes, and visible again *before* the open animation starts — so if `contentsNode`'s own updates are gated on `node.visible`, they naturally pause while the drawer is fully closed. Overriding `beforeOpen`/`afterClose` replaces this behavior entirely, so re-implement the visibility toggle yourself if you still want it.
+By default, `Drawer` makes `contentsNode` visible *before* opening starts, and invisible after closing — but in this version `afterClose` is only invoked when `animationEnabled` is `false` (the instant-close branch). With animation enabled, the animated close never calls it, so `contentsNode` stays visible (just clipped out of view). Overriding `beforeOpen`/`afterClose` replaces this behavior entirely, so re-implement the visibility toggle yourself if you still want it.
 :::
 
 ::: warning `Drawer`'s handle is a distinct graphic from [`HandleNode`](/api/scenery-phet/handle-node)

@@ -23,11 +23,10 @@ sourceRefs:
 
 ```ts
 import { ThreeIsometricNode } from 'scenerystack/mobius';
-import { Bounds2 } from 'scenerystack/dot';
-import { THREE } from 'scenerystack/mobius';
+import { Vector3 } from 'scenerystack/dot';
 
 const threeIsometricNode = new ThreeIsometricNode( layoutBounds, {
-  cameraPosition: new THREE.Vector3( 0, 0, 5 ),
+  cameraPosition: new Vector3( 0, 0, 5 ), // a dot Vector3, not a THREE.Vector3
   fov: 50
 } );
 
@@ -46,18 +45,21 @@ new ThreeIsometricNode( layoutBounds: Bounds2, providedOptions?: ThreeIsometricN
 | Option | Default | Effect |
 | --- | --- | --- |
 | `fov` | `50` | Perspective camera field of view in degrees |
-| `parentMatrixProperty` | identity `Matrix3` | Optional parent transform applied when projecting between screen and 3D space |
+| `parentMatrixProperty` | `new Property( Matrix3.IDENTITY )` | The parent (e.g. ScreenView) transform; whenever it changes, the camera's view offset is recomputed so the 3D content stays aligned with `layoutBounds` |
 | `viewOffset` | `(0, 0)` | Pixel offset applied when mapping layout bounds to the embedded canvas |
 | `getPhetioMouseHit` | `null` | Optional `( point: Vector2 ) => PhetioObject | null | 'phetioNotSelectable'` callback for PhET-iO Studio autoselect on background clicks |
 
-Most `ThreeStageOptions` (`cameraPosition`, `backgroundColor`, `rendererParameters`, …) pass through to the internal [`ThreeStage`](/api/mobius/scene-and-camera-setup) the node constructs.
+All `ThreeStageOptions` (`cameraPosition`, `backgroundColorProperty`, `threeRendererOptions`, `threeRendererPixelRatio`) pass through to the internal [`ThreeStage`](/api/mobius/scene-and-camera-setup) the node constructs.
 
 ## Public members
 
 | Member | Description |
 | --- | --- |
 | `stage` | The internal `ThreeStage` — add meshes/lights to `stage.threeScene` and read `stage.threeCamera` |
-| `backgroundEventTarget` | A transparent `Rectangle` sized to `layoutBounds` that receives pointer events on empty background areas (useful for drag-to-rotate handlers) |
+| `backgroundEventTarget` | A transparent `Rectangle` that receives pointer events on empty background areas (useful for drag-to-rotate handlers); each `layout( width, height )` resizes it to cover the full global `(0, 0, width, height)` area, converted to local coordinates |
+| `layout( width, height )` | Sets the stage's dimensions (in global/window pixels), updates `stage.activeScale`, and recomputes the isometric view offset. Called once by the constructor with `layoutBounds`' size; call it again whenever the window resizes |
+| `render( target )` | Renders the stage (`autoClear: true`); pass `undefined` for the default target |
+| `projectPoint( Vector3 )` / `unprojectPoint( Vector2, modelZ? )` / `getRayFromScreenPoint( Vector2 )` | Delegate to the corresponding `ThreeStage` methods |
 
 ## When to use `ThreeIsometricNode` vs. `ThreeNode`
 

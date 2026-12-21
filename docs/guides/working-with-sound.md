@@ -77,7 +77,7 @@ Every concrete generator (`SoundClip`, `PitchedPopGenerator`, `OscillatorSoundGe
 | Generator | Produces | Typical use |
 | --- | --- | --- |
 | `SoundClip` | Plays a decoded audio asset, one-shot or looping | The default choice for any pre-recorded sound effect |
-| `SoundClipPlayer` | A thin wrapper managing a pool of `SoundClip`-like players for rapid repeated triggering | Sounds fired often enough that overlapping playback needs pooling rather than one clip instance |
+| `SoundClipPlayer` | A thin, automatically registered wrapper around one `SoundClip` that exposes only `play()`/`stop()` (it implements `TSoundPlayer` rather than extending `SoundGenerator`) | A sound shared from many places in the sim (e.g. the shared reset-all sound) without creating and registering a separate clip at each use site |
 | `PitchedPopGenerator` | A synthesized "pop" with a controllable pitch, no audio asset needed | Feedback tied to a continuous value (a slider position, a count) where discrete recorded pitches would be impractical |
 | `OscillatorSoundGenerator` | A raw oscillator tone | Low-level procedural sound, rarely used directly outside other generators built on it |
 | `NoiseGenerator` | Synthesized noise (not a recorded sample) | Ambient/textural sound rather than a discrete event |

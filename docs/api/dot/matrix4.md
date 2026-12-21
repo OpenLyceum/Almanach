@@ -42,7 +42,7 @@ The bare constructor `new Matrix4()` produces the identity matrix; passing 16 en
 | `Matrix4.rotationAxisAngle( axis, angle )` | Rotation about an arbitrary normalized axis |
 | `Matrix4.rotationX/Y/Z( angle )` | Axis-aligned rotations, radians |
 | `Matrix4.gluPerspective( fovYRadians, aspect, zNear, zFar )` | A WebGL-style perspective projection matrix |
-| `Matrix4.rowMajor( v00, ..., v33, type? )` / `columnMajor( ... )` | All sixteen entries directly |
+| `new Matrix4( v00, ..., v33, type? )` | All sixteen entries directly, row-major (there are no static `rowMajor`/`columnMajor` factories; those are instance mutators) |
 
 ## Reading a matrix
 
@@ -68,7 +68,7 @@ The bare constructor `new Matrix4()` produces the identity matrix; passing 16 en
 | `transposed()` | Returns the transpose |
 | `plus( matrix )` / `minus( matrix )` | Entry-wise addition/subtraction |
 | `equals( matrix )` / `equalsEpsilon( matrix, epsilon )` | Comparison |
-| `makeImmutable()` | Marks the instance so further mutation throws (used for `Matrix4.IDENTITY`) |
+| `makeImmutable()` | When assertions are enabled, makes further mutation through `rowMajor()` (which the other setters use) throw (used for `Matrix4.IDENTITY`) |
 
 All of the above are immutable-returning; `Matrix4` also supports in-place mutation via `set( matrix )`, `rowMajor(...)`, and `columnMajor(...)`, which funnel through the same entry-setting path.
 

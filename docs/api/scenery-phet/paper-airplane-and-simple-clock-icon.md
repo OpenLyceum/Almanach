@@ -63,7 +63,7 @@ new SimpleClockIcon( radius: number, providedOptions?: SimpleClockIconOptions )
 | --- | --- | --- |
 | `fill` | `'white'` | Fill of the clock face circle |
 | `stroke` | `'black'` | Stroke of the face circle, the center dot's fill, and both hands |
-| `lineWidth` | `2` | Stroke width of both clock hands |
+| `lineWidth` | `2` | Stroke width of the face circle and both clock hands |
 
 ::: tip The hands are permanently fixed at "4 o'clock"
 `SimpleClockIcon` has no Property, no animation, and no way to point the hands at an arbitrary time — the hour and minute hand angles are hard-coded. If you need a clock that reflects live simulation time, build a dedicated animated Node instead; use `SimpleClockIcon` only where a generic "clock" glyph is all that's needed.

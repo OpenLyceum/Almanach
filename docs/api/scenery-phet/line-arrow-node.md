@@ -19,6 +19,8 @@ sourceRefs:
 `LineArrowNode` (from `scenerystack/scenery-phet`) draws an arrow from three separately-stroked line segments: one for the tail, and two forming a V-shaped, open (unfilled) arrowhead. It exists alongside [`ArrowNode`](/api/scenery-phet/arrow-node) as a deliberately lighter-weight alternative — read on for when to reach for which.
 
 ```ts
+import { LineArrowNode } from 'scenerystack/scenery-phet';
+
 const solid = new LineArrowNode( 0, 0, 220, 0, {
   stroke: '#2E5F8A',
   headHeight: 18,

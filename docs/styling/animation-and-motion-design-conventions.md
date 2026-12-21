@@ -83,6 +83,7 @@ SceneryStack doesn't ship a dedicated reduced-motion API, but a project that wan
 
 ```ts
 import { Animation, Easing } from 'scenerystack/twixt';
+import type { NumberProperty } from 'scenerystack/axon';
 import MySimFeatures from './MySimFeatures.js'; // reducedMotionFeatureEnabledProperty, per the feature-flag pattern
 
 function animateToTarget( property: NumberProperty, target: number ): void {

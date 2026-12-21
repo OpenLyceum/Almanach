@@ -80,7 +80,7 @@ new ChartTransform( providedOptions?: ChartTransformOptions )
 | `modelToView( orientation, value )` / `modelToViewX/Y( value )` | Converts a scalar model coordinate to a view coordinate along the given `Orientation` (`scenerystack/phet-core`) |
 | `modelToViewXY( x, y )` / `modelToViewPosition( Vector2 )` | Converts a model point to a view `Vector2` |
 | `modelToViewDelta/DeltaX/DeltaY/DeltaXY` | Converts a model-space *delta* (not an absolute position) to view space |
-| `viewToModel*` | The inverse of each `modelToView*` method |
+| `viewToModel*` | The inverse conversions: `viewToModel( orientation, value )`, `viewToModelX/Y/XY/Position`, `viewToModelDeltaX/Y`, and `viewToModelDelta( Vector2 )` (there is no `viewToModelDeltaXY`) |
 | `setViewWidth( w )` / `setViewHeight( h )` | Updates the view size and fires `changedEmitter` if it actually changed |
 | `setModelXRange( range )` / `setModelYRange( range )` | Updates a model range and fires `changedEmitter` if it actually changed |
 | `setXTransform( transform )` / `setYTransform( transform )` | Swaps the nonlinear scaling function for an axis |

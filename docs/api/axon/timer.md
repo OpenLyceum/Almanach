@@ -24,7 +24,7 @@ const timeoutListener = stepTimer.setTimeout( () => {
   console.log( 'sim has stepped for 500ms' );
 }, 500 );
 
-// Fires every frame, whether or not the sim is currently active/running:
+// Fires every animation frame, even while the sim is inactive:
 animationFrameTimer.addListener( dt => {
   // dt is in seconds
 } );
@@ -35,7 +35,7 @@ animationFrameTimer.addListener( dt => {
 | | `stepTimer` | `animationFrameTimer` |
 | --- | --- | --- |
 | Driven by | The running `Sim`'s `stepSimulation` call (also ticks in accessibility tests and bare `Display` animation loops) | The browser's `requestAnimationFrame` loop directly, independent of whether a `Sim` is active |
-| Ticks while paused / inactive | No — tied to the active screen's step | Yes — keeps firing even when the sim is paused or backgrounded |
+| Ticks while paused / inactive | Only while the sim is active (`Sim.activeProperty`). A screen's play/pause control doesn't stop it, since `stepSimulation` still emits `dt` (capped by the screen's `maxDT`) | Yes — `Sim` emits it on every `requestAnimationFrame`, even when `Sim.activeProperty` is `false` (browsers still throttle rAF in background tabs) |
 | Typical use | Model-time scheduling: "wait 400ms of sim time," debounced UI updates tied to simulation stepping | Animation/UI effects that must keep running regardless of play/pause state (e.g. a `stepTimer`-independent visual pulse) |
 
 Both are global, screen-independent singletons — a `setTimeout` registered on `stepTimer` from one screen will still fire even if the user has navigated to a different screen, as long as the sim keeps stepping at all.

@@ -27,9 +27,10 @@ import { optionize, merge, combineOptions } from 'scenerystack/phet-core';
 
 ```ts
 optionize<ProvidedOptions, SelfOptions = ProvidedOptions, ParentOptions = Record<never, never>>()
-  ( defaults: OptionizeDefaults<SelfOptions, ParentOptions, ProvidedOptions>,
+  <KeysUsedInSubclassConstructor extends keyof ParentOptions>(
+    defaults: OptionizeDefaults<SelfOptions, ParentOptions, ProvidedOptions>,
     providedOptions: ProvidedOptions | undefined )
-  => OptionizeDefaults<SelfOptions, ParentOptions> & ProvidedOptions
+  => OptionizeDefaults<SelfOptions, ParentOptions> & ProvidedOptions & Required<Pick<ParentOptions, KeysUsedInSubclassConstructor>>
 ```
 
 It's called with an empty type-argument list `<...>()` immediately followed by the actual `( defaults, providedOptions )` call — the split exists so TypeScript can infer `ProvidedOptions`/`SelfOptions`/`ParentOptions` from explicit type arguments while still inferring the return type from the runtime arguments.
@@ -63,10 +64,12 @@ All four are thin typed wrappers that call `merge` underneath; the type layer is
 ## `merge`
 
 ```ts
-merge<A, B>( target: A, ...sources: B[] ): A & B
+merge<A, B>( a: A, b: B ): A & B
+merge<A, B, C>( a: A, b: B, c: C ): A & B & C
+// ... overloads up to five arguments: merge( a, b, c, d, e ): A & B & C & D & E
 ```
 
-Recursively copies every own, non-`undefined` property from each source onto `target`, left to right (later sources win). Nested objects are merged recursively **only** when the key ends in `Options` (case-sensitive) and is not literally `'Options'` itself — e.g. `numberDisplayOptions: {...}` recurses, but arrays, functions, class instances, and any object with getters/setters throw an assertion error rather than being merged, since `merge` only supports plain object literals.
+Mutates and returns the first argument (`target`), copying every own, non-`undefined` property from each source onto it, left to right (later sources win). Nested objects are merged recursively **only** when the key ends in `Options` (case-sensitive) and is not literally `'Options'` itself — e.g. `numberDisplayOptions: {...}` recurses; any other key is simply overwritten. The target, each source, and every nested `*Options` value must be a plain object literal (or `null` for a source): arrays, functions, class instances, and objects with getters/setters there throw an assertion error, since `merge` only supports plain object literals.
 
 ```ts
 const options = merge( {}, CommonConstants.SOME_DEFAULTS, { fill: 'red' }, providedOptions );

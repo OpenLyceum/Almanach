@@ -48,7 +48,7 @@ tracker.dispose();
 | --- | --- |
 | `addListener( listener )` | Registers a no-argument callback fired synchronously whenever any Node in the trail (except the root) changes its transform |
 | `removeListener( listener )` | Removes a previously added listener |
-| `getMatrix()` / `.matrix` | Returns the current local-to-global `Matrix3` for the trail's leaf node — recomputed lazily, only as far up the dirty chain as needed |
+| `getMatrix()` / `.matrix` | Returns the current `Matrix3` composing every trail Node's transform *after* the root (the root's own transform is not included; identity for a one-Node trail) — recomputed lazily, only as far up the dirty chain as needed |
 | `dispose()` | Removes all the internal per-Node listeners this tracker installed; call this when you're done, or the tracked Nodes will hold references indefinitely |
 
 ::: tip Exclude the leaf node's own transform with `trail.copy().removeDescendant()`

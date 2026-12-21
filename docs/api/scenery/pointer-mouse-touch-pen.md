@@ -56,7 +56,7 @@ button.addInputListener( new FireListener( {
 | --- | --- | --- |
 | `Mouse` | `'mouse'` | A singleton per `Display` — there's only ever one. Adds `leftDown`/`middleDown`/`rightDown` (deprecated in favor of DOM button tracking), plus `wheelDelta`/`wheelDeltaMode` for wheel events |
 | `Touch` | `'touch'` | One instance per active touch contact, identified by `id`. `isTouchLike()` returns `true` |
-| `Pen` | `'pen'` | One instance per active stylus contact, identified by `id`. Also carries tilt/pressure information from the underlying `PointerEvent`. `isTouchLike()` returns `true` |
+| `Pen` | `'pen'` | One instance per active stylus contact, identified by `id` (it does not expose tilt/pressure; read those from the underlying DOM `PointerEvent` via `event.domEvent` if needed). `isTouchLike()` returns `true` |
 
 Because touches come and go as fingers land and lift, code that needs to distinguish "the mouse" from "some touch" should check `pointer.type === 'mouse'` or `pointer instanceof Mouse`, not assume there's exactly one pointer active at a time — a multi-touch interaction can have several `Touch` pointers live simultaneously.
 

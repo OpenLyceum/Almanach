@@ -39,11 +39,11 @@ const chartTransform = new ChartTransform( {
 } );
 
 // Vertical lines every 1 model unit along x.
-const verticalGridLines = new GridLineSet( chartTransform, Orientation.VERTICAL, 1, {
+const verticalGridLines = new GridLineSet( chartTransform, Orientation.HORIZONTAL, 1, {
   stroke: 'lightGray'
 } );
 
-// Tick marks along the x axis (at model y = 0), every 1 unit.
+// Tick marks along the bottom edge of the chart, every 1 unit in x.
 const xTickMarks = new TickMarkSet( chartTransform, Orientation.HORIZONTAL, 1, {
   edge: 'min'
 } );
@@ -68,8 +68,8 @@ new TickLabelSet( chartTransform: ChartTransform, axisOrientation: Orientation, 
 
 | Option | Applies to | Default | Effect |
 | --- | --- | --- | --- |
-| `value` | all three | `0` | Model coordinate on the *opposite* axis where the ticks/gridlines are positioned (mutually exclusive with `edge`) |
-| `edge` | all three | `null` | `'min'` or `'max'` pins the ticks/gridlines to that edge of the chart instead of a `value` |
+| `value` | `TickMarkSet`, `TickLabelSet` | `0` | Model coordinate on the *opposite* axis where the ticks/labels are positioned (mutually exclusive with `edge`) |
+| `edge` | `TickMarkSet`, `TickLabelSet` | `null` | `'min'` or `'max'` pins the ticks/labels to that edge of the chart instead of a `value` (gridlines always span the full chart) |
 | `origin` | all three | `0` | Model-coordinate offset the spacing is measured from |
 | `skipCoordinates` | `TickMarkSet`, `TickLabelSet` | `[]` | Model coordinates to skip — typically `[0]`, to avoid drawing a redundant tick where the axes cross |
 | `extent` | `TickMarkSet`, `TickLabelSet` | `10` (`TickMarkSet.DEFAULT_EXTENT`) | Length of each tick mark in view coordinates (or, for `TickLabelSet`, the extent an implied tick would have, used only for label positioning) |

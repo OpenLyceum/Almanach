@@ -66,9 +66,10 @@ new BicyclePumpNode(
 | `hoseAttachmentOffset` | `Vector2(100, 100)` | Where the hose's far end attaches, relative to the pump's origin; its sign (x > 0 or < 0) decides which side of the cone the hose comes off |
 | `nodeEnabledProperty` | `null` (an owned `BooleanProperty` is created) | Pass your own to share enabled-state externally; passing `null` means the Node owns and disposes its own |
 | `injectionEnabledProperty` | always-`true` `BooleanProperty` | Throttle: when `false`, the pump stays visually interactive but stops actually adding particles (for model back-pressure) |
-| `numberOfParticlesPerPumpAction` | `10` | How many full handle-down strokes worth of travel corresponds to one full "pump action" of particle additions |
+| `numberOfParticlesPerPumpAction` | `10` | Number of particles released by one full handle-down stroke (the stroke's travel is divided into this many increments) |
 | `addParticlesOneAtATime` | `true` | If `false`, particles accumulated during one stroke are added in a single batch at the end instead of one at a time as the threshold is crossed |
 | `handleTouchAreaXDilation` / `handleTouchAreaYDilation` | `15` / `15` | Touch-area dilation around the handle |
+| `handleMouseAreaXDilation` / `handleMouseAreaYDilation` | `0` / `0` | Mouse-area dilation around the handle |
 | `dragListenerOptions` / `keyboardDragListenerOptions` | — | Passed through to the internal pointer/keyboard drag listeners |
 
 ## Methods

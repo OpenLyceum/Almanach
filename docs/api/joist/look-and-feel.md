@@ -30,7 +30,7 @@ lookAndFeel.backgroundColorProperty.link( backgroundColor => {
   console.log( 'Current screen background:', backgroundColor.toCSS() );
 } );
 
-console.log( lookAndFeel.navigationBarDarkProperty.value ); // true when the nav bar background is black
+console.log( lookAndFeel.navigationBarDarkProperty.value ); // true when the screen background is black (the nav bar fill is then white)
 ```
 
 ## Constructor

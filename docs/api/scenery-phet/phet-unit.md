@@ -21,7 +21,7 @@ sourceRefs:
 
 `PhetUnit` (from `scenerystack/scenery-phet`) is a small class representing a *unit of measurement* — "m", "N", "°C" — as a first-class value that can be attached to a numeric `Property` via its `units` option, rather than baked into a hardcoded format string wherever that Property's value gets displayed. It implements the `Unit` interface defined in `scenerystack/axon`, and exists so that a value's units, and the translated strings for formatting "value + units" both visually and for accessibility, travel with the Property itself instead of being re-specified at every display site.
 
-`scenery-phet` ships several dozen ready-made instances built on `PhetUnit` — `metersUnit`, `newtonsUnit`, `centimetersUnit`, `kelvinUnit`, and so on, under `scenery-phet/js/units/` — but they are not re-exported from the library's public barrel, so application code that wants one either constructs its own `PhetUnit` (as below) or imports a specific unit file directly.
+`scenery-phet` ships several dozen ready-made instances built on `PhetUnit` — `metersUnit`, `newtonsUnit`, `centimetersUnit`, `kelvinUnit`, and so on, under `scenery-phet/js/units/` — and all of them are re-exported from `scenerystack/scenery-phet`, so application code can import one by name (`import { metersUnit } from 'scenerystack/scenery-phet'`) or construct its own `PhetUnit` (as below).
 
 ```ts
 import { PhetUnit } from 'scenerystack/scenery-phet';
@@ -68,6 +68,7 @@ All three options are optional and independent — a `PhetUnit` can support none
 | `getVisualString( value, options? )` | Fills `value` into `visualPatternStringProperty`'s pattern via `StringUtils.fillIn`; throws if not configured |
 | `getAccessibleString( value, options? )` | Formats `value` through `accessiblePattern`; throws if not configured |
 | `getDualString( value, options? )` | `{ visualString, accessibleString }` — convenience wrapper calling both of the above |
+| `getVisualStandaloneStringProperty()` | Returns `visualStandaloneStringProperty` itself; throws if not configured |
 | `getVisualStringProperty( valueProperty, options? )` | A reactive `ReadOnlyProperty<string>` version of `getVisualString`, derived from `valueProperty` |
 | `getAccessibleStringProperty( valueProperty, options? )` | Reactive version of `getAccessibleString` |
 | `getDualStringProperty( valueProperty, options? )` | Reactive version of `getDualString` |
@@ -77,7 +78,7 @@ All three options are optional and independent — a `PhetUnit` can support none
 
 ## Where this connects to NumberProperty and NumberDisplay
 
-Any `Property` (including [`NumberProperty`](/api/axon/number-property)) accepts a `units` option typed `Unit | string | null`. When a `PhetUnit` instance is passed there, [`NumberDisplay`](/api/scenery-phet/number-display) automatically picks it up: if `numberProperty.units` is a `PhetUnit` (not a plain string) **and** both `hasVisualString` and `hasAccessibleString` are `true`, `NumberDisplay` uses `unit.getDualString(...)` as its default number formatter instead of the plain numeric formatter — meaning a well-configured `PhetUnit` gives you correctly-formatted, translated, accessible value-plus-units text with no `valuePattern` option needed. [`NumberControl`](/api/scenery-phet/number-control) inherits this automatically, since it composes a `NumberDisplay` internally via its `numberDisplayOptions`.
+Any `Property` (including [`NumberProperty`](/api/axon/number-property)) accepts a `units` option typed `Unit | Units | null` (where `Units` is axon's union of recognized unit strings). When a `PhetUnit` instance is passed there, [`NumberDisplay`](/api/scenery-phet/number-display) automatically picks it up: if `numberProperty.units` is a `PhetUnit` (not a plain string) **and** both `hasVisualString` and `hasAccessibleString` are `true`, `NumberDisplay` uses `unit.getDualString(...)` as its default number formatter instead of the plain numeric formatter — meaning a well-configured `PhetUnit` gives you correctly-formatted, translated, accessible value-plus-units text with no `valuePattern` option needed. [`NumberControl`](/api/scenery-phet/number-control) inherits this automatically, since it composes a `NumberDisplay` internally via its `numberDisplayOptions`.
 
 ::: warning The automatic NumberDisplay formatter requires *both* visual and accessible support
 `NumberDisplay` only switches to a unit's own formatter when `unit.hasVisualString && unit.hasAccessibleString` are both `true`. A `PhetUnit` built with only `visualPatternStringProperty` (as in the minimal example above, which omits `accessiblePattern`) will **not** be picked up automatically — `NumberDisplay` falls back to its default numeric formatter, and `valuePattern`/`decimalPlaces` still need to be set explicitly. Call `unit.getVisualString(...)` directly if you only need visual formatting without wiring up a full `AccessibleValuePattern`.

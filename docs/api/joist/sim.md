@@ -63,7 +63,7 @@ new Sim(
 | --- | --- | --- |
 | `credits` | `{}` | A `CreditsData` object rendered in the About dialog (`leadDesign`, `softwareDevelopment`, `team`, etc.) |
 | `homeScreenWarningNode` | `null` | A `Node` placed onto the home screen, e.g. for an experimental-build warning |
-| `preferencesModel` | auto-created | A `PreferencesModel` describing which Preferences dialog panels/features are available; omit it to get the default (no extra preferences) |
+| `preferencesModel` | `null` → `new PreferencesModel()` | A `PreferencesModel` describing which Preferences dialog panels/features are available; omit it to get the default (features enabled only by `init()` flags / query parameters, e.g. `supportsSound`) |
 | `webgl` | `SimDisplay.DEFAULT_WEBGL` | Whether the underlying `Display` may use WebGL rendering |
 | `detachInactiveScreenViews` | `false` | If `true`, only the active screen's `ScreenView` stays in the scene graph (saves memory/perf at the cost of slower screen switches); if `false`, all screens' views remain children and only one is visible |
 

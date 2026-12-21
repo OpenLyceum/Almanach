@@ -21,6 +21,7 @@ sourceRefs:
 
 ```ts
 import { StepForwardButton } from 'scenerystack/scenery-phet';
+import { DerivedProperty } from 'scenerystack/axon';
 ```
 
 ## A minimal example
@@ -42,7 +43,7 @@ const stepForwardButton = new StepForwardButton( {
 | --- | --- | --- |
 | `radius` | `20` | Button radius (independent of `SceneryPhetConstants`, unlike the play/pause button's radius) |
 | `iconFill` | `'black'` | Fill color of the bar-and-triangle icon |
-| `fireOnHold` | `true` | Press-and-hold repeats the step, matching the default `fireOnHold`/`fireOnHoldDelay`/`fireOnHoldInterval` behavior of any `RoundPushButton` |
+| `fireOnHold` | `true` | Press-and-hold repeats the step (overriding the push-button default of `false`); timing follows the inherited `fireOnHoldDelay`/`fireOnHoldInterval` options |
 | `soundPlayer` | the shared `'stepForward'` sound player | Overridable if a different button in the same sim needs a distinct sound |
 | `enabledProperty` | — | Inherited from `RoundPushButton`; there is no dedicated `isPlayingProperty` option, so disabling while the sim runs is the caller's responsibility (see tip below) |
 

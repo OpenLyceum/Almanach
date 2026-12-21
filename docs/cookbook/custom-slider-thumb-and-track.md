@@ -17,25 +17,30 @@ sourceRefs:
 
 **Task:** the default rectangular thumb and plain track of an `HSlider`/`VSlider` don't match a sim's visual style — a circular thumb, a gradient track, or icon-based thumb artwork is needed instead.
 
-`HSlider`/`VSlider` (thin, orientation-fixed wrappers around the shared `Slider` class) accept `trackNode` and `thumbNode` options that replace the default-drawn track/thumb entirely with any `Node` you supply — you're not limited to tweaking colors on the built-in shapes.
+`HSlider`/`VSlider` (thin, orientation-fixed wrappers around the shared `Slider` class) accept `trackNode` and `thumbNode` options that replace the default-drawn track/thumb entirely — `thumbNode` can be any `Node`, and `trackNode` is a `SliderTrack` wrapping any `Node` artwork you supply — so you're not limited to tweaking colors on the built-in shapes.
 
 ## The solution
 
 ```ts
-import { HSlider } from 'scenerystack/sun';
+import { HSlider, SliderTrack } from 'scenerystack/sun';
 import { NumberProperty } from 'scenerystack/axon';
-import { Range } from 'scenerystack/dot';
+import { Dimension2, Range } from 'scenerystack/dot';
 import { Circle, Rectangle } from 'scenerystack/scenery';
 
 const volumeProperty = new NumberProperty( 50, {
   range: new Range( 0, 100 )
 } );
 
-// A custom track: a thin, rounded gradient-free bar (styling only - Slider
-// still handles hit-testing and positioning based on its bounds).
-const customTrack = new Rectangle( 0, 0, 160, 6, {
+// Custom track artwork: a thin, rounded gradient-free bar.
+const customTrackArtwork = new Rectangle( 0, 0, 160, 6, {
   fill: 'lightGray',
   cornerRadius: 3
+} );
+
+// trackNode must be a SliderTrack: it wraps the artwork, maps values across
+// `size.width`, and handles click-in-track.
+const customTrack = new SliderTrack( volumeProperty, customTrackArtwork, new Range( 0, 100 ), {
+  size: new Dimension2( 160, 6 )
 } );
 
 // A custom thumb: a plain circle instead of the default beveled rectangle.
@@ -52,7 +57,7 @@ const volumeSlider = new HSlider( volumeProperty, new Range( 0, 100 ), {
 } );
 ```
 
-`Slider` takes ownership of `customTrack`'s and `customThumb`'s sizing/positioning from here on — it reads their bounds to compute track length and thumb travel, and attaches its own drag handling to `customThumb`, so you don't add input listeners to either Node yourself.
+`Slider` takes ownership of `customTrack`'s and `customThumb`'s positioning from here on — the `SliderTrack`'s `size` determines track length (the value-to-position mapping), `Slider` reads the thumb's bounds for its travel and attaches its own drag handling to `customThumb`, and `SliderTrack` attaches the click-in-track listener to the artwork, so you don't add drag listeners to either Node yourself.
 
 ## Giving the thumb a highlighted/pressed look
 
@@ -74,15 +79,15 @@ This is usually enough for a hover cue and avoids fighting with `Slider`'s own i
 
 | Option | Effect |
 | --- | --- |
-| `trackNode` | Replaces the default track `Node` entirely |
+| `trackNode` | Replaces the default track entirely; must be a `SliderTrack` (wrap your artwork `Node` in one) |
 | `thumbNode` | Replaces the default thumb `Node` entirely |
-| `trackSize` / `thumbSize` | Only apply to the *default* track/thumb — ignored once `trackNode`/`thumbNode` is supplied, since the custom Node's own bounds determine size |
-| `thumbFill` / `thumbFillHighlighted` | Also only apply to the default thumb shape |
+| `trackSize` / `thumbSize` | Only apply to the *default* track/thumb — mutually exclusive with `trackNode`/`thumbNode` (passing both fails an assertion); size a custom track with `SliderTrack`'s `size` instead |
+| `thumbFill` / `thumbFillHighlighted` | Also only apply to the default thumb shape, and likewise assert if combined with `thumbNode` |
 
 ::: tip Everything else about `HSlider` still works unchanged
-Tick marks (`addMajorTick`/`addMinorTick`), `enabledRangeProperty`, and `constrainValue` all keep working normally with a custom `trackNode`/`thumbNode` — only the two Nodes' *appearance* changes, not the slider's value/range/enabled-range behavior. See [HSlider](/api/sun/hslider) for the full option set this composes with.
+Tick marks (`addMajorTick`/`addMinorTick`), `enabledRangeProperty`, and `constrainValue` all keep working normally with a custom `trackNode`/`thumbNode` — only the two Nodes' *appearance* changes, not the slider's value/range/enabled-range behavior. (One caveat: `Slider` forwards `constrainValue`/`enabledRangeProperty` only to its *default* track, so for click-in-track to respect them, pass the same values to your custom `SliderTrack`'s options too.) See [HSlider](/api/sun/hslider) for the full option set this composes with.
 :::
 
 ::: warning `trackSize`'s swapped meaning still matters when picking a `VSlider` thumb/track
-If you're building the vertical counterpart with [`VSlider`](/api/sun/v-slider), remember your custom `trackNode` needs to actually be tall (not wide) — `VSlider` doesn't rotate a horizontal-shaped custom track for you, it expects the `Node` you pass to already be laid out along the vertical axis.
+If you're building the vertical counterpart with [`VSlider`](/api/sun/v-slider), remember that `Slider` always lays out a *horizontal* slider and then rotates the whole track-and-thumb assembly for the vertical orientation — so draw a custom track artwork and thumb in their horizontal form (track wide, not tall); `VSlider` rotates them for you.
 :::

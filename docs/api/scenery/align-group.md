@@ -55,7 +55,7 @@ If only one of `matchHorizontal`/`matchVertical` is `false`, boxes use their own
 | `getMaxHeight()` / `.maxHeight` | The group's current shared height |
 | `getMaxWidthProperty()` / `.maxWidthProperty` | A `TProperty<number>` tracking the shared width, for cases that need to observe it |
 | `getMaxHeightProperty()` / `.maxHeightProperty` | A `TProperty<number>` tracking the shared height |
-| `dispose()` | Disposes every `AlignBox` the group created — disposing the group is enough to clean up its members too |
+| `dispose()` | Disposes every `AlignBox` currently in the group (including ones that joined via `group`) — disposing the group is enough to clean up its members too |
 
 ::: tip Populate largest-content boxes first
 Per source: since many `sun` UI components don't support resizing their contents dynamically after construction, populate an `AlignGroup` in order from largest expected content to smallest, so the group's shared size is established correctly from the start rather than needing every box to grow into a later-discovered maximum.

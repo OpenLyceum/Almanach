@@ -62,12 +62,11 @@ Specific to `AnimatedPanZoomListener`:
 | `animatingProperty` | `true` while the listener is actively animating toward its destination pan/scale |
 | `step( dt )` | Advances the pan/zoom animation by `dt` seconds; called automatically unless `stepEmitter: null` |
 | `panToNode( node, panToCenter, panDirection? )` | Pans so `node`'s bounds become visible within `panBounds` |
-| `panToTrail( trail )` (internal use pattern) | Keeps a given [`Trail`](/api/scenery/trail)'s bounds in view, panning if they fall outside `panBounds` |
 | `setPanBounds( bounds )` | Updates the viewport bounds that must stay filled, e.g. on window resize |
 | `setTargetScale( scale )` | Updates `targetScale` at runtime |
 | `cancel()` | Cancels any in-progress gesture/animation |
 | `dispose()` | Releases the listener's internal Properties and DOM gesture listeners |
 
 ::: warning It listens for keyboard zoom globally, so give it the whole Display
-`AnimatedPanZoomListener` attaches trackpad-gesture and keyboard-zoom handling at the `Display` level (via `display.addInputListener(...)`), and reacts to PDOM focus changes to keep the focused element in view. Initializing more than one, or attaching it to something other than the Display's root, produces competing pan/zoom behavior — use the shared `animatedPanZoomSingleton` unless you have a specific reason to manage your own instance.
+`AnimatedPanZoomListener` receives wheel/pointer/keyboard scenery events through `display.addInputListener(...)`, but its constructor also registers document-global handlers (`globalKeyStateTracker` keydown, and Safari `gesturestart`/`gesturechange` on `self`), and reacts to PDOM focus changes (`pdomFocusProperty`) to keep the focused element in view. Initializing more than one, or attaching it to something other than the Display's root, produces competing pan/zoom behavior — use the shared `animatedPanZoomSingleton` unless you have a specific reason to manage your own instance.
 :::

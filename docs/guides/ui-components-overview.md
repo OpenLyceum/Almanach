@@ -57,7 +57,7 @@ import { Checkbox, HSlider, RectangularPushButton, ComboBox, AccordionBox, Panel
 | [`Checkbox`](/api/sun/checkbox) | A single boolean toggle with a label Node |
 | [`HSlider`](/api/sun/hslider) / `VSlider` | Continuous numeric input bound to a `NumberProperty` and `Range` |
 | [`RectangularPushButton`](/api/sun/rectangular-push-button) / `TextPushButton` | A momentary action button |
-| `RectangularRadioButtonGroup` / [`RadioButtonGroup`](/api/sun/radio-button-group) | Mutually-exclusive selection from a small fixed set of options |
+| [`RectangularRadioButtonGroup` / `AquaRadioButtonGroup`](/api/sun/radio-button-group) (there is no plain `RadioButtonGroup` class) | Mutually-exclusive selection from a small fixed set of options |
 | [`ComboBox`](/api/sun/combo-box) | Mutually-exclusive selection from a longer list, in a dropdown |
 | [`Panel`](/api/sun/panel) | Bordered/background container that auto-sizes to its content |
 | [`AccordionBox`](/api/sun/accordion-box) | Collapsible titled container, e.g. an optional "advanced controls" section |

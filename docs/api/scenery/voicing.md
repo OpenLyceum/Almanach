@@ -23,15 +23,18 @@ This page is the **class-level API reference** for the `Voicing` trait (from `sc
 
 ```ts
 import { Node, Voicing } from 'scenerystack/scenery';
+import type { NodeOptions, VoicingOptions } from 'scenerystack/scenery';
 
 class LaunchButtonNode extends Voicing( Node ) {
   public constructor() {
-    super( {
+    // Typed variable, not an inline literal: the mixin's constructor overload is checked against NodeOptions.
+    const options: VoicingOptions & NodeOptions = {
       tagName: 'button',
       accessibleName: 'Launch',
       voicingNameResponse: 'Launch',
       voicingHintResponse: 'Launches the ball at the current angle and speed.'
-    } );
+    };
+    super( options );
   }
 }
 ```

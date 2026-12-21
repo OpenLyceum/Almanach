@@ -28,6 +28,7 @@ The interaction has two states, deliberately named differently from focus to avo
 
 ```ts
 import { GroupSelectModel, GroupSortInteractionView } from 'scenerystack/scenery-phet';
+import { Property } from 'scenerystack/axon';
 import { Range } from 'scenerystack/dot';
 
 // One model per screen (not per scene) — see GroupSelectModel's own doc comment.
@@ -39,6 +40,8 @@ const groupSelectModel = new GroupSelectModel( {
 const groupSortInteractionView = new GroupSortInteractionView( groupSelectModel, groupNode, {
   getGroupItemToSelect: () => bars[ 0 ] ?? null,
   getNodeFromModelItem: ( item: BarModel ) => barNodeMap.get( item ) ?? null,
+  getNextSelectedGroupItem: ( delta: number, current: BarModel ) =>
+    bars[ Math.min( Math.max( bars.indexOf( current ) + delta, 0 ), bars.length - 1 ) ],
   sortingRangeProperty: new Property( new Range( 0, 10 ) ),
   sortGroupItem: ( item: BarModel, newValue: number ) => { item.valueProperty.value = newValue; }
 } );
@@ -51,8 +54,8 @@ Holds the interaction's state, independent of any view: which item is selected (
 | Constructor option | Effect |
 | --- | --- |
 | `getGroupItemValue: ( item ) => number \| null` | Required. Reads the sortable value out of an item; `null` means the item isn't part of the interaction right now |
-| `initialMouseSortCueVisible` | Whether the mouse/touch sort cue starts visible |
-| `tandem` | Required |
+| `initialMouseSortCueVisible` | Whether the mouse/touch sort cue starts visible (default `false`) |
+| `tandem` | Defaults to `Tandem.REQUIRED` |
 
 | Method | Effect |
 | --- | --- |
@@ -70,7 +73,7 @@ Adds the keyboard controller for the **selecting** half of the interaction to a 
 | `getGroupItemToSelect: () => ItemModel \| null` | Required. The default/best-guess selection when the group first receives focus and nothing is selected yet |
 | `getNodeFromModelItem: ( item ) => ItemNode \| null` | Required. Maps a model item to its view `Node`, so focus highlights and pan-to-view can find it |
 | `isGroupItemEnabled` | Whether a given item can be grabbed/sorted right now; defaults to the corresponding Node's `enabled` |
-| `onGrab` / `onRelease` | Callbacks fired on the selecting→sorting / sorting→selecting transition |
+| `onGrab` / `onRelease` | Callbacks `( groupItem ) => void` fired on the selecting→sorting / sorting→selecting transition |
 | `grabbedRoleDescription` / `releasedRoleDescription` | ARIA role descriptions announced in each state |
 
 ## GroupSortInteractionView\<ItemModel, ItemNode\>: adding sorting
@@ -82,7 +85,7 @@ Adds the keyboard controller for the **selecting** half of the interaction to a 
 | `sortingRangeProperty: TReadOnlyProperty<Range>` | Required. The legal range for the sorted value |
 | `sortGroupItem: ( item, newValue ) => void` | Required. Applies a computed value to the selected item |
 | `getNextSelectedGroupItem: ( delta, current ) => ItemModel` | Required. Given a signed delta, returns which item should become selected next (used while *not* grabbed) |
-| `sortStep` / `shiftSortStep` / `pageSortStep` | Step sizes for plain, Shift-modified, and Page Up/Down input (defaults `1`, `2`, `range.length / 5`) |
+| `sortStep` / `shiftSortStep` / `pageSortStep` | Step sizes for plain, Shift-modified, and Page Up/Down input (defaults `1`, `2`, `Math.ceil( range.getLength() / 5 )`) |
 | `numberKeyMapper` | Optional `( keysPressed ) => number \| null` letting number keys 0-9 jump the grabbed item directly to a mapped value |
 | `onSort` | Callback `( item, oldValue ) => void` fired after each sort |
 

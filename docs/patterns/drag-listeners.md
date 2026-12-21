@@ -58,8 +58,9 @@ Key options:
 | `transform` | A `ModelViewTransform2`; converts pointer motion into model units |
 | `dragBoundsProperty` | Clamps the position to bounds (same frame as `positionProperty`) |
 | `start` / `drag` / `end` | Callbacks around the drag lifecycle |
-| `useParentOffset` | Keeps the grab point fixed relative to the node instead of jumping its origin to the pointer |
-| `allowTouchSnag` | Lets a touch that starts on the node immediately begin dragging (default `true`) |
+| `applyOffset` | Keeps the grab point fixed relative to the node instead of jumping its origin to the pointer (default `true`) |
+| `useParentOffset` | Computes that offset in the parent frame from `positionProperty` instead of the Node's own transform (default `false`; requires `positionProperty`) |
+| `allowTouchSnag` | Lets an unattached touch that moves across the node start a drag, not only one that starts on it (default `true`) |
 | `targetNode` | Node whose coordinate frame is used, when the listener is attached elsewhere |
 
 Setting `userControlledProperty` in `start`/`end` is the standard way to tell the model to stop animating a body while the user holds it.
@@ -75,7 +76,7 @@ bodyNode.addInputListener( new KeyboardDragListener( {
   positionProperty: body.positionProperty,
   transform: modelViewTransform,
   dragBoundsProperty: model.dragBoundsProperty,
-  dragSpeed: 150,       // model units per second while a key is held
+  dragSpeed: 150,       // view (parent) coordinates per second while a key is held
   shiftDragSpeed: 50    // finer motion with shift held
 } ) );
 

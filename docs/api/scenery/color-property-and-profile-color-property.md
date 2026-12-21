@@ -52,7 +52,7 @@ const shadowColorProperty = new PaintColorProperty( backgroundColorProperty, {
 new ColorProperty( color: Color, providedOptions?: PropertyOptions<Color> )
 ```
 
-Just a `Property<Color>` with `valueType: Color` and `phetioValueType: Color.ColorIO` pre-set — you cannot pass either of those options yourself (it asserts if you try). Use this whenever a color needs to be observable/settable but doesn't need profile-switching or paint-derivation behavior.
+Just a `Property<Color>` with `valueType: Color` and `phetioValueType: Color.ColorIO` pre-set — passing `valueType` (or `phetioType`) yourself asserts. Use this whenever a color needs to be observable/settable but doesn't need profile-switching or paint-derivation behavior.
 
 ## `ProfileColorProperty`
 
@@ -75,7 +75,7 @@ new ProfileColorProperty(
 new PaintColorProperty( paint: TPaint, providedOptions?: PaintColorPropertyOptions )
 ```
 
-`paint` accepts anything scenery treats as a paint — a `Color`, a CSS color string, a gradient/pattern, or a `Property`/`TinyProperty` wrapping one of those — and `PaintColorProperty` resolves it to a concrete `Color` value, staying subscribed so `this.value` updates whenever the source paint (or a `Property` wrapping it) changes.
+`paint` accepts anything scenery treats as a paint — a `Color`, a CSS color string, a gradient/pattern, or a `Property`/`TinyProperty` wrapping one of those — and `PaintColorProperty` resolves it to a concrete `Color` value (a gradient resolves to a blend of its stop colors; a pattern or `null` resolves to transparent), staying subscribed so `this.value` updates whenever the source paint (or a `Property` wrapping it) changes.
 
 | Option | Default | Effect |
 | --- | --- | --- |

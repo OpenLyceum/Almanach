@@ -73,6 +73,8 @@ new BoxNode( transform: YawPitchModelViewTransform3, color: Color, size: Bounds3
 `BoxShapeCreator` is the standalone shape-generation half of `BoxNode` — construct one directly if you need the raw `Shape`s (e.g. to draw a face yourself, or to hit-test without a `Path`) rather than a ready-made `Node`.
 
 ```ts
+import { BoxShapeCreator } from 'scenerystack/scenery-phet';
+
 const shapeCreator = new BoxShapeCreator( transform );
 const topShape = shapeCreator.createTopFaceBounds3( size );
 ```

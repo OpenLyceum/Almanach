@@ -65,15 +65,16 @@ tokenNode.addInputListener( new DragListener( {
 } ) );
 ```
 
-Dragging `tokenNode` now sets `model.positionProperty` to the pointer's position every frame, clamped so it never leaves `(-200, -150)`–`(200, 200)`. Because the view only observes `positionProperty` (never writes it), any other code that changes the position — a "center token" button, a reset — moves the node the same way a drag would.
+Dragging `tokenNode` now sets `model.positionProperty` to the pointer's position every frame, clamped so it never leaves `(-200, -150)`–`(200, 150)`. Because the view only observes `positionProperty` (never writes it), any other code that changes the position — a "center token" button, a reset — moves the node the same way a drag would.
 
 ## Making the bounds themselves dynamic
 
-Since `dragBoundsProperty` is a `Property<Bounds2>`, shrinking or growing the allowed region at runtime (e.g. to match a resizable container) is just setting a new `Bounds2` — the listener re-clamps on the next drag automatically, and also clamps the *current* value immediately if it's already outside the new bounds:
+Since `dragBoundsProperty` is a `Property<Bounds2>`, shrinking or growing the allowed region at runtime (e.g. to match a resizable container) is just setting a new `Bounds2` — the listener clamps against the new bounds on the next drag automatically. It does **not** clamp the *current* value when the bounds change, so if the token may already be outside the new region, move it back in yourself:
 
 ```ts
 function onContainerResized( newInteriorBounds: Bounds2 ): void {
   model.dragBoundsProperty.value = newInteriorBounds;
+  model.positionProperty.value = newInteriorBounds.closestPointTo( model.positionProperty.value );
 }
 ```
 

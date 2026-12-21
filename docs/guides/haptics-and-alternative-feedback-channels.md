@@ -33,7 +33,7 @@ Two distinct reasons a sim reaches for sound:
 
 ## Vibration: tappi
 
-`tappi`'s `vibrationManager` (`scenerystack/tappi`) is the haptic equivalent of `soundManager` — a central point that drives the device's vibration hardware in response to simulation events, using vibration "patterns" (a sequence of on/off durations and intensities) rather than raw single buzzes. See [vibrationManager and Vibration Patterns](/api/tappi/vibration-manager-and-patterns) for the API itself.
+`tappi`'s `vibrationManager` (`scenerystack/tappi`) is the haptic equivalent of `soundManager` — a central point that drives the device's vibration hardware in response to simulation events, using vibration "patterns" (arrays of alternating on/off durations; intensity is a separate manager-level HIGH/LOW setting) rather than raw single buzzes. See [vibrationManager and Vibration Patterns](/api/tappi/vibration-manager-and-patterns) for the API itself.
 
 Vibration is a narrower tool than sound for a simple hardware reason: it requires a device with a vibration motor the browser can actually drive (most phones/tablets; effectively no desktop browsers), so it's necessarily a *supplementary* channel layered on top of visual and/or sound feedback, never the only way an interaction communicates something. Where it earns its place is touch-first interactions where the device itself is already in the user's hand — confirming a drag has snapped into place, signaling a boundary has been reached, or reinforcing a discrete event (a collision, a successful match) with a physical pulse that doesn't require audio output at all (useful in shared/classroom settings where sound might be muted or inappropriate).
 

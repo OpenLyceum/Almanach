@@ -15,7 +15,7 @@ sourceRefs:
 
 # SimInfo
 
-`SimInfo` is a diagnostic snapshot — sim name/version, screen names, browser user agent, viewport size, WebGL support, and (when running under PhET-iO) data-stream/wrapper metadata — collected once when a [`Sim`](/api/joist/sim) starts up. `Sim` constructs exactly one internally (`this.simInfo = new SimInfo( this )`, an internal/private field); as a simulation author you don't construct one yourself or read it off `sim` directly. It exists mostly so PhET-iO's data stream can emit a `simStarted` event describing the environment, and to back the diagnostic info shown in the sim's About dialog.
+`SimInfo` is a diagnostic snapshot — sim name/version, screen names, browser user agent, viewport size, WebGL support, and (when running under PhET-iO) data-stream/wrapper metadata — collected once when a [`Sim`](/api/joist/sim) starts up. `Sim` constructs exactly one internally (`this.simInfo = new SimInfo( this )`, an internal/private field); as a simulation author you don't construct one yourself or read it off `sim` directly. It exists so PhET-iO's data stream can emit a `simStarted` event describing the environment, and so the same data is available on demand in PhET-iO state (it's a `PhetioObject` at `general.model.simInfo`); nothing else in joist (e.g. the About dialog) reads it.
 
 ```ts
 import type { SimInfoState } from 'scenerystack/sim';
@@ -39,10 +39,10 @@ Constructed once, internally, by `Sim`.
 | Field | Contents |
 | --- | --- |
 | `simName`, `simVersion`, `repoName` | The sim's display name, version string, and repository name |
-| `screens` | One `{ name, phetioID? }` entry per entry in `sim.screens` |
+| `screens` | One `{ name, phetioID? }` entry per entry in `sim.screens` (`name` falls back to the sim name when a screen has none) |
 | `url`, `userAgent`, `language`, `referrer`, `randomSeed` | Captured from `location`/`navigator`/`document`/the `randomSeed` query parameter at startup |
 | `window` | The browser viewport size at startup, as a `"widthxheight"` string |
-| `pixelRatio`, `isWebGLSupported`, `checkIE11StencilSupport`, `flags` | Rendering-capability diagnostics (device pixel ratio vs. backing-store ratio, WebGL availability, assorted browser input-capability flags) |
+| `pixelRatio`, `isWebGLSupported`, `checkIE11StencilSupport`, `flags` | Rendering-capability diagnostics (device pixel ratio vs. backing-store ratio, WebGL availability — `false` when the `webgl` query parameter is off — and a comma-separated `flags` string such as `pointerEnabled`, `offline`, `pixelRatioScaling`) |
 | `screenPropertyValue`, `wrapperMetadata`, `dataStreamVersion`, `phetioCommandProcessorProtocol` | Populated only when running under PhET-iO |
 
 ## Related

@@ -40,6 +40,7 @@ This is the same object shape accepted by `Property`'s second constructor argume
 | `isValidValue` | A custom `( value ) => boolean` predicate, checked in addition to any `valueType`/`validValues` |
 | `phetioType` | An `IOType` whose own `.validator` is checked as well — lets PhET-iO type definitions double as value validators |
 | `validators` | An array of nested `Validator` objects, all of which must pass |
+| `validationMessage` | A string (or `() => string`) prefixed to any error message; it is not one of the `VALIDATOR_KEYS`, so on its own it doesn't count as a validator |
 
 A validator object must specify at least one of these keys — `Validation.getValidatorValidationError()` (which `Validation.validateValidator()` asserts against) rejects an empty `{}`.
 

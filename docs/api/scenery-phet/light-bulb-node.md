@@ -56,7 +56,7 @@ new LightBulbNode(
 | `lightRaysNodeOptions` | `{}` | Options forwarded to the internal [`LightRaysNode`](/api/scenery-phet/light-rays-node) (`x`/`y` are computed automatically to center the rays behind the bulb) |
 
 ::: warning `brightnessProperty` must stay within `[0, 1]`, and updates pause while invisible
-`LightBulbNode` asserts that `brightnessProperty.value` is between `0` and `1` inclusive. For performance, it also skips recomputing the "on" image's opacity and the rays while the node is invisible, and only catches up (via a `visibleProperty` listener) the next time it becomes visible — so don't expect a `LightBulbNode` hidden behind another screen's content to be pixel-accurate the instant you show it if brightness changed many times while hidden; it will simply jump straight to the current value.
+`LightBulbNode` asserts that `brightnessProperty.value` is between `0` and `1` inclusive. For performance, it also skips recomputing the "on" image's opacity and the rays while the node is invisible, and only catches up (via a `visibleProperty` listener) the next time it becomes visible — it simply jumps straight to the current value. Only the bulb's own `visible` flag is checked; hiding an ancestor does not pause updates.
 :::
 
 `LightBulbNode` links to `brightnessProperty` for the lifetime of the Node and unlinks in its own `dispose()` override — see [Dispose and Memory Management](/patterns/dispose-and-memory-management) if you're creating and destroying bulbs dynamically (e.g. one per circuit element in a list).

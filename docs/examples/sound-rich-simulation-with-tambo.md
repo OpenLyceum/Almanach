@@ -83,6 +83,7 @@ import { ResetAllButton } from 'scenerystack/scenery-phet';
 import { SoundClip, PitchedPopGenerator, soundManager } from 'scenerystack/tambo';
 import { Vector2, Range } from 'scenerystack/dot';
 import { Property } from 'scenerystack/axon';
+import { ModelViewTransform2 } from 'scenerystack/phetcommon';
 import launchSound_mp3 from './launchSound_mp3.js';
 import boundaryReached_mp3 from './boundaryReached_mp3.js';
 
@@ -133,17 +134,22 @@ class SoundDemoScreenView extends ScreenView {
     } );
     soundManager.addSoundGenerator( dragPopGenerator );
 
+    // Model (0,0) sits 60px below the center of the layout bounds.
+    const modelViewTransform = ModelViewTransform2.createOffsetScaleMapping(
+      new Vector2( this.layoutBounds.centerX, this.layoutBounds.centerY + 60 ), 1
+    );
+
     const ballNode = new Circle( 15, {
       fill: 'cornflowerblue',
-      cursor: 'pointer',
-      centerY: this.layoutBounds.centerY + 60
+      cursor: 'pointer'
     } );
     model.positionProperty.link( position => {
-      ballNode.centerX = this.layoutBounds.centerX + position.x;
+      ballNode.center = modelViewTransform.modelToViewPosition( position );
     } );
 
     ballNode.addInputListener( new RichDragListener( {
       positionProperty: model.positionProperty,
+      transform: modelViewTransform,
       dragBoundsProperty: new Property( dragBounds ),
       drag: () => {
         const relativePitch = ( model.positionProperty.value.x - dragBounds.minX ) /
@@ -153,7 +159,8 @@ class SoundDemoScreenView extends ScreenView {
     } ) );
 
     this.children = [ ballNode, launchButton, resetAllButton ];
-    this.pdomOrder = [ launchButton, ballNode, resetAllButton ];
+    this.pdomPlayAreaNode.pdomOrder = [ launchButton, ballNode ];
+    this.pdomControlAreaNode.pdomOrder = [ resetAllButton ];
   }
 }
 ```

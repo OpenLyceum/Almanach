@@ -58,7 +58,7 @@ spritesNode.invalidatePaint(); // tell Sprites to repaint with the updated matri
 
 ## `SpriteImage`
 
-`new SpriteImage( image, offset: Vector2, providedOptions? )` — `image` is an `HTMLImageElement` or `HTMLCanvasElement` (or a `TReadOnlyProperty` of one), and `offset` is the 2D point (in image pixels, top-left origin) that should be treated as the sprite's local "center" — this is what a `SpriteInstance`'s matrix positions.
+`new SpriteImage( image, offset: Vector2, providedOptions? )` — `image` is an `ImageableImage` — the same sources [`Image`](/api/scenery/image) accepts (a URL string, `HTMLImageElement`, `HTMLCanvasElement`, or mipmap array) — or a `TReadOnlyProperty` of one, and `offset` is the 2D point (in image pixels, top-left origin) that should be treated as the sprite's local "center" — this is what a `SpriteInstance`'s matrix positions.
 
 | Option | Default | Effect |
 | --- | --- | --- |

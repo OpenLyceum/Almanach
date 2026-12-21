@@ -81,6 +81,6 @@ new ShadedSphereNode( diameter: number, providedOptions?: ShadedSphereNodeOption
 | `highlightDiameterRatio` | `0.5` | How large the highlight is, as a fraction of the diameter (must be `< 1`) |
 | `highlightXOffset` / `highlightYOffset` | `-0.4` / `-0.4` | Position of the highlight, as a fraction of the radius in `[-1, 1]` — negative values move it toward the top-left |
 
-::: tip `ShadedSphereNode` is the base for `AtomNode` and lens/bulb graphics elsewhere in scenery-phet
-Several other Nodes across scenerystack subclass `ShadedSphereNode` directly rather than reimplementing sphere shading — for example the `laser-pointer-node`'s glass lens. If you need a round, glossy indicator (a status light, a ball, an atom), check whether extending `ShadedSphereNode` covers it before building a custom gradient.
+::: tip `ShadedSphereNode` is reused for `AtomNode` and lens graphics elsewhere in scenerystack
+Other Nodes reuse `ShadedSphereNode` rather than reimplementing sphere shading — `nitroglycerin`'s `AtomNode` subclasses it directly, and `LaserPointerNode` composes one for its glass lens (configured via its `glassOptions`). If you need a round, glossy indicator (a status light, a ball, an atom), check whether extending `ShadedSphereNode` covers it before building a custom gradient.
 :::

@@ -31,7 +31,7 @@ dotRandom.sample( [ 'red', 'green', 'blue' ] ); // one randomly-chosen element
 ## Constructing your own instance
 
 ```ts
-new Random( { seed?: number | null } )
+new Random( providedOptions?: { seed?: number | null } )
 ```
 
 The single options object is optional; if `seed` is omitted or `null`, a random seed is generated via `Math.random()` once at construction. Passing a fixed numeric `seed` makes the entire sequence of subsequent calls deterministic and reproducible — useful for tests, or for anything that needs the same "random" sequence across runs.

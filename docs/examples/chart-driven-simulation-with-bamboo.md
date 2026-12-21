@@ -151,7 +151,8 @@ class CoolingCupScreenView extends ScreenView {
     } );
 
     this.children = [ temperatureReadout, chartNode, resetAllButton ];
-    this.pdomOrder = [ chartNode, resetAllButton ];
+    this.pdomPlayAreaNode.pdomOrder = [ chartNode ];
+    this.pdomControlAreaNode.pdomOrder = [ resetAllButton ];
   }
 }
 ```

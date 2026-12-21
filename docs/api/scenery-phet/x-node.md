@@ -43,7 +43,7 @@ new XNode( providedOptions?: XNodeOptions )
 | --- | --- | --- |
 | `length` | `22` | Length of the 'x' along its diagonal |
 | `legThickness` | `6` | Thickness of each of the 'x''s two strokes |
-| `lineWidth` (inherited `PathOptions`) | `1.5` | Stroke width around the 'x' shape's outline |
+| `lineWidth` (inherited `PathOptions`) | `1.5` | Stroke width around the 'x' shape's outline (only visible if you also set a `stroke`; none is set by default) |
 | `fill` (inherited `PathOptions`, via `PlusNode`) | `'black'` | Fill color of the 'x' |
 
 ::: tip `size` and `rotation` are not accepted

@@ -76,7 +76,7 @@ speedProperty.unlink( listener );
 | `initialValue` (getter) | The value the Property was constructed with |
 | `getInitialValue()` / `setInitialValue( value )` | Explicit accessors for the initial value; use `setInitialValue` sparingly, only when the "reset" value isn't known until after construction |
 | `reset()` | Sets the value back to `initialValue` |
-| `isSettable()` | Returns `true` for `Property` (subclasses like `DerivedProperty` override this to `false`) |
+| `isSettable()` | Returns `true` for `Property` (the `ReadOnlyProperty` base returns `false`, which `DerivedProperty` inherits) |
 | `dispose()` | Removes all listeners and marks the Property as disposed |
 | `isValueValid( value )` / `getValidationError( value )` | Check a candidate value against the Property's validator without setting it |
 

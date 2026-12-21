@@ -77,7 +77,7 @@ Both take the `ScreenView`'s `layoutBounds` and `visibleBoundsProperty` first, s
 
 | Option | Class | Default | Effect |
 | --- | --- | --- | --- |
-| `levelNumberProperty` | `FiniteStatusBar` | `null` | If set (and `levelNumberVisible`), shows a "Level N" label |
+| `levelNumberProperty` | `FiniteStatusBar` | `null` | If set (and `levelNumberVisible`, default `true`), shows a "Level N" label |
 | `challengeNumberProperty` / `numberOfChallengesProperty` | `FiniteStatusBar` | `null` / `null` | Must both be set or both be `null` (asserted); shows "Challenge N of M" |
 | `elapsedTimeProperty` / `timerEnabledProperty` | `FiniteStatusBar` | `null` / `null` | If both set, shows an `ElapsedTimeNode`, visible only while `timerEnabledProperty` is `true` |
 | `createScoreDisplay` | both | `ScoreDisplayLabeledNumber` (`FiniteStatusBar`) / `ScoreDisplayNumberAndStar` (`InfiniteStatusBar`) | Factory building the score-display `Node` — swap in any member of the [ScoreDisplay family](/api/vegas/score-display-family) |
@@ -85,7 +85,7 @@ Both take the `ScreenView`'s `layoutBounds` and `visibleBoundsProperty` first, s
 | `backButtonListener` | `InfiniteStatusBar` | no-op | Called when the back button (a `BackButton`) is pressed |
 | `messageNode` (constructor parameter) | `InfiniteStatusBar` | — | Arbitrary `Node` shown next to the back button, e.g. a `Text` describing the current activity |
 | `font` / `textFill` | `FiniteStatusBar` | `StatusBar.DEFAULT_FONT` / `StatusBar.DEFAULT_TEXT_FILL` | Applied to the level/challenge/score/timer text |
-| `barFill` / `barStroke` (inherited `StatusBarOptions`) | both | `'lightGray'` / `null` | The bar rectangle's own paint |
+| `barFill` / `barStroke` | both | `null` / `null` (`FiniteStatusBar` overrides the fill default) · `'lightGray'` / `null` (`InfiniteStatusBar`, inherited from `StatusBarOptions`) | The bar rectangle's own paint |
 | `floatToTop` (inherited `StatusBarOptions`) | both | `false` | `true` floats the bar to the top of the browser's visible bounds instead of `layoutBounds`' top |
 
 ## Methods

@@ -13,11 +13,12 @@ sourceRefs:
 
 # MagnifyingGlassNode
 
-`MagnifyingGlassNode` (from `scenerystack/scenery-phet`) draws a magnifying glass: a stroked circle (the "glass") with a short diagonal line (the "handle") extending from its lower-left, built entirely from `Circle` and `Line` — no image assets. It optionally centers an arbitrary icon `Node` inside the glass, which is how [`ZoomButton`](/api/scenery-phet/zoom-button-groups) and `MagnifyingGlassZoomButtonGroup` place a "+" or "−" sign inside the lens.
+`MagnifyingGlassNode` (from `scenerystack/scenery-phet`) draws a magnifying glass: a stroked circle (the "glass") with a short diagonal line (the "handle") extending at 45° from its lower-right (the source comment says "lower-left", but the handle is drawn toward +x/+y), built entirely from `Circle` and `Line` — no image assets. It optionally centers an arbitrary icon `Node` inside the glass, which is how [`ZoomButton`](/api/scenery-phet/zoom-button-groups) and `MagnifyingGlassZoomButtonGroup` place a "+" or "−" sign inside the lens.
 
 ```ts
 import { MagnifyingGlassNode } from 'scenerystack/scenery-phet';
 import { PlusNode } from 'scenerystack/scenery-phet';
+import { Dimension2 } from 'scenerystack/dot';
 ```
 
 ## A minimal example
@@ -47,10 +48,10 @@ new MagnifyingGlassNode( providedOptions: MagnifyingGlassNodeOptions )
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `glassRadius` | `15` | Radius of the circular glass; also drives the glass's stroke width (`0.25 × glassRadius`) and the handle's length/thickness |
+| `glassRadius` | `15` | Radius of the circular glass; also drives the glass's stroke width (`0.25 × glassRadius`) and the handle's length/thickness (`0.4 × glassRadius`) |
 | `glassFill` | `'white'` | Fill of the glass interior |
 | `glassStroke` | `'black'` | Stroke color of both the glass rim and the handle |
-| `icon` | `null` | An optional `Node`, centered inside the glass if provided (`content` itself is not settable — the glass and handle are always built) |
+| `icon` | `null` | An optional `Node`, centered inside the glass if provided (`children` is not settable — the glass and handle are always built) |
 
 ::: tip It's a pure icon `Node`, not a button
 `MagnifyingGlassNode` has no interactive behavior of its own — it's just the drawn glyph. To make it clickable, wrap it as the `content` of a [`RectangularPushButton`](/api/sun/rectangular-push-button) yourself, or use the pre-built [`ZoomButton` / zoom button groups](/api/scenery-phet/zoom-button-groups), which already do exactly that.

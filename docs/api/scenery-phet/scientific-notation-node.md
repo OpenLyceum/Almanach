@@ -37,7 +37,7 @@ const notationNode = new ScientificNotationNode( valueProperty, {
 // displays "2.34 x 10⁻⁴" (10 with a small, raised exponent)
 
 valueProperty.value = 8000;
-// showIntegersAsMantissaOnly defaults to false, so this still displays as "8 x 10³"
+// showIntegersAsMantissaOnly defaults to false, so this still displays as "8.00 x 10³"
 ```
 
 ## Constructor
@@ -62,6 +62,7 @@ new ScientificNotationNode(
 | `showZeroAsInteger` | `true` | If `true`, a zero mantissa displays as `'0'` instead of `'0 x 10^E'` |
 | `showZeroExponent` | `false` | If `false`, an exponent of `0` displays as just the mantissa (`'M'`) instead of `'M x 10^0'` |
 | `nullValueString` | `MathSymbols.NO_VALUE` | Displayed string when `valueProperty`'s value is `null` |
+| `exponentXSpacing` / `exponentYOffset` / `capHeightScale` | `2` / `0` / `0.75` | Fine-tuning for the exponent's horizontal gap, vertical offset from the cap line, and the cap-height estimate |
 
 ## Static method
 

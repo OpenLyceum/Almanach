@@ -45,8 +45,9 @@ The input `elements` array must list atoms **in the order they should appear in 
 | --- | --- |
 | `carbonHillSortValue( element )` | Sort key when the molecule contains carbon — carbon first, then hydrogen, then other elements alphabetically |
 | `nonCarbonHillSortValue( element )` | Sort key for molecules without carbon — alphabetical by element symbol, with two-letter symbols after one-letter symbols sharing the same first character |
+| `hillOrderedSymbol( elements )` | Picks the sorter above (carbon or non-carbon, depending on whether `elements` contains carbon), sorts with `_.sortBy`, and returns `createSymbol()` of the result — an HTML Hill-order formula |
 
-These return integers suitable for `Array.sort()` — lower values sort earlier. See the [Hill system](https://en.wikipedia.org/wiki/Hill_system) for the convention they implement.
+The two sort-value functions return integer sort *keys* (for `_.sortBy` or a comparator like `( a, b ) => key( a ) - key( b )`), not comparators themselves — lower values sort earlier. See the [Hill system](https://en.wikipedia.org/wiki/Hill_system) for the convention they implement.
 
 ::: tip Prefer prebuilt molecule Nodes for common formulas
 Nitroglycerin also exports dozens of ready-made `*Node` classes (`H2ONode`, `CO2Node`, …) and [`MoleculeNode`](/api/nitroglycerin/molecule-node) for drawing. Reach for `ChemUtils` when your sim builds formulas dynamically from a model's atom list rather than from a fixed chemical identity.

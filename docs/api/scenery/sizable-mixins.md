@@ -32,8 +32,8 @@ class FillBar extends Sizable( Node ) {
     this.background = new Rectangle( 0, 0, 0, 20, { fill: 'teal' } );
     this.addChild( this.background );
 
-    // Mutate sizable options AFTER the super() call, in a later mutate() — see the warning below.
-    this.mutate( { minimumWidth: 20 } );
+    // Set sizable values AFTER the super() call — see the warning below.
+    this.localMinimumWidth = 20;
 
     this.preferredWidthProperty.link( preferredWidth => {
       this.background.rectWidth = preferredWidth ?? this.minimumWidth ?? 0;
@@ -71,5 +71,5 @@ Once `bar` is `WidthSizable`, `HBox`/`FlowBox` recognizes it as resizable and �
 | `extendsWidthSizable( node )` / `extendsHeightSizable( node )` / `extendsSizable( node )` | Whether a Node was constructed *with* the trait at all, regardless of its current boolean value |
 
 ::: warning Set sizable options from a later `mutate()`, not the constructor options passed to `super()`
-The properties these mixins add (`preferredWidthProperty`, etc.) aren't initialized until partway through the mixed-in constructor. If you pass `widthSizable`-related options directly into the `Node` options object handed to `super()` in your subclass constructor, they'll fail — assertions catch this, but it's easy to trip over. Apply them via a follow-up `this.mutate( { ... } )` call after `super()` returns, as in the example above.
+The properties these mixins add (`preferredWidthProperty`, etc.) aren't initialized until partway through the mixed-in constructor. If you pass `widthSizable`-related options directly into the `Node` options object handed to `super()` in your subclass constructor, they'll fail — assertions catch this, but it's easy to trip over. Apply them after `super()` returns — via the setters (as in the example above) or a follow-up `this.mutate( { ... } )`. Note that the mixins' public return types (`SuperType & Constructor<TSizable>` etc.) keep the base class's `mutate()` signature, so in a `Sizable( Node )` subclass `this.mutate( { minimumWidth: 20 } )` is a TypeScript error (not in `NodeOptions`) even though it works at runtime — prefer the setters, or type your subclass's own `mutate()` override.
 :::

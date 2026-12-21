@@ -54,7 +54,7 @@ new PlayPauseButton(
 | `scaleFactorWhenNotPlaying` | `1` | Scales the button up (or down) while showing the "play" icon — PhET convention is to enlarge the play button when pressing it does *not* immediately resume stepping the model |
 | `includeGlobalHotkey` | `true` for `PlayPauseButton` specifically | Wires the `alt+K` global hotkey (via `PlayControlButton.TOGGLE_PLAY_HOTKEY_DATA`) to toggle `isPlayingProperty`, when interactive description is supported |
 | `startPlayingAccessibleName` / `endPlayingAccessibleName` | localized "Play" / "Pause" strings | PDOM accessible names for each state |
-| `valueOnSoundPlayer` / `valueOffSoundPlayer` | shared `'play'` / `'pause'` sound players | Sounds played on each toggle direction |
+| `valueOnSoundPlayer` / `valueOffSoundPlayer` | shared `'play'` / `'pause'` sound players | Sounds played on each toggle direction when toggled via the global hotkey (pointer presses use the toggle button's own sound players) |
 
 ## Public API
 

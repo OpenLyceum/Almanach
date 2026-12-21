@@ -59,7 +59,7 @@ new ScreenIcon( iconNode: Node, providedOptions?: ScreenIconOptions )
 `iconNode` is scaled uniformly (never stretched) by `Math.min` of the two proportion-based limits, then centered on the background — so a non-square icon never overflows either dimension.
 
 ::: tip `homeScreenIcon` and `navigationBarIcon` must share the same aspect ratio
-`Screen` asserts this at construction time, because the navigation bar's icon is effectively a scaled-down version of the home screen's — if you only build one `ScreenIcon`, `navigationBarIcon` defaults to a scaled copy of `homeScreenIcon`, which is usually what you want. Build `navigationBarIcon` separately (with `size: Screen.MINIMUM_NAVBAR_ICON_SIZE`) only if the two icons genuinely need different content, not just different sizes.
+`Screen` asserts this at construction time (each icon is validated against the aspect ratio of `MINIMUM_HOME_SCREEN_ICON_SIZE` / `MINIMUM_NAVBAR_ICON_SIZE`, which are equal), because the navigation bar's icon is effectively a scaled-down version of the home screen's — if you only build one `ScreenIcon`, `navigationBarIcon` defaults to that same `homeScreenIcon` instance, which is usually what you want. Build `navigationBarIcon` separately (with `size: Screen.MINIMUM_NAVBAR_ICON_SIZE`) only if the two icons genuinely need different content, not just different sizes.
 :::
 
 ## Related

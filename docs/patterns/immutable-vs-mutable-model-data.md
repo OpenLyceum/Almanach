@@ -68,7 +68,7 @@ Not everything should be wrapped in a fresh object on every change. In-place mut
 // avoids allocating a new Vector2 per particle per frame, and nothing observes
 // each particle's position as an individual Property - only the aggregate render matters.
 for ( const particle of particles ) {
-  particle.position.add( particle.velocity.timesScalar( dt ) ); // in-place, by design
+  particle.position.addXY( particle.velocity.x * dt, particle.velocity.y * dt ); // in-place, no temporary Vector2
 }
 ```
 

@@ -43,8 +43,8 @@ const linearEquationPlot = new LinearEquationPlot( chartTransform, 2, 1, {
   lineWidth: 2
 } );
 
-// A vertical line at x = 3.
-const verticalLine = new LinearEquationPlot( chartTransform, Infinity, 3 );
+// A vertical line. With an infinite slope it is always drawn at model x = 0; b is ignored.
+const verticalLine = new LinearEquationPlot( chartTransform, Infinity, 0 );
 ```
 
 ## Constructor
@@ -53,7 +53,7 @@ const verticalLine = new LinearEquationPlot( chartTransform, Infinity, 3 );
 new LinearEquationPlot( chartTransform: ChartTransform, m: number, b: number, providedOptions?: LinearEquationPlotOptions )
 ```
 
-`m` is the slope (`Infinity`/`-Infinity` for a vertical line), and `b` is the y-intercept. `LinearEquationPlotOptions` adds no options of its own beyond whatever it inherits from `LineOptions` (e.g. `stroke`, `lineWidth`); `stroke` defaults to `'black'` and `lineWidth` defaults to `1`.
+`m` is the slope (`Infinity`/`-Infinity` for a vertical line, which is always drawn at model x = 0 regardless of `b`), and `b` is the y-intercept. `LinearEquationPlotOptions` adds no options of its own beyond whatever it inherits from `LineOptions` (e.g. `stroke`, `lineWidth`); `stroke` defaults to `'black'` and `lineWidth` defaults to `1`.
 
 ## Methods
 

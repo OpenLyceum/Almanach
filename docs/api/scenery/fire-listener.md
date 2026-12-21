@@ -79,7 +79,7 @@ button.addInputListener( new FireListener( {
 | `interrupt()` | Cancels an in-progress press without treating it as a normal release (no `fire()` on `FireListener`) |
 | `dispose()` | Releases the listener's `Property`/`Emitter` resources |
 
-`FireListener` additionally exposes `fire( event )` (invoke the fire callback directly) and `click( event, callback? )` (used by PDOM/accessibility interactions to press-and-release in one step).
+`FireListener` additionally exposes `fire( event )` (invoke the fire callback directly). Both classes also have `click( event, callback? )` (used by PDOM/accessibility interactions to press-and-release in one step); `FireListener`'s override fires on that click unless interrupted.
 
 ::: tip Use `FireListener` for buttons, `PressListener`/`DragListener` for everything else
 If you just need "clicked," reach for `FireListener` — it already integrates with keyboard/PDOM activation. If you need to track pointer movement while pressed (dragging a `Node` around), use `PressListener` directly or [`DragListener`](/guides/scenery-input), which builds on the same `press`/`release`/`drag` shape.

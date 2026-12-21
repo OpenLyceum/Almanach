@@ -59,12 +59,14 @@ Common UI components from `sun` (buttons, sliders, checkboxes) come with sensibl
 
 ## Focus order with pdomOrder
 
-By default, PDOM order follows scene-graph order, which is a *rendering* order and often wrong for traversal. Set `pdomOrder` on a parent to control it explicitly:
+By default, PDOM order follows scene-graph order, which is a *rendering* order and often wrong for traversal. Set `pdomOrder` on a parent to control it explicitly. Inside a `ScreenView` subclass, set it on the protected `pdomPlayAreaNode`/`pdomControlAreaNode` (setting `pdomOrder` on the `ScreenView` itself throws):
 
 ```ts
-screenView.pdomOrder = [
+this.pdomPlayAreaNode.pdomOrder = [
+  bodyNode         // draggable — see /patterns/drag-listeners
+];
+this.pdomControlAreaNode.pdomOrder = [
   massControlPanel,
-  bodyNode,        // draggable — see /patterns/drag-listeners
   gridCheckbox,
   resetAllButton
 ];

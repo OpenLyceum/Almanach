@@ -42,13 +42,13 @@ const soundMenuItem = new MenuItem(
 );
 ```
 
-The constructor is positional and PhET-menu-specific: `closeCallback` runs first (typically hiding the menu popup), then `callback` runs the item's actual action. `present` lets a menu build a consistent, fixed set of `MenuItem`s across runtimes while hiding ones that don't apply in a given context (rather than conditionally omitting them, which would change PhET-iO's API shape). `shouldBeHiddenWhenLinksAreNotAllowed` ties the item's `visibleProperty` to `scenerystack/scenery`'s `allowLinksProperty`, for items whose action is a link that some embedding contexts must suppress.
+The constructor is positional and PhET-menu-specific: `closeCallback` runs first (typically hiding the menu popup), then `callback` runs the item's actual action. `present` is stored as a public read-only field (`MenuItem` doesn't act on it) so that a menu can build a consistent, fixed set of `MenuItem`s across runtimes while leaving out of the display the ones that don't apply in a given context (rather than conditionally omitting them, which would change PhET-iO's API shape). `shouldBeHiddenWhenLinksAreNotAllowed` ties the item's `visibleProperty` to `scenerystack/scenery`'s `allowLinksProperty`, for items whose action is a link that some embedding contexts must suppress.
 
 ## Options
 
 | Option | Effect |
 | --- | --- |
-| `separatorBefore` | Draws a horizontal rule between this item and the previous one |
+| `separatorBefore` | Stored as the public `separatorBefore` flag; `MenuItem` draws nothing itself — the containing menu reads it and draws a horizontal rule between this item and the previous one |
 | `checkedProperty` | If provided, shows/hides a checkmark to the left of the label based on this `boolean` Property |
 | `textFill` | Fill for the label `Text` (default `'black'`) |
 

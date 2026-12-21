@@ -62,12 +62,12 @@ Beyond the `isPressedProperty`/`isOverProperty`/`isHoveringProperty`/`isHighligh
 | `canClick()` | Whether a programmatic `click()` could currently succeed |
 | `click( event, callback? )` | Simulates a full press-then-release from a single PDOM click event; used internally by [`FireListener`](/api/scenery/fire-listener) and accessible-input handling |
 | `focus( event )` / `blur()` | Called by scenery's focus system to update `isFocusedProperty`; not something you typically call directly |
-| `step()` | Advances any pending collapsed drag event (see `collapseDragEvents`); called automatically if the listener is registered appropriately |
+| `step()` | Flushes any pending collapsed drag event (see `collapseDragEvents`); per source, you should call this every frame yourself when `collapseDragEvents: true` |
 | `setCreatePanTargetBounds( fn )` | Supplies a callback returning the `Bounds2` that [`AnimatedPanZoomListener`](/api/scenery/animated-pan-zoom-listener) should keep in view while this listener is pressed — useful when the pressed/dragged region differs from the listener's Node bounds |
 
 ## `useInputListenerCursor`
 
-`useInputListenerCursor: true` makes any Node this listener is attached to adopt `pressCursor` as its effective cursor whenever that Node's own `cursor` is `null` — a small convenience so you don't have to set `cursor: 'pointer'` on the Node separately from configuring the listener's `pressCursor`.
+`useInputListenerCursor: true` makes any Node this listener is attached to adopt `pressCursor` as its effective cursor whenever that Node's own `cursor` is `null` (only while the listener is enabled and `attach: true`) — a small convenience so you don't have to set `cursor: 'pointer'` on the Node separately from configuring the listener's `pressCursor`.
 
 ::: tip Reach for PressListener directly when the interaction isn't "fire" or "drag"
 If the shape of the interaction is genuinely custom — press-and-hold-to-charge, multi-touch gesture recognition, or anything that needs `isOverOrFocusedProperty`/`overPointers` — build on `PressListener` directly rather than working around `FireListener`'s fire semantics or `DragListener`'s coordinate machinery. Both of those subclasses exist specifically to save you from reimplementing this state for the two most common cases.

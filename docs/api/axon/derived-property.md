@@ -70,7 +70,7 @@ Rather than writing a derivation by hand for common cases, `DerivedProperty` off
 | `DerivedProperty.deriveAny( dependencies, derivation )` | Escape hatch for more than 15 dependencies or a dynamically-sized dependency array |
 
 ```ts
-import { BooleanProperty } from 'scenerystack/axon';
+import { BooleanProperty, DerivedProperty } from 'scenerystack/axon';
 
 const isRunningProperty = new BooleanProperty( true );
 const isEnabledProperty = new BooleanProperty( true );
@@ -79,7 +79,7 @@ const isActiveProperty = DerivedProperty.and( [ isRunningProperty, isEnabledProp
 ```
 
 ::: warning Read-only — and remember to dispose
-`DerivedProperty` overrides `set`/`value=` to throw; it's read-only by design (`phetioReadOnly: true` internally). It also `lazyLink`s to every dependency in its constructor, so an undisposed `DerivedProperty` keeps its dependencies alive — always call `.dispose()` when the derived value is no longer needed, symmetric with any Property you construct yourself.
+`DerivedProperty` extends `ReadOnlyProperty`, where `set` and the `value` setter are `protected`, so assigning to it is a type error; it's read-only by design (`phetioReadOnly: true` internally). It also `lazyLink`s to every dependency in its constructor, so an undisposed `DerivedProperty` keeps its dependencies alive — always call `.dispose()` when the derived value is no longer needed, symmetric with any Property you construct yourself.
 :::
 
 If you need to react to several Properties without producing a *new* Property value — just running a side-effecting callback — use [`Multilink`](/api/axon/multilink) instead.

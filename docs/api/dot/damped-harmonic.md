@@ -42,7 +42,7 @@ new DampedHarmonic(
 | Parameter | Effect |
 | --- | --- |
 | `a` | Coefficient on `x''` (e.g. mass) — must be finite and non-zero |
-| `b` | Coefficient on `x'` (damping) — must be finite; `a` and `b` must share the same sign, since negative damping (relative to `a`) doesn't correspond to a physical damped system this class solves |
+| `b` | Coefficient on `x'` (damping) — must be finite; `b / a` must be `>= 0` (so `b` is zero or shares `a`'s sign), since negative damping (relative to `a`) doesn't correspond to a physical damped system this class solves |
 | `c` | Coefficient on `x` (restoring force / spring constant) — must be finite and non-zero; `a` and `c` must share the same sign |
 | `initialValue` | `x(0)` |
 | `initialDerivative` | `x'(0)` |

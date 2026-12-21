@@ -73,7 +73,7 @@ All four classes accept the same button-appearance options as [`RectangularPushB
 | `valueOffSoundPlayer` | Sound played when the bound value becomes the "off" value |
 | `valueOnSoundPlayer` | Sound played when the bound value becomes the "on" value |
 
-`BooleanRectangularToggleButton`/`BooleanRoundToggleButton` additionally derive a default `accessibleName` from the `trueNode`/`falseNode` content if neither has one set explicitly and you don't provide `accessibleName` yourself.
+`BooleanRectangularToggleButton` additionally derives a default `accessibleName` from the `trueNode`/`falseNode` content (switching with the Property's value) when both Nodes contain findable text and you don't provide `accessibleName` yourself. `BooleanRoundToggleButton` does not do this, so pass `accessibleName` explicitly there.
 
 ::: tip Toggle buttons don't need resetting themselves
 A toggle button has no state of its own — it only reflects the bound `Property`. To make a play/pause or mute/unmute control participate correctly in "Reset All," reset the underlying `BooleanProperty`, not the button; see the [Reset All pattern](/patterns/reset-all-pattern).

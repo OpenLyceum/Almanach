@@ -30,7 +30,7 @@ import { Shape, Segment } from 'scenerystack/kite';
 const shape = new Shape().moveTo( 0, 0 ).lineTo( 100, 0 ).quadraticCurveTo( 150, 50, 100, 100 );
 
 for ( const subpath of shape.subpaths ) {
-  for ( const segment: Segment of subpath.segments ) {
+  for ( const segment of subpath.segments ) {
     // Every segment, regardless of concrete type, supports this same API:
     console.log( segment.start.toString(), '->', segment.end.toString() );
     console.log( 'arc length:', segment.getArcLength() );

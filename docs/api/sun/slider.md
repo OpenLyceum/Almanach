@@ -20,7 +20,7 @@ sourceRefs:
 
 # Slider
 
-`Slider` (from `scenerystack/sun`) is the class that actually implements dragging a thumb along a track, clamped to a `Range` and written into a numeric `Property` — [`HSlider`](/api/sun/hslider) and `VSlider` are both thin subclasses that only fix `orientation`. Reach for `HSlider`/`VSlider` for ordinary fixed-orientation sliders; use `Slider` directly when the orientation itself needs to vary at runtime (e.g. a control that flips between a horizontal and vertical layout depending on screen size), or when writing code generic over `Orientation` that shouldn't have to pick between two classes.
+`Slider` (from `scenerystack/sun`) is the class that actually implements dragging a thumb along a track, clamped to a `Range` and written into a numeric `Property` — [`HSlider`](/api/sun/hslider) and `VSlider` are both thin subclasses that only fix `orientation`. Reach for `HSlider`/`VSlider` for ordinary fixed-orientation sliders; use `Slider` directly when the orientation is only known from a variable at construction time (e.g. a factory that builds a horizontal or vertical control depending on a layout setting), or when writing code generic over `Orientation` that shouldn't have to pick between two classes. The orientation is fixed once constructed; it cannot be changed afterward.
 
 ```ts
 import { Slider } from 'scenerystack/sun';
@@ -42,7 +42,7 @@ slider.addMajorTick( 50, new Text( '50', { fontSize: 14 } ) );
 slider.addMajorTick( 100, new Text( '100', { fontSize: 14 } ) );
 ```
 
-`Slider`'s constructor signature, `positionProperty`/`Range` handling, tick marks (`addMajorTick`/`addMinorTick`), and most options are identical to what [`HSlider`](/api/sun/hslider) documents — that page's options table (`trackSize`, `thumbSize`, `enabledRangeProperty`, `constrainValue`, `trackNode`/`thumbNode`, …) all come from `Slider` itself. The one option `HSliderOptions` removes that `Slider` still has is `orientation`.
+`Slider`'s constructor signature (`valueProperty, range, options?` — though unlike `HSlider`/`VSlider`, `Slider` also accepts a `TReadOnlyProperty<Range>` for `range`, which is then used as the default `enabledRangeProperty`), tick marks (`addMajorTick`/`addMinorTick`), and most options are identical to what [`HSlider`](/api/sun/hslider) documents — that page's options table (`trackSize`, `thumbSize`, `enabledRangeProperty`, `constrainValue`, `trackNode`/`thumbNode`, …) all come from `Slider` itself. The one option `HSliderOptions` removes that `Slider` still has is `orientation`.
 
 <SceneryDemo demo="slider" />
 
@@ -52,9 +52,9 @@ slider.addMajorTick( 100, new Text( '100', { fontSize: 14 } ) );
 | --- | --- |
 | `HSlider` | `orientation: Orientation.HORIZONTAL` |
 | `VSlider` | `orientation: Orientation.VERTICAL` |
-| `Slider` | Neither — `orientation` defaults to `Orientation.HORIZONTAL` but can be set (or swapped) explicitly |
+| `Slider` | Neither — `orientation` defaults to `Orientation.HORIZONTAL` but can be set explicitly at construction |
 
-When `orientation` is `Orientation.VERTICAL`, `Slider` swaps `trackSize`/`thumbSize` and the touch/mouse-area dilation options internally (since you always describe dimensions as if the slider were horizontal, then it's rotated), so client code doesn't need its own orientation-swapping logic.
+When `orientation` is `Orientation.VERTICAL`, you describe `trackSize`/`thumbSize` and the thumb's touch/mouse-area dilations in vertical terms (e.g. `trackSize: new Dimension2( 5, 160 )` above), and `Slider` swaps them internally — it builds the parts horizontally and then rotates them — so client code doesn't need its own orientation-swapping logic.
 
 ## Public API worth knowing beyond HSlider's table
 

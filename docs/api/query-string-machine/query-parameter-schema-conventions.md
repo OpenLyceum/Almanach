@@ -22,7 +22,7 @@ Each key passed to `QueryStringMachine.getAll` (see `QSMSchemaObject`, exported 
 import type { QSMSchemaObject } from 'scenerystack/query-string-machine';
 ```
 
-## The five schema types
+## The six schema types
 
 | `type` | Result TS type | Fields |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ import type { QSMSchemaObject } from 'scenerystack/query-string-machine';
 | `'number'` | `number` | `defaultValue?: number` |
 | `'string'` | `string \| null` | `defaultValue?: string \| null` |
 | `'array'` | `T[]` | `elementSchema: Schema` (required), `separator?: string` (single character, default `','`), `defaultValue?: readonly T[] \| null` |
-| `'custom'` | Whatever `parse` returns | `parse: ( str: string ) => T` (required) |
+| `'custom'` | Whatever `parse` returns | `parse: ( str: string ) => T` (required), `defaultValue?: T` |
 
 All types additionally accept `public` and `private` (below). `validValues`/`isValidValue` are supported only on `'number'`, `'string'`, `'array'`, and `'custom'` schemas — `'flag'` and `'boolean'` schemas do not accept either (their only two possible values, `true`/`false`, make an extra validity check redundant).
 
@@ -66,6 +66,8 @@ const screensSchema: QSMSchemaObject = {
 ## `'custom'` schemas hand parsing to you entirely
 
 ```ts
+import { Color } from 'scenerystack/scenery';
+
 const colorSchema: QSMSchemaObject = {
   backgroundColor: {
     type: 'custom',
@@ -81,7 +83,7 @@ const colorSchema: QSMSchemaObject = {
 
 `QueryStringMachine` asserts all of the following before it will parse a value, throwing immediately if violated:
 
-- `type` is present and is one of the five known types.
+- `type` is present and is one of the six known types.
 - `validValues` and `isValidValue` are not both present on the same schema.
 - `defaultValue`, if present, passes that type's own `isValidValue` check (and must be a member of `validValues` if both are given).
 - `public: true` requires `defaultValue` to be present, except for `'flag'` schemas.

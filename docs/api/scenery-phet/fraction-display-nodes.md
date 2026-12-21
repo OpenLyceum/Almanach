@@ -20,7 +20,9 @@ sourceRefs:
 Four small `scenerystack/scenery-phet` Nodes share a common motivation: rendering mathematical marks (fractions, mixed numbers, plus/minus signs) as precisely-positioned shapes instead of relying on a font's glyphs for `-`, `+`, or a fraction bar. Font rendering of `-` and `+` varies across platforms and is hard to center reliably (particularly on Windows), so PhET builds these as `Rectangle`/`Path` primitives instead. `MixedFractionNode` and `PropertyFractionNode` build on the same idea for fractions — a numerator, a denominator, an optional whole-number part, and a hand-drawn horizontal line (a "vinculum") between them.
 
 ```ts
-import { MixedFractionNode, PropertyFractionNode, MinusNode, PlusNode } from 'scenerystack/scenery-phet';
+import { MixedFractionNode, PropertyFractionNode, MinusNode, PlusNode, PhetFont } from 'scenerystack/scenery-phet';
+import { NumberProperty } from 'scenerystack/axon';
+import { Dimension2 } from 'scenerystack/dot';
 ```
 
 ## MixedFractionNode
@@ -68,8 +70,8 @@ const liveFraction = new PropertyFractionNode( numeratorProperty, denominatorPro
 | Option | Default | Effect |
 | --- | --- | --- |
 | `type` | `PropertyFractionNode.DisplayType.IMPROPER` | `IMPROPER` shows e.g. `5/3`; `MIXED` shows e.g. `1 2/3`, splitting off the whole-number part |
-| `simplify` | `false` | When `true` and the fraction is a whole number, hides the fraction part (governed by `showZeroImproperFraction`) |
-| `showZeroImproperFraction` | `true` | With `simplify: true`, controls whether a numerator of `0` still shows an empty/zero fraction part or hides it entirely |
+| `simplify` | `false` | Only affects `MIXED`. When `true`, hides the whole-number part for a nonzero proper fraction (e.g. `2/3`, not `0 2/3`), and may hide the fraction part (governed by `showZeroImproperFraction`) |
+| `showZeroImproperFraction` | `true` | With `MIXED` + `simplify: true`: if `true`, the fraction part is hidden only when the numerator is `0`; if `false`, it is hidden whenever the numerator is a multiple of the denominator (a whole number) |
 
 `PropertyFractionNode.DisplayType` is an `EnumerationDeprecated` with two values, `IMPROPER` and `MIXED`. Call `dispose()` when you're done with a `PropertyFractionNode` — it unlinks its own listeners from both Properties.
 
@@ -87,7 +89,7 @@ const minusSign = new MinusNode( { size: new Dimension2( 16, 3 ) } );
 const plusSign = new PlusNode( { size: new Dimension2( 16, 3 ) } );
 ```
 
-Both take a single `size: Dimension2` option (default `20×5`) — `width` is the overall length of the sign, `height` is its stroke thickness — plus whatever `Rectangle`/`Path` options apply (`fill` defaults to `'black'` for both). `MinusNode` asserts `size.width >= size.height`. Both have their origin at the upper-left of their bounding box, like any other `Node`.
+Both take a single `size: Dimension2` option (default `20×5`) — `width` is the overall length of the sign, `height` is its stroke thickness — plus whatever `Rectangle`/`Path` options apply (`fill` defaults to `'black'` for both). `MinusNode` asserts `size.width >= size.height`. Note that `MinusNode`'s options argument is required in its TypeScript signature (`new MinusNode( providedOptions: MinusNodeOptions )`), so pass at least `{}`; `PlusNode`'s is optional. Both have their origin at the upper-left of their bounding box, like any other `Node`.
 
 ::: tip These are marks, not editable text
 None of these four Nodes accept a string or format pattern — they're geometric marks assembled from primitives. If you need a fraction embedded inside a larger internationalized sentence (e.g. "add 1/2 cup"), compose it with `RichText`/`StringProperty` patterns instead; reach for this family when you want a big, standalone, visually precise fraction or sign, independent of any specific font's glyph metrics.

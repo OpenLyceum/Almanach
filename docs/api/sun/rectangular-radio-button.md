@@ -17,7 +17,7 @@ sourceRefs:
 
 # RectangularRadioButton
 
-`RectangularRadioButton<T>` (from `scenerystack/sun/buttons`, re-exported from `scenerystack/sun`) is a single boxed, flat-appearance button that changes a `Property<T>` to a fixed value when pressed and shows itself as "selected" when the Property already equals that value. It's the individual button [`RectangularRadioButtonGroup`](/api/sun/radio-button-group) creates one of per item — you construct it directly only for a standalone boxed toggle outside of a managed group. Compare with [`AquaRadioButton`](/api/sun/aqua-radio-button), the flat circular equivalent used by `AquaRadioButtonGroup`.
+`RectangularRadioButton<T>` (from `scenerystack/sun`) is a single boxed, flat-appearance button that changes a `Property<T>` to a fixed value when pressed and shows itself as "selected" when the Property already equals that value. It's the individual button [`RectangularRadioButtonGroup`](/api/sun/radio-button-group) creates one of per item — you construct it directly only for a standalone boxed toggle outside of a managed group. Compare with [`AquaRadioButton`](/api/sun/aqua-radio-button), the flat circular equivalent used by `AquaRadioButtonGroup`.
 
 ```ts
 import { RectangularRadioButton } from 'scenerystack/sun';
@@ -38,7 +38,7 @@ The constructor is `( property, value, options? )` — unlike `AquaRadioButton`,
 
 ## Options
 
-`RectangularRadioButtonOptions` is `RectangularButtonOptions` with a few PhET-iO/accessibility-only options trimmed off (they don't make sense on a single radio button — e.g. `enabledProperty`), plus:
+`RectangularRadioButtonOptions` is `RectangularButtonOptions` with `enabledProperty`, `enabled`, and `voicingFocusListener` removed (they don't make sense on a single radio button) and the accessibility options trimmed to the high-level set, plus:
 
 | Option | Default | Effect |
 | --- | --- | --- |

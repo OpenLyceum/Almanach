@@ -29,7 +29,7 @@ temperatureRange.getCenter();             // 50
 
 ## Constructing a range
 
-The constructor takes `min` and `max` directly: `new Range( min, max )`. Both `min` and `max` are also settable properties (`range.min = 10`), with an internal assertion that `min <= max` is maintained at all times.
+The constructor takes `min` and `max` directly: `new Range( min, max )`. Both `min` and `max` are also settable properties (`range.min = 10`); the setters assert that `min <= max` is maintained (the constructor itself doesn't check, which is how `Range.NOTHING` can exist).
 
 | Static | Meaning |
 | --- | --- |

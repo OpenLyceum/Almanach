@@ -50,7 +50,7 @@ The constructor `new Shape()` starts empty (or you can pass an SVG path-data str
 | `polygon( vertices )` | A closed polygon through the given `Vector2[]` points |
 | `close()` | Closes the current subpath back to its start point |
 
-Each of these also has a `...Relative` variant (`lineToRelative`, `moveToRelative`, ...) that interprets its arguments as a displacement from the current point rather than an absolute position.
+The point-based commands also have a `...Relative` variant (`moveToRelative`, `lineToRelative`, `quadraticCurveToRelative`, `cubicCurveToRelative`, plus `ellipticalArcToRelative`) that interprets its arguments as a displacement from the current point rather than an absolute position; `arc`, `ellipticalArc`, `rect`, `polygon`, and `close` have none.
 
 ## Static factories
 
@@ -80,7 +80,7 @@ Shape.regularPolygon( 6, 40 );                       // sides, radius
 | `getStrokedShape( lineStyles )` | A new `Shape` describing the *outline* a stroke of the given `LineStyles` would draw — useful for hit-testing a stroked-only path |
 
 ::: tip `Shape` is mutable while you build it, but treat finished shapes as immutable
-The fluent `moveTo`/`lineTo`/`arc`/... calls mutate the `Shape` instance in place (that's why they can be chained). Once a `Shape` is handed to a scenery `Path` (`new Path( shape )`), don't keep mutating that same instance to "animate" the path — `Path` doesn't automatically know the shape changed unless you call `path.shape = newShape` (or `path.invalidateShape()`), so prefer building a fresh `Shape` per frame, or wrap it in a `Property<Shape>` if a shape needs to change reactively. Note also that `Shape.transformed()`, unlike the drawing methods, returns a **new** `Shape` rather than mutating the original.
+The fluent `moveTo`/`lineTo`/`arc`/... calls mutate the `Shape` instance in place (that's why they can be chained). A `Path` given a still-mutable `Shape` (`new Path( shape )`) listens to that shape's `invalidatedEmitter` and redraws when it is mutated, but that listener is detached once the shape is made immutable (`shape.makeImmutable()`), and mutating a shared instance affects every `Path` using it. To "animate" a path, prefer assigning a freshly built shape (`path.shape = newShape`), or wrap it in a `Property<Shape>` if a shape needs to change reactively. Note also that `Shape.transformed()`, unlike the drawing methods, returns a **new** `Shape` rather than mutating the original.
 :::
 
 ## Related

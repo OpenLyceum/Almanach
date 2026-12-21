@@ -20,7 +20,7 @@ sourceRefs:
 
 **Task:** a draggable object (a puzzle piece, a graph point) should visually jump to the nearest cell of a fixed grid while being dragged, rather than following the pointer at arbitrary sub-pixel positions.
 
-`DragListener` and `KeyboardDragListener` both accept a `mapPosition` option — a `( point: Vector2 ) => Vector2` hook that runs on every proposed position *before* it's written to `positionProperty` (and before `dragBoundsProperty` clamping). Returning a rounded point from `mapPosition` is the standard way to snap a drag to a grid without hand-rolling position math inside `drag`/`end` callbacks.
+`DragListener` and `KeyboardDragListener` both accept a `mapPosition` option — a `( point: Vector2 ) => Vector2` hook that runs on every proposed position *before* it's written to `positionProperty` (on `DragListener`, also before `dragBoundsProperty` clamping). Returning a rounded point from `mapPosition` is the standard way to snap a drag to a grid without hand-rolling position math inside `drag`/`end` callbacks.
 
 ## The solution
 
@@ -85,8 +85,8 @@ pieceNode.addInputListener( new DragListener( {
 | `mapPosition` | `( point: Vector2 ) => Vector2` — transforms a candidate drag position before it's written to `positionProperty`; runs before `dragBoundsProperty` clamping |
 | `positionProperty` | The model `Property` receiving the (now snapped) position |
 
-::: tip `mapPosition` works identically on `KeyboardDragListener` and `RichDragListener`
-Because `mapPosition` is part of the shared `AllDragListenerOptions` every drag listener accepts, adding the same `mapPosition` function to a `KeyboardDragListener` (or the `keyboardDragListenerOptions` of a `RichDragListener`) snaps keyboard-driven dragging to the same grid, with no separate logic needed — see [Drag Listeners](/patterns/drag-listeners) for wiring up the keyboard-accessible variants.
+::: tip `mapPosition` also works on `KeyboardDragListener` and `RichDragListener` — but not combined with `dragBoundsProperty`
+Because `mapPosition` is part of the shared `AllDragListenerOptions` every drag listener accepts, adding the same `mapPosition` function to a `KeyboardDragListener` (or the `keyboardDragListenerOptions` of a `RichDragListener`) snaps keyboard-driven dragging to the same grid. Unlike `DragListener`, though, `KeyboardDragListener` treats `mapPosition` and `dragBoundsProperty` as mutually exclusive (passing both fails an assertion, and `mapPosition` replaces bounds clamping), so for keyboard dragging do the clamping inside `mapPosition` itself (e.g. `bounds.closestPointTo( snappedPoint )`). See [Drag Listeners](/patterns/drag-listeners) for wiring up the keyboard-accessible variants.
 :::
 
 ::: warning Round the point, not the delta

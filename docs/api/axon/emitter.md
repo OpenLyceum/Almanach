@@ -48,7 +48,7 @@ scoredEmitter.emit( 10, false );
 | Method | Effect |
 | --- | --- |
 | `emit( ...args )` | Calls every listener synchronously with `args` |
-| `addListener( listener )` | Registers a listener to be called on `emit()` |
+| `addListener( listener, options? )` | Registers a listener to be called on `emit()`; pass `{ disposer }` to remove it automatically when that disposer is disposed |
 | `removeListener( listener )` | Removes a specific listener |
 | `removeAllListeners()` | Removes every listener |
 | `hasListener( listener )` | Checks whether a listener is registered |
@@ -63,7 +63,7 @@ scoredEmitter.emit( 10, false );
 | Option | Effect |
 | --- | --- |
 | `reentrantNotificationStrategy` | `'stack'` (default) or `'queue'` — controls ordering when a listener triggers another `emit()` of the same Emitter while still notifying |
-| `disableListenerLimit` | Disables the dev-mode assertion that catches an unbounded number of listeners (a common memory-leak symptom) |
+| `disableListenerLimit` | Meant to opt out of the dev-mode `?listenerLimit` assertion that catches an unbounded number of listeners (a common memory-leak symptom). In `scenerystack@3.0.0`, `Emitter` accepts this option but does not forward it to its internal `TinyEmitter`, so it currently has no effect |
 
 ```ts
 const explodedEmitter = new Emitter( {

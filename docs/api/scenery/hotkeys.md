@@ -59,8 +59,8 @@ someNode.addInputListener( {
 
 | Value | Meaning |
 | --- | --- |
-| `'handle'` | Default for node-scoped hotkeys — if two active hotkeys share keys, only the one closest to the focused Node in the scene graph fires |
-| `'prevent'` | Default for `globalHotkeyRegistry` entries — overlapping global hotkeys are treated as a programming error and assert |
+| `'handle'` | Default for every `Hotkey` (including one you add to `globalHotkeyRegistry` yourself) — if two active hotkeys share keys, only the one closest to the focused Node in the scene graph fires |
+| `'prevent'` | Default for global listeners created via `KeyboardListener.createGlobal()` — overlapping hotkeys are treated as a programming error and assert |
 | `'allow'` | Both overlapping hotkeys fire; takes precedence over `'prevent'` if the two disagree |
 
 ## `HotkeyData`
@@ -77,7 +77,7 @@ someNode.addInputListener( {
 
 ## `globalHotkeyRegistry`
 
-A module-level singleton (not a class you construct) with one member: `hotkeysProperty`, a `TProperty<Set<Hotkey>>` of every currently-registered global hotkey. Call `globalHotkeyRegistry.add( hotkey )` / `.remove( hotkey )` to make a `Hotkey` active regardless of what has document focus — this is what `KeyboardListener.createGlobal()` uses internally.
+A module-level singleton (not a class you construct) whose state is `hotkeysProperty`, a `TProperty<Set<Hotkey>>` of every currently-registered global hotkey. Call `globalHotkeyRegistry.add( hotkey )` / `.remove( hotkey )` to make a `Hotkey` active regardless of what has document focus — this is what `KeyboardListener.createGlobal()` uses internally.
 
 ::: warning Modifier keys must be listed explicitly, exactly as with KeyboardListener
 `Hotkey` (and therefore `KeyboardListener`) only fires when *exactly* the described keys are down. A hotkey for `'tab'` will not fire while shift is also held — add `'shift+tab'` as a second `Hotkey`, or mark the modifier ignorable in the key string with `'shift?+tab'`, exactly as documented on [`KeyboardListener`](/api/scenery/keyboard-listener).

@@ -49,7 +49,7 @@ Both accept a `Shape` (see [kite `Shape`](/api/kite/shape)) or a `Bounds2`, in t
 
 ## `cursor`
 
-A CSS cursor string (or `null` to inherit from whatever's shown by default). `Node.getEffectiveCursor()` walks: this Node's own `cursor`, then any attached input listener's cursor (see `useInputListenerCursor` on [`PressListener`](/api/scenery/fire-listener)), falling through to ancestors if none is set — this is how a listener's `pressCursor` can force a specific cursor for the duration of a press even as the pointer moves off the original target.
+A CSS cursor string (or `null` to inherit from whatever's shown by default). `Node.getEffectiveCursor()` returns this Node's own `cursor`, else the first attached input listener's `cursor` (see `useInputListenerCursor` on [`PressListener`](/api/scenery/fire-listener)), else `null`; the input system then falls through to ancestors along the hit trail if none is set — this is how a listener's `pressCursor` can force a specific cursor for the duration of a press even as the pointer moves off the original target.
 
 ::: tip `pickable: false` is not the same as `inputEnabled: false`
 If you want a Node to still be "pickable" — showing a cursor, appearing as hovered/focused, participating in [interactive highlighting](/api/scenery/interactive-highlighting) — but not actually respond to input, use `inputEnabled: false` on the Node instead of `pickable: false`. `pickable: false` removes the subtree from hit-testing entirely (so nothing under it looks interactive either); `inputEnabled: false` only suppresses the *events* while leaving picking behavior alone.

@@ -24,13 +24,14 @@ sourceRefs:
 ```ts
 import { ConductivityTesterNode } from 'scenerystack/scenery-phet';
 import { NumberProperty, Property } from 'scenerystack/axon';
-import { Vector2 } from 'scenerystack/dot';
+import { Range, Vector2 } from 'scenerystack/dot';
+import { Tandem } from 'scenerystack/tandem';
 ```
 
 ## A minimal example
 
 ```ts
-const brightnessProperty = new NumberProperty( 0, { range: { min: 0, max: 1 } } );
+const brightnessProperty = new NumberProperty( 0, { range: new Range( 0, 1 ) } );
 const positionProperty = new Property( new Vector2( 0, 0 ) );
 const positiveProbePositionProperty = new Property( new Vector2( -0.5, -1 ) );
 const negativeProbePositionProperty = new Property( new Vector2( 0.5, -1 ) );
@@ -39,7 +40,8 @@ const conductivityTesterNode = new ConductivityTesterNode(
   brightnessProperty,
   positionProperty,
   positiveProbePositionProperty,
-  negativeProbePositionProperty
+  negativeProbePositionProperty,
+  { tandem: Tandem.OPT_OUT }
 );
 ```
 
@@ -51,9 +53,11 @@ new ConductivityTesterNode(
   positionProperty: TProperty<Vector2>,
   positiveProbePositionProperty: TProperty<Vector2>,
   negativeProbePositionProperty: TProperty<Vector2>,
-  providedOptions: ConductivityTesterNodeOptions
+  providedOptions?: ConductivityTesterNodeOptions
 )
 ```
+
+`ConductivityTesterNodeOptions` makes `tandem` required (`PickRequired<NodeOptions, 'tandem'>`), so pass at least `{ tandem: ... }` (`Tandem.OPT_OUT` outside PhET-iO).
 
 All four positions are in the model coordinate frame; `positionProperty` is the bottom-center of the bulb, and moving it translates both probes with it (their relative offset is preserved).
 

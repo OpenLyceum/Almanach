@@ -21,10 +21,10 @@ Most setup problems with a new SceneryStack project fall into a handful of recur
 
 ## "Cannot find module 'scenerystack'" or "'scenerystack/scenery' has no exported member"
 
-This is almost always an import written against the wrong place. SceneryStack does not export anything usable from its bare package root — every library is its own subpath:
+This is almost always an import written against the wrong place. Every library is its own subpath, and that is the convention to follow. The bare package root does re-export most libraries, but not `sim` (so no `Sim`/`Screen`/`ScreenView`), `splash`, `brand`, or `adapted-from-phet`:
 
 ```ts
-// Wrong: nothing useful lives at the package root
+// Avoid: the package root re-exports most libraries, but never the `sim` entry point
 import { Node } from 'scenerystack';
 
 // Right: import from the subpath for the library you need

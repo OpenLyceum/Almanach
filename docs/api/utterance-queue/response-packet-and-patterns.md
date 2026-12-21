@@ -39,7 +39,7 @@ const utterance = new Utterance( { alert: packet } );
 utteranceQueue.addToBack( utterance );
 ```
 
-When the `Utterance` is announced, its content is resolved through the process-wide `responseCollector`, which reads each category's Property (e.g. "are hints enabled") and assembles only the enabled parts using the matching pattern from `packet.responsePatternCollection` — by default `ResponsePatternCollection.DEFAULT_RESPONSE_PATTERNS`, e.g. `'{{NAME}}, {{OBJECT}}, {{CONTEXT}} {{HINT}}'` when all four are present.
+When the `Utterance` is announced, its content is resolved through the process-wide `responseCollector`, which reads each category's Property (e.g. "are hints enabled") and assembles only the enabled parts using the matching pattern from `packet.responsePatternCollection` — by default `ResponsePatternCollection.DEFAULT_RESPONSE_PATTERNS`, e.g. `'{{NAME}}, {{OBJECT}}, {{CONTEXT}} {{HINT}}'` when all four are present. The enable/disable Properties are only consulted when the announcer's `respectResponseCollectorProperties` is `true`; otherwise (including a default `SpeechSynthesisAnnouncer`, where it defaults to `false`) every supplied response is combined.
 
 ## `ResponsePacketOptions`
 
@@ -49,7 +49,7 @@ When the `Utterance` is announced, its content is resolved through the process-w
 | `objectResponse` | `null` | Describes the element's current state (e.g. a slider's value) |
 | `contextResponse` | `null` | Describes surrounding effects of the interaction |
 | `hintResponse` | `null` | A hint about how to interact further |
-| `ignoreProperties` | `false` | If `true`, all four responses are always spoken regardless of `responseCollector`'s enable/disable Properties |
+| `ignoreProperties` | `false` | If `true`, every supplied (non-empty) response is spoken regardless of `responseCollector`'s enable/disable Properties |
 | `responsePatternCollection` | `ResponsePatternCollection.DEFAULT_RESPONSE_PATTERNS` | Which template set to combine enabled categories with |
 
 Each of the four responses accepts a plain string/number, a `TReadOnlyProperty<string>`, or a zero-arg function returning either (`VoicingResponse`) — evaluated fresh each time the packet is spoken, so a response can reflect live model state.

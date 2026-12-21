@@ -49,7 +49,7 @@ All three add the same `RichDragListenerSoundOptions` on top of their base liste
 
 ```ts
 import { SoundRichDragListener } from 'scenerystack/scenery-phet';
-import sharedSoundPlayers from 'scenerystack/tambo';
+import { sharedSoundPlayers } from 'scenerystack/tambo';
 
 new SoundRichDragListener( {
   positionProperty: ball.positionProperty,

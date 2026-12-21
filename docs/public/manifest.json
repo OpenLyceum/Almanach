@@ -2,7 +2,7 @@
   "site": "https://openlyceum.github.io/Almanach",
   "title": "Almanach — SceneryStack Knowledge Base",
   "description": "A file-based knowledge base of SceneryStack knowledge: API guides, software patterns, styling, and accessibility conventions for building interactive simulations. Every page is plain Markdown with structured frontmatter.",
-  "generated": "2026-12-21T16:24:28.147Z",
+  "generated": "2026-12-21T22:49:52.541Z",
   "documentCount": 418,
   "documents": [
     {
@@ -58,7 +58,7 @@
         "https://scenerystack.org/learn/setup/"
       ],
       "navOrder": 2,
-      "wordCount": 411,
+      "wordCount": 422,
       "url": "https://openlyceum.github.io/Almanach/getting-started/installation-and-setup"
     },
     {
@@ -202,7 +202,7 @@
         "https://www.npmjs.com/package/scenerystack"
       ],
       "navOrder": 7,
-      "wordCount": 394,
+      "wordCount": 419,
       "url": "https://openlyceum.github.io/Almanach/getting-started/supported-browsers"
     },
     {
@@ -230,7 +230,7 @@
         "https://www.npmjs.com/package/scenerystack"
       ],
       "navOrder": 8,
-      "wordCount": 943,
+      "wordCount": 961,
       "url": "https://openlyceum.github.io/Almanach/getting-started/troubleshooting-common-setup-errors"
     },
     {
@@ -290,7 +290,7 @@
         "https://www.npmjs.com/package/scenerystack"
       ],
       "navOrder": 1,
-      "wordCount": 717,
+      "wordCount": 762,
       "url": "https://openlyceum.github.io/Almanach/guides/scenery-basics"
     },
     {
@@ -349,7 +349,7 @@
         "https://www.npmjs.com/package/scenerystack"
       ],
       "navOrder": 3,
-      "wordCount": 746,
+      "wordCount": 756,
       "url": "https://openlyceum.github.io/Almanach/guides/scenery-layout"
     },
     {
@@ -378,7 +378,7 @@
         "https://www.npmjs.com/package/scenerystack"
       ],
       "navOrder": 4,
-      "wordCount": 745,
+      "wordCount": 780,
       "url": "https://openlyceum.github.io/Almanach/guides/scenery-input"
     },
     {
@@ -430,7 +430,7 @@
         "https://www.npmjs.com/package/scenerystack"
       ],
       "navOrder": 5,
-      "wordCount": 791,
+      "wordCount": 797,
       "url": "https://openlyceum.github.io/Almanach/guides/ui-components-overview"
     },
     {
@@ -460,7 +460,7 @@
         "https://www.npmjs.com/package/scenerystack"
       ],
       "navOrder": 6,
-      "wordCount": 717,
+      "wordCount": 729,
       "url": "https://openlyceum.github.io/Almanach/guides/accessible-interaction-tutorial"
     },
     {
@@ -491,7 +491,7 @@
         "https://www.npmjs.com/package/scenerystack"
       ],
       "navOrder": 7,
-      "wordCount": 743,
+      "wordCount": 747,
       "url": "https://openlyceum.github.io/Almanach/guides/building-your-first-screen"
     },
     {
@@ -522,7 +522,7 @@
         "https://scenerystack.org/learn/scenery-layout/"
       ],
       "navOrder": 8,
-      "wordCount": 1157,
+      "wordCount": 1169,
       "url": "https://openlyceum.github.io/Almanach/guides/advanced-layout-techniques"
     },
     {
@@ -559,7 +559,7 @@
         "https://www.npmjs.com/package/scenerystack"
       ],
       "navOrder": 9,
-      "wordCount": 1057,
+      "wordCount": 1063,
       "url": "https://openlyceum.github.io/Almanach/guides/chart-and-data-visualization-with-bamboo"
     },
     {
@@ -587,7 +587,7 @@
         "https://www.npmjs.com/package/scenerystack"
       ],
       "navOrder": 10,
-      "wordCount": 1141,
+      "wordCount": 1158,
       "url": "https://openlyceum.github.io/Almanach/guides/working-with-sound"
     },
     {
@@ -620,7 +620,7 @@
         "https://scenerystack.org/reference/"
       ],
       "navOrder": 11,
-      "wordCount": 732,
+      "wordCount": 737,
       "url": "https://openlyceum.github.io/Almanach/guides/haptics-and-alternative-feedback-channels"
     },
     {
@@ -710,7 +710,7 @@
         "https://www.npmjs.com/package/scenerystack"
       ],
       "navOrder": 14,
-      "wordCount": 566,
+      "wordCount": 590,
       "url": "https://openlyceum.github.io/Almanach/guides/translation-and-localization"
     },
     {
@@ -738,7 +738,7 @@
         "https://www.npmjs.com/package/scenerystack"
       ],
       "navOrder": 15,
-      "wordCount": 920,
+      "wordCount": 915,
       "url": "https://openlyceum.github.io/Almanach/guides/internationalization-deep-dive"
     },
     {
@@ -798,7 +798,7 @@
         "https://www.npmjs.com/package/scenerystack"
       ],
       "navOrder": 17,
-      "wordCount": 673,
+      "wordCount": 709,
       "url": "https://openlyceum.github.io/Almanach/guides/preferences-and-feature-flags"
     },
     {
@@ -990,7 +990,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 543,
+      "wordCount": 558,
       "url": "https://openlyceum.github.io/Almanach/api/axon/derived-property"
     },
     {
@@ -1020,7 +1020,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 353,
+      "wordCount": 369,
       "url": "https://openlyceum.github.io/Almanach/api/axon/derived-string-property"
     },
     {
@@ -1077,7 +1077,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 421,
+      "wordCount": 461,
       "url": "https://openlyceum.github.io/Almanach/api/axon/emitter"
     },
     {
@@ -1184,7 +1184,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 383,
+      "wordCount": 389,
       "url": "https://openlyceum.github.io/Almanach/api/axon/number-property"
     },
     {
@@ -1241,7 +1241,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 411,
+      "wordCount": 441,
       "url": "https://openlyceum.github.io/Almanach/api/axon/pattern-string-property"
     },
     {
@@ -1272,7 +1272,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 608,
+      "wordCount": 609,
       "url": "https://openlyceum.github.io/Almanach/api/axon/property"
     },
     {
@@ -1301,7 +1301,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 493,
+      "wordCount": 514,
       "url": "https://openlyceum.github.io/Almanach/api/axon/read-only-property"
     },
     {
@@ -1382,7 +1382,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 508,
+      "wordCount": 531,
       "url": "https://openlyceum.github.io/Almanach/api/axon/timer"
     },
     {
@@ -1468,7 +1468,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 366,
+      "wordCount": 377,
       "url": "https://openlyceum.github.io/Almanach/api/axon/unit-conversion-property"
     },
     {
@@ -1495,7 +1495,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 536,
+      "wordCount": 568,
       "url": "https://openlyceum.github.io/Almanach/api/axon/validation"
     },
     {
@@ -1647,7 +1647,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 619,
+      "wordCount": 630,
       "url": "https://openlyceum.github.io/Almanach/api/bamboo/chart-transform"
     },
     {
@@ -1678,7 +1678,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 709,
+      "wordCount": 715,
       "url": "https://openlyceum.github.io/Almanach/api/bamboo/gridlines-and-tick-marks"
     },
     {
@@ -1707,7 +1707,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 428,
+      "wordCount": 452,
       "url": "https://openlyceum.github.io/Almanach/api/bamboo/linear-equation-plot"
     },
     {
@@ -1793,7 +1793,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 674,
+      "wordCount": 679,
       "url": "https://openlyceum.github.io/Almanach/api/dot/bounds2"
     },
     {
@@ -1872,7 +1872,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 341,
+      "wordCount": 347,
       "url": "https://openlyceum.github.io/Almanach/api/dot/convex-hull2"
     },
     {
@@ -1897,7 +1897,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 489,
+      "wordCount": 496,
       "url": "https://openlyceum.github.io/Almanach/api/dot/damped-harmonic"
     },
     {
@@ -1949,7 +1949,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 332,
+      "wordCount": 337,
       "url": "https://openlyceum.github.io/Almanach/api/dot/dot-random"
     },
     {
@@ -2003,7 +2003,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 929,
+      "wordCount": 942,
       "url": "https://openlyceum.github.io/Almanach/api/dot/matrix-decompositions"
     },
     {
@@ -2058,7 +2058,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 627,
+      "wordCount": 643,
       "url": "https://openlyceum.github.io/Almanach/api/dot/matrix4"
     },
     {
@@ -2115,7 +2115,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 670,
+      "wordCount": 692,
       "url": "https://openlyceum.github.io/Almanach/api/dot/quaternion-and-plane3"
     },
     {
@@ -2143,7 +2143,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 491,
+      "wordCount": 492,
       "url": "https://openlyceum.github.io/Almanach/api/dot/random"
     },
     {
@@ -2167,7 +2167,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 533,
+      "wordCount": 540,
       "url": "https://openlyceum.github.io/Almanach/api/dot/range"
     },
     {
@@ -2442,7 +2442,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 447,
+      "wordCount": 453,
       "url": "https://openlyceum.github.io/Almanach/api/joist/credits-node"
     },
     {
@@ -2469,7 +2469,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 288,
+      "wordCount": 282,
       "url": "https://openlyceum.github.io/Almanach/api/joist/highlight-node"
     },
     {
@@ -2499,7 +2499,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 395,
+      "wordCount": 418,
       "url": "https://openlyceum.github.io/Almanach/api/joist/home-screen"
     },
     {
@@ -2528,7 +2528,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 463,
+      "wordCount": 491,
       "url": "https://openlyceum.github.io/Almanach/api/joist/joist-button"
     },
     {
@@ -2559,7 +2559,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 396,
+      "wordCount": 402,
       "url": "https://openlyceum.github.io/Almanach/api/joist/look-and-feel"
     },
     {
@@ -2589,7 +2589,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 398,
+      "wordCount": 423,
       "url": "https://openlyceum.github.io/Almanach/api/joist/navigation-bar"
     },
     {
@@ -2617,7 +2617,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 720,
+      "wordCount": 764,
       "url": "https://openlyceum.github.io/Almanach/api/joist/preferences-model-and-dialog"
     },
     {
@@ -2648,7 +2648,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 837,
+      "wordCount": 843,
       "url": "https://openlyceum.github.io/Almanach/api/joist/preferences-panel-components"
     },
     {
@@ -2681,7 +2681,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 582,
+      "wordCount": 589,
       "url": "https://openlyceum.github.io/Almanach/api/joist/region-culture-and-locale-selection"
     },
     {
@@ -2709,7 +2709,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 624,
+      "wordCount": 658,
       "url": "https://openlyceum.github.io/Almanach/api/joist/screen"
     },
     {
@@ -2736,7 +2736,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 431,
+      "wordCount": 445,
       "url": "https://openlyceum.github.io/Almanach/api/joist/screen-icon"
     },
     {
@@ -2763,7 +2763,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 445,
+      "wordCount": 461,
       "url": "https://openlyceum.github.io/Almanach/api/joist/screen-view"
     },
     {
@@ -2791,7 +2791,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 592,
+      "wordCount": 603,
       "url": "https://openlyceum.github.io/Almanach/api/joist/sim"
     },
     {
@@ -2817,7 +2817,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 327,
+      "wordCount": 369,
       "url": "https://openlyceum.github.io/Almanach/api/joist/sim-info"
     },
     {
@@ -2847,7 +2847,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 539,
+      "wordCount": 560,
       "url": "https://openlyceum.github.io/Almanach/api/kite/arc"
     },
     {
@@ -2906,7 +2906,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 508,
+      "wordCount": 523,
       "url": "https://openlyceum.github.io/Almanach/api/kite/elliptical-arc"
     },
     {
@@ -3031,7 +3031,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 470,
+      "wordCount": 481,
       "url": "https://openlyceum.github.io/Almanach/api/kite/quadratic"
     },
     {
@@ -3098,7 +3098,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 855,
+      "wordCount": 854,
       "url": "https://openlyceum.github.io/Almanach/api/kite/segment"
     },
     {
@@ -3126,7 +3126,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 714,
+      "wordCount": 734,
       "url": "https://openlyceum.github.io/Almanach/api/kite/shape"
     },
     {
@@ -3155,7 +3155,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 580,
+      "wordCount": 608,
       "url": "https://openlyceum.github.io/Almanach/api/kite/subpath"
     },
     {
@@ -3183,7 +3183,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 525,
+      "wordCount": 530,
       "url": "https://openlyceum.github.io/Almanach/api/kite/svg-path-parsing-and-serialization"
     },
     {
@@ -3215,7 +3215,7 @@
         "https://www.npmjs.com/package/scenerystack",
         "https://scenerystack.org/reference/"
       ],
-      "wordCount": 351,
+      "wordCount": 458,
       "url": "https://openlyceum.github.io/Almanach/api/mobius/three-isometric-node"
     },
     {
@@ -3279,7 +3279,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 664,
+      "wordCount": 670,
       "url": "https://openlyceum.github.io/Almanach/api/mobius/scene-and-camera-setup"
     },
     {
@@ -3308,7 +3308,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 445,
+      "wordCount": 499,
       "url": "https://openlyceum.github.io/Almanach/api/mobius/three-utils-helpers"
     },
     {
@@ -3366,7 +3366,7 @@
         "https://www.npmjs.com/package/scenerystack",
         "https://scenerystack.org/reference/"
       ],
-      "wordCount": 320,
+      "wordCount": 376,
       "url": "https://openlyceum.github.io/Almanach/api/nitroglycerin/chem-utils"
     },
     {
@@ -3394,7 +3394,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 449,
+      "wordCount": 486,
       "url": "https://openlyceum.github.io/Almanach/api/nitroglycerin/molecule-node"
     },
     {
@@ -3508,7 +3508,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 534,
+      "wordCount": 605,
       "url": "https://openlyceum.github.io/Almanach/api/phet-core/optionize-and-merge"
     },
     {
@@ -3537,7 +3537,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 526,
+      "wordCount": 556,
       "url": "https://openlyceum.github.io/Almanach/api/phet-core/orientation"
     },
     {
@@ -3587,7 +3587,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 631,
+      "wordCount": 680,
       "url": "https://openlyceum.github.io/Almanach/api/phet-core/pool"
     },
     {
@@ -3614,7 +3614,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 503,
+      "wordCount": 543,
       "url": "https://openlyceum.github.io/Almanach/api/phetcommon/bucket"
     },
     {
@@ -3639,7 +3639,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 656,
+      "wordCount": 696,
       "url": "https://openlyceum.github.io/Almanach/api/phetcommon/fraction"
     },
     {
@@ -3667,7 +3667,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 447,
+      "wordCount": 503,
       "url": "https://openlyceum.github.io/Almanach/api/phetcommon/model-view-transform"
     },
     {
@@ -3694,7 +3694,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 467,
+      "wordCount": 489,
       "url": "https://openlyceum.github.io/Almanach/api/phetcommon/string-utils"
     },
     {
@@ -3723,7 +3723,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 662,
+      "wordCount": 670,
       "url": "https://openlyceum.github.io/Almanach/api/query-string-machine/query-parameter-schema-conventions"
     },
     {
@@ -3808,7 +3808,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 509,
+      "wordCount": 516,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/align-group"
     },
     {
@@ -3840,7 +3840,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 562,
+      "wordCount": 550,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/animated-pan-zoom-listener"
     },
     {
@@ -3925,7 +3925,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 677,
+      "wordCount": 687,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/color-property-and-profile-color-property"
     },
     {
@@ -3952,7 +3952,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 631,
+      "wordCount": 637,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/display"
     },
     {
@@ -4018,7 +4018,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 795,
+      "wordCount": 802,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/visual-filters"
     },
     {
@@ -4048,7 +4048,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 619,
+      "wordCount": 624,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/flow-box"
     },
     {
@@ -4078,7 +4078,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 499,
+      "wordCount": 525,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/focus-manager"
     },
     {
@@ -4105,7 +4105,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 435,
+      "wordCount": 444,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/font"
     },
     {
@@ -4134,7 +4134,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 648,
+      "wordCount": 667,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/grid-box"
     },
     {
@@ -4229,7 +4229,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 517,
+      "wordCount": 528,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/hit-testing-and-picking"
     },
     {
@@ -4260,7 +4260,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 719,
+      "wordCount": 728,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/hotkeys"
     },
     {
@@ -4382,7 +4382,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 436,
+      "wordCount": 466,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/keyboard-drag-listener"
     },
     {
@@ -4560,7 +4560,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 712,
+      "wordCount": 747,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/parallel-dom-deep-dive"
     },
     {
@@ -4651,7 +4651,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 604,
+      "wordCount": 612,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/pointer-mouse-touch-pen"
     },
     {
@@ -4682,7 +4682,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 659,
+      "wordCount": 672,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/press-listener"
     },
     {
@@ -4711,7 +4711,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 653,
+      "wordCount": 664,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/fire-listener"
     },
     {
@@ -4741,7 +4741,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 304,
+      "wordCount": 299,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/radial-gradient"
     },
     {
@@ -4828,7 +4828,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 419,
+      "wordCount": 431,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/rich-text"
     },
     {
@@ -4857,7 +4857,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 477,
+      "wordCount": 482,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/scenery-event"
     },
     {
@@ -4888,7 +4888,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 597,
+      "wordCount": 647,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/sizable-mixins"
     },
     {
@@ -4953,7 +4953,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 951,
+      "wordCount": 964,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/sprites"
     },
     {
@@ -5010,7 +5010,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 643,
+      "wordCount": 661,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/trail"
     },
     {
@@ -5039,7 +5039,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 361,
+      "wordCount": 375,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/transform-tracker"
     },
     {
@@ -5098,7 +5098,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 467,
+      "wordCount": 497,
       "url": "https://openlyceum.github.io/Almanach/api/scenery/voicing"
     },
     {
@@ -5213,7 +5213,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 875,
+      "wordCount": 933,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/background-nodes"
     },
     {
@@ -5270,7 +5270,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 557,
+      "wordCount": 573,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/bicycle-pump-node"
     },
     {
@@ -5299,7 +5299,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 583,
+      "wordCount": 589,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/box-node"
     },
     {
@@ -5441,7 +5441,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 521,
+      "wordCount": 528,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/combo-box-display"
     },
     {
@@ -5472,7 +5472,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 435,
+      "wordCount": 462,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/conductivity-tester-node"
     },
     {
@@ -5498,7 +5498,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 637,
+      "wordCount": 642,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/dev-overlay-nodes"
     },
     {
@@ -5526,7 +5526,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 595,
+      "wordCount": 640,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/drawer"
     },
     {
@@ -5607,7 +5607,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 314,
+      "wordCount": 319,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/face-node"
     },
     {
@@ -5721,7 +5721,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 710,
+      "wordCount": 775,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/fraction-display-nodes"
     },
     {
@@ -5786,7 +5786,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 768,
+      "wordCount": 804,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/grab-drag-interaction"
     },
     {
@@ -5816,7 +5816,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 398,
+      "wordCount": 399,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/grid-checkbox"
     },
     {
@@ -5878,7 +5878,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 973,
+      "wordCount": 1013,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/group-sort-interaction"
     },
     {
@@ -5932,7 +5932,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 388,
+      "wordCount": 394,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/heater-cooler-node"
     },
     {
@@ -6063,7 +6063,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 929,
+      "wordCount": 942,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/keyboard-help-sections"
     },
     {
@@ -6092,7 +6092,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 1137,
+      "wordCount": 1162,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/keypad"
     },
     {
@@ -6119,7 +6119,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 407,
+      "wordCount": 448,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/laser-pointer-node"
     },
     {
@@ -6147,7 +6147,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 337,
+      "wordCount": 326,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/light-bulb-node"
     },
     {
@@ -6171,7 +6171,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 343,
+      "wordCount": 360,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/light-rays-node"
     },
     {
@@ -6198,7 +6198,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 590,
+      "wordCount": 596,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/line-arrow-node"
     },
     {
@@ -6248,7 +6248,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 297,
+      "wordCount": 319,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/magnifying-glass-node"
     },
     {
@@ -6273,7 +6273,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 398,
+      "wordCount": 405,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/math-symbol-font"
     },
     {
@@ -6329,7 +6329,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 706,
+      "wordCount": 730,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/measuring-tape-node"
     },
     {
@@ -6362,7 +6362,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 803,
+      "wordCount": 826,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/movement-and-border-alerters"
     },
     {
@@ -6443,7 +6443,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 433,
+      "wordCount": 432,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/off-scale-indicator-node"
     },
     {
@@ -6471,7 +6471,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 393,
+      "wordCount": 397,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/paper-airplane-and-simple-clock-icon"
     },
     {
@@ -6581,7 +6581,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 726,
+      "wordCount": 745,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/phet-unit"
     },
     {
@@ -6643,7 +6643,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 355,
+      "wordCount": 370,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/play-pause-button"
     },
     {
@@ -6698,7 +6698,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 301,
+      "wordCount": 334,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/protractor-node"
     },
     {
@@ -6749,7 +6749,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 262,
+      "wordCount": 310,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/reset-all-button"
     },
     {
@@ -6807,7 +6807,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 426,
+      "wordCount": 433,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/scenery-phet-query-parameters"
     },
     {
@@ -6834,7 +6834,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 416,
+      "wordCount": 446,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/scientific-notation-node"
     },
     {
@@ -6865,7 +6865,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 542,
+      "wordCount": 565,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/screen-summary-layout-nodes"
     },
     {
@@ -6891,7 +6891,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 520,
+      "wordCount": 526,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/shaded-rectangle-and-sphere"
     },
     {
@@ -6949,7 +6949,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 456,
+      "wordCount": 494,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/round-icon-buttons"
     },
     {
@@ -6983,7 +6983,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 426,
+      "wordCount": 428,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/sound-drag-listeners"
     },
     {
@@ -7012,7 +7012,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 368,
+      "wordCount": 386,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/spectrum-node"
     },
     {
@@ -7086,7 +7086,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 520,
+      "wordCount": 554,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/status-bar"
     },
     {
@@ -7113,7 +7113,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 300,
+      "wordCount": 306,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/step-backward-button"
     },
     {
@@ -7140,7 +7140,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 282,
+      "wordCount": 292,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/step-forward-button"
     },
     {
@@ -7193,7 +7193,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 555,
+      "wordCount": 561,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/stopwatch-node"
     },
     {
@@ -7297,7 +7297,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 349,
+      "wordCount": 370,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/time-speed-radio-button-group"
     },
     {
@@ -7326,7 +7326,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 368,
+      "wordCount": 380,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/trash-buttons"
     },
     {
@@ -7446,7 +7446,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 788,
+      "wordCount": 791,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/wavelength-and-spectrum-sliders"
     },
     {
@@ -7476,7 +7476,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 366,
+      "wordCount": 361,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/wire-node"
     },
     {
@@ -7501,7 +7501,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 237,
+      "wordCount": 250,
       "url": "https://openlyceum.github.io/Almanach/api/scenery-phet/x-node"
     },
     {
@@ -7619,7 +7619,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 447,
+      "wordCount": 517,
       "url": "https://openlyceum.github.io/Almanach/api/sun/accessible-number-spinner"
     },
     {
@@ -7650,7 +7650,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 459,
+      "wordCount": 491,
       "url": "https://openlyceum.github.io/Almanach/api/sun/accessible-slider"
     },
     {
@@ -7732,7 +7732,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 542,
+      "wordCount": 549,
       "url": "https://openlyceum.github.io/Almanach/api/sun/aqua-radio-button-group"
     },
     {
@@ -7759,7 +7759,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 400,
+      "wordCount": 432,
       "url": "https://openlyceum.github.io/Almanach/api/sun/arrow-button"
     },
     {
@@ -7812,7 +7812,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 426,
+      "wordCount": 427,
       "url": "https://openlyceum.github.io/Almanach/api/sun/carousel-button"
     },
     {
@@ -7921,7 +7921,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 488,
+      "wordCount": 500,
       "url": "https://openlyceum.github.io/Almanach/api/sun/combo-box"
     },
     {
@@ -8001,7 +8001,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 454,
+      "wordCount": 461,
       "url": "https://openlyceum.github.io/Almanach/api/sun/hslider"
     },
     {
@@ -8029,7 +8029,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 386,
+      "wordCount": 422,
       "url": "https://openlyceum.github.io/Almanach/api/sun/menu-item"
     },
     {
@@ -8088,7 +8088,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 592,
+      "wordCount": 593,
       "url": "https://openlyceum.github.io/Almanach/api/sun/number-picker"
     },
     {
@@ -8141,7 +8141,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 442,
+      "wordCount": 439,
       "url": "https://openlyceum.github.io/Almanach/api/sun/on-off-switch"
     },
     {
@@ -8251,7 +8251,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 524,
+      "wordCount": 539,
       "url": "https://openlyceum.github.io/Almanach/api/sun/radio-button-group"
     },
     {
@@ -8335,7 +8335,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 366,
+      "wordCount": 368,
       "url": "https://openlyceum.github.io/Almanach/api/sun/rectangular-radio-button"
     },
     {
@@ -8422,7 +8422,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 518,
+      "wordCount": 564,
       "url": "https://openlyceum.github.io/Almanach/api/sun/slider"
     },
     {
@@ -8451,7 +8451,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 759,
+      "wordCount": 806,
       "url": "https://openlyceum.github.io/Almanach/api/sun/slider-track-and-thumb"
     },
     {
@@ -8534,7 +8534,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 409,
+      "wordCount": 424,
       "url": "https://openlyceum.github.io/Almanach/api/sun/toggle-button"
     },
     {
@@ -8615,7 +8615,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 367,
+      "wordCount": 376,
       "url": "https://openlyceum.github.io/Almanach/api/sun/vertical-checkbox-group"
     },
     {
@@ -8642,7 +8642,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 288,
+      "wordCount": 294,
       "url": "https://openlyceum.github.io/Almanach/api/sun/v-slider"
     },
     {
@@ -8674,7 +8674,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 622,
+      "wordCount": 637,
       "url": "https://openlyceum.github.io/Almanach/api/tambo/sound-generation-guide"
     },
     {
@@ -8731,7 +8731,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 470,
+      "wordCount": 511,
       "url": "https://openlyceum.github.io/Almanach/api/tambo/sound-clip"
     },
     {
@@ -8789,7 +8789,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 539,
+      "wordCount": 556,
       "url": "https://openlyceum.github.io/Almanach/api/tambo/sound-manager"
     },
     {
@@ -9034,7 +9034,7 @@
         "https://www.npmjs.com/package/scenerystack",
         "https://scenerystack.org/reference/"
       ],
-      "wordCount": 644,
+      "wordCount": 690,
       "url": "https://openlyceum.github.io/Almanach/api/tappi/vibration-indicator-and-controller"
     },
     {
@@ -9064,7 +9064,7 @@
         "https://www.npmjs.com/package/scenerystack",
         "https://scenerystack.org/reference/"
       ],
-      "wordCount": 590,
+      "wordCount": 646,
       "url": "https://openlyceum.github.io/Almanach/api/tappi/vibration-manager-and-patterns"
     },
     {
@@ -9117,7 +9117,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 843,
+      "wordCount": 884,
       "url": "https://openlyceum.github.io/Almanach/api/twixt/animation-target-and-easing"
     },
     {
@@ -9172,7 +9172,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 592,
+      "wordCount": 655,
       "url": "https://openlyceum.github.io/Almanach/api/twixt/transition-node"
     },
     {
@@ -9205,7 +9205,7 @@
         "https://www.npmjs.com/package/scenerystack",
         "https://scenerystack.org/reference/"
       ],
-      "wordCount": 398,
+      "wordCount": 419,
       "url": "https://openlyceum.github.io/Almanach/api/utterance-queue/announcers"
     },
     {
@@ -9236,7 +9236,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 615,
+      "wordCount": 642,
       "url": "https://openlyceum.github.io/Almanach/api/utterance-queue/response-packet-and-patterns"
     },
     {
@@ -9266,7 +9266,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 603,
+      "wordCount": 619,
       "url": "https://openlyceum.github.io/Almanach/api/utterance-queue/utterance"
     },
     {
@@ -9298,7 +9298,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 668,
+      "wordCount": 693,
       "url": "https://openlyceum.github.io/Almanach/api/utterance-queue/utterance-queue"
     },
     {
@@ -9326,7 +9326,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 325,
+      "wordCount": 334,
       "url": "https://openlyceum.github.io/Almanach/api/vegas/all-levels-completed-node"
     },
     {
@@ -9386,7 +9386,7 @@
         "https://www.npmjs.com/package/scenerystack",
         "https://scenerystack.org/reference/"
       ],
-      "wordCount": 657,
+      "wordCount": 670,
       "url": "https://openlyceum.github.io/Almanach/api/vegas/status-bars"
     },
     {
@@ -9416,7 +9416,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 296,
+      "wordCount": 295,
       "url": "https://openlyceum.github.io/Almanach/api/vegas/game-audio-player"
     },
     {
@@ -9475,7 +9475,7 @@
         "https://www.npmjs.com/package/scenerystack",
         "https://scenerystack.org/reference/"
       ],
-      "wordCount": 578,
+      "wordCount": 618,
       "url": "https://openlyceum.github.io/Almanach/api/vegas/level-completed-node"
     },
     {
@@ -9564,7 +9564,7 @@
         "https://www.npmjs.com/package/scenerystack",
         "https://scenerystack.org/reference/"
       ],
-      "wordCount": 521,
+      "wordCount": 531,
       "url": "https://openlyceum.github.io/Almanach/api/vegas/score-display-family"
     },
     {
@@ -9592,7 +9592,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 311,
+      "wordCount": 325,
       "url": "https://openlyceum.github.io/Almanach/api/vegas/score-display-number-and-star"
     },
     {
@@ -9718,7 +9718,7 @@
         "https://scenerystack.org/reference/"
       ],
       "navOrder": 4,
-      "wordCount": 458,
+      "wordCount": 492,
       "url": "https://openlyceum.github.io/Almanach/patterns/drag-listeners"
     },
     {
@@ -9779,7 +9779,7 @@
         "https://scenerystack.org/reference/"
       ],
       "navOrder": 6,
-      "wordCount": 416,
+      "wordCount": 432,
       "url": "https://openlyceum.github.io/Almanach/patterns/enumeration-pattern"
     },
     {
@@ -9871,7 +9871,7 @@
         "https://scenerystack.org/reference/"
       ],
       "navOrder": 9,
-      "wordCount": 791,
+      "wordCount": 795,
       "url": "https://openlyceum.github.io/Almanach/patterns/immutable-vs-mutable-model-data"
     },
     {
@@ -9933,7 +9933,7 @@
         "https://scenerystack.org/reference/"
       ],
       "navOrder": 11,
-      "wordCount": 1008,
+      "wordCount": 1006,
       "url": "https://openlyceum.github.io/Almanach/patterns/singleton-and-namespace-conventions"
     },
     {
@@ -10250,7 +10250,7 @@
         "https://scenerystack.org/reference/"
       ],
       "navOrder": 23,
-      "wordCount": 475,
+      "wordCount": 485,
       "url": "https://openlyceum.github.io/Almanach/patterns/feature-flags-and-preferences-pattern"
     },
     {
@@ -10280,7 +10280,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 1097,
+      "wordCount": 1104,
       "url": "https://openlyceum.github.io/Almanach/styling/animation-and-motion-design-conventions"
     },
     {
@@ -10308,7 +10308,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 349,
+      "wordCount": 406,
       "url": "https://openlyceum.github.io/Almanach/styling/color-profiles"
     },
     {
@@ -10391,7 +10391,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 561,
+      "wordCount": 571,
       "url": "https://openlyceum.github.io/Almanach/styling/iconography-conventions"
     },
     {
@@ -10417,7 +10417,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 605,
+      "wordCount": 610,
       "url": "https://openlyceum.github.io/Almanach/styling/layout-container-conventions"
     },
     {
@@ -10444,7 +10444,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 465,
+      "wordCount": 472,
       "url": "https://openlyceum.github.io/Almanach/styling/panels-and-backgrounds"
     },
     {
@@ -10889,7 +10889,7 @@
         "/getting-started/what-is-scenerystack"
       ],
       "sourceRefs": [],
-      "wordCount": 495,
+      "wordCount": 516,
       "url": "https://openlyceum.github.io/Almanach/accessibility/pdom"
     },
     {
@@ -10915,7 +10915,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 899,
+      "wordCount": 918,
       "url": "https://openlyceum.github.io/Almanach/accessibility/voicing"
     },
     {
@@ -10949,7 +10949,7 @@
         "https://www.npmjs.com/package/scenerystack",
         "https://github.com/phetsims/mobius"
       ],
-      "wordCount": 890,
+      "wordCount": 889,
       "url": "https://openlyceum.github.io/Almanach/examples/3d-scene-with-mobius"
     },
     {
@@ -10981,7 +10981,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 1029,
+      "wordCount": 1033,
       "url": "https://openlyceum.github.io/Almanach/examples/chart-driven-simulation-with-bamboo"
     },
     {
@@ -11018,7 +11018,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 1368,
+      "wordCount": 1402,
       "url": "https://openlyceum.github.io/Almanach/examples/full-accessible-multi-screen-sim"
     },
     {
@@ -11118,7 +11118,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 1114,
+      "wordCount": 1147,
       "url": "https://openlyceum.github.io/Almanach/examples/sound-rich-simulation-with-tambo"
     },
     {
@@ -11150,7 +11150,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 750,
+      "wordCount": 780,
       "url": "https://openlyceum.github.io/Almanach/examples/accessible-control-panel-example"
     },
     {
@@ -11209,7 +11209,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 698,
+      "wordCount": 729,
       "url": "https://openlyceum.github.io/Almanach/examples/demo-simulation-walkthrough"
     },
     {
@@ -11270,7 +11270,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 941,
+      "wordCount": 942,
       "url": "https://openlyceum.github.io/Almanach/examples/scenery-layout-examples"
     },
     {
@@ -11409,7 +11409,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 574,
+      "wordCount": 681,
       "url": "https://openlyceum.github.io/Almanach/cookbook/custom-slider-thumb-and-track"
     },
     {
@@ -11437,7 +11437,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 583,
+      "wordCount": 590,
       "url": "https://openlyceum.github.io/Almanach/cookbook/resizable-collapsible-panel"
     },
     {
@@ -11523,7 +11523,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 536,
+      "wordCount": 542,
       "url": "https://openlyceum.github.io/Almanach/cookbook/custom-sound-effect-on-interaction"
     },
     {
@@ -11552,7 +11552,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 698,
+      "wordCount": 704,
       "url": "https://openlyceum.github.io/Almanach/cookbook/adding-a-screen-to-an-existing-multi-screen-sim"
     },
     {
@@ -11633,7 +11633,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 610,
+      "wordCount": 607,
       "url": "https://openlyceum.github.io/Almanach/cookbook/building-a-custom-screen-icon"
     },
     {
@@ -11665,7 +11665,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 1031,
+      "wordCount": 1028,
       "url": "https://openlyceum.github.io/Almanach/cookbook/debugging-a-layout-that-wont-auto-size"
     },
     {
@@ -11751,7 +11751,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 599,
+      "wordCount": 622,
       "url": "https://openlyceum.github.io/Almanach/cookbook/keyboard-shortcuts-on-a-custom-node"
     },
     {
@@ -11807,7 +11807,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 612,
+      "wordCount": 634,
       "url": "https://openlyceum.github.io/Almanach/cookbook/draggable-node-bounded-to-an-area"
     },
     {
@@ -11865,7 +11865,7 @@
       "sourceRefs": [
         "https://www.npmjs.com/package/scenerystack"
       ],
-      "wordCount": 552,
+      "wordCount": 589,
       "url": "https://openlyceum.github.io/Almanach/cookbook/snapping-a-draggable-node-to-a-grid"
     },
     {
@@ -11986,7 +11986,7 @@
       ],
       "prerequisites": [],
       "sourceRefs": [],
-      "wordCount": 732,
+      "wordCount": 774,
       "url": "https://openlyceum.github.io/Almanach/meta/roadmap"
     },
     {

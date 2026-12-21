@@ -77,7 +77,7 @@ export default class BounceScreenView extends ScreenView {
   }
 
   public step( dt: number ): void {
-    // view-only animation, if any; model stepping happens via Screen's own step wiring
+    // view-only animation, if any; Sim's animation loop steps the model separately
   }
 }
 ```
@@ -144,7 +144,7 @@ onReadyToLaunch( () => {
 ```
 
 ::: tip Each screen's model/view pair should assume nothing about other screens
-Since `Screen`'s `createModel`/`createView` factories run lazily and users can switch screens at any point, a screen's model and view must be constructible and steppable in isolation — don't reach into another screen's model directly. Share state across screens (if genuinely needed) via a model object constructed once in the main file and passed to both screens' factories, not via one screen importing another's internals.
+Since `Sim.start()` runs every `Screen`'s `createModel`/`createView` factories once, in array order, and users can switch screens at any point, a screen's model and view must be constructible and steppable in isolation — don't reach into another screen's model directly. Share state across screens (if genuinely needed) via a model object constructed once in the main file and passed to both screens' factories, not via one screen importing another's internals.
 :::
 
 ## Where to go next

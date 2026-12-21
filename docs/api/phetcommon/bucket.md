@@ -29,7 +29,7 @@ const bucket = new Bucket( {
   captionText: 'Atoms'
 } );
 
-// Shapes are computed at construction time from position/size:
+// Shapes are computed at construction time from size, centered on the origin (i.e. relative to position):
 bucket.holeShape;      // the elliptical "opening" of the bucket
 bucket.containerShape; // the tilted 3D-ish body of the bucket
 ```
@@ -53,12 +53,12 @@ bucket.containerShape; // the tilted 3D-ish body of the bucket
 | --- | --- |
 | `position` | The model position (mutable) of the bucket's opening center |
 | `size` | The `Dimension2` used to compute the bucket's shapes |
-| `holeShape` | A `Shape` (from `scenerystack/kite`) for the elliptical opening |
-| `containerShape` | A `Shape` for the tilted body of the bucket |
+| `holeShape` | A `Shape` (from `scenerystack/kite`) for the elliptical opening, centered on `(0, 0)` rather than on `position` |
+| `containerShape` | A `Shape` for the tilted body of the bucket, also relative to `(0, 0)`; reassigning `position` does not change either shape |
 | `baseColor`, `captionText`, `captionColor` | Presentation data for a view to read |
 
 ::: tip SphereBucket adds the actual contents-management API
 `Bucket` only computes geometry — for a working bucket that spherical model objects can actually be added to, removed from, and stacked within (with automatic layout/relayout as items come and go), use `SphereBucket<Particle>` (also exported from `scenerystack/phetcommon`), which extends `Bucket` and adds `addParticleFirstOpen()`, `addParticleNearestOpen()`, `removeParticle()`, `extractClosestParticle()`, and `reset()`. It expects each particle to expose `positionProperty`, `destinationProperty`, `isDraggingProperty`, and `containerProperty` — see the `Spherical` type it's generic over.
 :::
 
-On the view side, `scenerystack/scenery-phet` exports matching `BucketFront` and `BucketHole` Nodes, which read a `Bucket`'s (or `SphereBucket`'s) `containerShape`/`holeShape`/colors/caption directly — `BucketHole` is drawn behind the draggable contents and `BucketFront` in front, so particles can appear to drop "into" the bucket.
+On the view side, `scenerystack/scenery-phet` exports matching `BucketFront` and `BucketHole` Nodes, which take `( bucket, modelViewTransform )`, read a `Bucket`'s (or `SphereBucket`'s) `containerShape`/`holeShape`/colors/caption directly, and translate themselves to `modelViewTransform.modelToViewPosition( bucket.position )` — `BucketHole` is drawn behind the draggable contents and `BucketFront` in front, so particles can appear to drop "into" the bucket.

@@ -142,8 +142,8 @@ const panelContent = new VBox( {
 
 Wrap the result in a [`Panel`](/api/sun/panel) to give the whole cluster a border and background, as shown in the [Accessible Control Panel Example](/examples/accessible-control-panel-example).
 
-::: warning `resize: false` freezes a layout container's own bounds, not its children's positions
-By default (`resize: true`), a `FlowBox`/`GridBox` re-runs layout whenever a child's bounds change and updates its own bounds to match. Setting `resize: false` stops it from *resizing itself* after the first layout — it still repositions children on the next explicit layout pass, so use it deliberately (e.g. to reserve a fixed footprint) rather than as a general "stop updating" switch.
+::: warning `resize: false` freezes the whole layout after the first pass
+By default (`resize: true`), a `FlowBox`/`GridBox` re-runs layout whenever a child's bounds change and updates its own bounds to match. Setting `resize: false` lays out once during construction and then stops re-running layout automatically — neither its own bounds nor its children's positions update until you call `updateLayout()` explicitly — so use it deliberately (e.g. to reserve a fixed footprint) rather than by accident.
 :::
 
 ## Where to go next

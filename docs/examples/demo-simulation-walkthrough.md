@@ -99,7 +99,8 @@ class DemoScreenView extends ScreenView {
     this.children = [ circle, controls ];
 
     // Explicit PDOM traversal order: circle isn't interactive, so it's left out entirely.
-    this.pdomOrder = [ slider, resetAllButton ];
+    // (ScreenView throws if you set pdomOrder on it directly - order its control-area Node instead.)
+    this.pdomControlAreaNode.pdomOrder = [ slider, resetAllButton ];
   }
 }
 ```
@@ -112,7 +113,7 @@ A few things worth noticing:
 | `HSlider`'s second argument | The `Range`, matching the one given to `NumberProperty` — see [HSlider](/api/sun/hslider) |
 | `accessibleName` on the slider | Sliders and buttons already have PDOM structure from `sun`; you only need to name them — see [The Parallel DOM](/accessibility/pdom) |
 | `resetAllButton.listener` calling `model.reset()` | The [reset-all pattern](/patterns/reset-all-pattern): the button never touches Properties directly |
-| `this.pdomOrder` | Explicit keyboard-traversal order, independent of scene-graph (paint) order |
+| `this.pdomControlAreaNode.pdomOrder` | Explicit keyboard-traversal order, independent of scene-graph (paint) order — set on `ScreenView`'s protected control-area Node, since setting `pdomOrder` on the `ScreenView` itself throws |
 
 ## Wiring the Screen and Sim
 

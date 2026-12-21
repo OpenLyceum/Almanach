@@ -70,7 +70,7 @@ Both groups are laid out as a `FlowBox`, so `orientation`, `spacing`, and alignm
 | `touchAreaXDilation` / `touchAreaYDilation` | both | Expand each button's touch hit area |
 | `soundPlayers` | rectangular | Array of one `TSoundPlayer` per button, overriding the default selection sounds |
 
-Every item requires a unique `value`, and the group asserts that `property.value` matches one of the supplied items' values at construction time — there is no "nothing selected" state.
+Every item requires a unique `value`, and `RectangularRadioButtonGroup` asserts both that the values are unique and that `property.value` matches one of the supplied items' values at construction time — there is no "nothing selected" state. (`AquaRadioButtonGroup` makes neither assertion, but the same rules apply.)
 
 ::: tip Rectangular items can have an external `label` too
 `RectangularRadioButtonGroupItem` supports an optional `label: Node` in addition to `createNode` — that label is placed *outside* the button (per `labelAlign`), which is handy when the button itself is just an icon and you want a caption beneath it.

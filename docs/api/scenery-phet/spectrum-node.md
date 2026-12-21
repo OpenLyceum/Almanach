@@ -56,8 +56,8 @@ const spectrumNode = new SpectrumNode( {
 
 ## Real siblings built on `SpectrumNode`
 
-- **`WavelengthSpectrumNode`** — a `SpectrumNode` subclass that hard-codes `valueToColor` to `VisibleColor.wavelengthToColor` and defaults `minValue`/`maxValue` to the visible wavelength range (`VisibleColor.MIN_WAVELENGTH`/`MAX_WAVELENGTH`), for displaying the visible light spectrum.
-- **`SpectrumSliderTrack`** / **`SpectrumSliderThumb`** — a `SliderTrack`/`SliderThumb` pair that composes a `SpectrumNode` internally, so you can build a slider whose track is a color gradient (e.g. picking a wavelength).
+- **`WavelengthSpectrumNode`** — a `SpectrumNode` subclass that defaults `valueToColor` to `VisibleColor.wavelengthToColor` and replaces `minValue`/`maxValue` with `minWavelength`/`maxWavelength` options (defaulting to `VisibleColor.MIN_WAVELENGTH`/`MAX_WAVELENGTH`), for displaying the visible light spectrum.
+- **`SpectrumSliderTrack`** / **`SpectrumSliderThumb`** — a slider track (a `SliderTrack` that composes a `SpectrumNode` internally) and a matching thumb (a `Path` whose fill follows the slider value via the same `valueToColor`), so you can build a slider whose track is a color gradient (e.g. picking a wavelength).
 
 ::: tip The gradient is baked to a bitmap once, not reactive
 `SpectrumNode` draws its canvas and converts it to a static `Image` inside the constructor — it does not re-render if you mutate the `valueToColor` function or the value range afterward. If your spectrum needs to change (a different range, a different color mapping), construct a new `SpectrumNode` rather than expecting the existing instance to update.

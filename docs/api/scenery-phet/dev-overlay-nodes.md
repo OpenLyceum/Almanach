@@ -65,7 +65,7 @@ new PointerCoordinatesNode(
 | Option | Default | Effect |
 | --- | --- | --- |
 | `display` | `phet.joist.display` (read off a global) | The `Display` to attach the pointer-move listener to |
-| `pickable` | `false` | Forwarded to the Node's own `pickable`, kept `false` so the overlay never itself intercepts input |
+| `pickable` | `false` | Declared but not read — the Node is always constructed with `pickable: false`, so the overlay never itself intercepts input |
 | `font` | `PhetFont(14)` | Font for the coordinate text |
 | `textColor` | `'black'` | Text fill |
 | `align` | `'center'` | `RichText` horizontal alignment |

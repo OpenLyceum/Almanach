@@ -51,7 +51,7 @@ const halfway = Quaternion.slerp( q, Quaternion.fromEulerAngles( Math.PI / 2, 0,
 | `Quaternion.getRotationQuaternion( a, b )` | A quaternion rotating unit vector `a` onto unit vector `b` |
 | `Quaternion.slerp( a, b, t )` | Spherical linear interpolation between two quaternions, `t` in `[0, 1]` |
 
-`Quaternion` is also `Poolable` (via phet-core's `Poolable.mixInto`), so performance-sensitive code can use `Quaternion.pool.fetch()`/`.freeToPool()` instead of `new Quaternion(...)` to avoid allocation churn, the same pattern `Vector2`'s pooled `v2()` shorthand follows.
+`Quaternion` is also `Poolable` (via phet-core's `Poolable.mixInto`), so performance-sensitive code can use `Quaternion.createFromPool( x, y, z, w )` (or `Quaternion.dirtyFromPool()`) and `quaternion.freeToPool()` instead of `new Quaternion(...)` to avoid allocation churn, the same idea behind `Vector2`'s pooled `v2()` shorthand.
 
 ## Plane3
 
@@ -74,6 +74,6 @@ const hitPoint = groundPlane.intersectWithRay( ray ); // Vector3(0, 0, 0)
 | `Plane3.fromTriangle( a, b, c )` | Builds the plane through three points, normal via `(c-a) x (b-a)` (`null` if the points are collinear) |
 | `Plane3.XY` / `Plane3.XZ` / `Plane3.YZ` | The three axis-aligned planes through the origin |
 
-::: warning Both classes assert unit-length inputs, but only in development builds
-`Plane3`'s constructor asserts `normal` is a unit vector, exactly like `Ray3`'s `direction` and `Ray2`'s `direction` — but this check only runs with assertions enabled. Passing a non-normalized normal (or building a `Quaternion` you forgot to `.normalized()` before treating as a rotation) will silently produce wrong geometry in a production build instead of throwing. Normalize explicitly at the boundary where you construct these objects from arbitrary input.
+::: warning Unit-length inputs are only checked in development builds, and `Quaternion` is never checked
+`Plane3`'s constructor asserts `normal` is (within 0.01 of) a unit vector, like `Ray3`'s `direction` and `Ray2`'s `direction` — but this check only runs with assertions enabled, and `Quaternion` performs no normalization check at all. Passing a non-normalized normal (or building a `Quaternion` you forgot to `.normalized()` before treating as a rotation) will silently produce wrong geometry in a production build instead of throwing. Normalize explicitly at the boundary where you construct these objects from arbitrary input.
 :::

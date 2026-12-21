@@ -17,7 +17,7 @@ sourceRefs:
 
 # OffScaleIndicatorNode
 
-`OffScaleIndicatorNode` (from `scenerystack/scenery-phet`) is a small `Panel` containing a text label and an `ArrowNode`, used to tell the user that a data point (or points) has gone off the visible edge of a plot — "points off scale," with an arrow pointing in whichever direction the data actually went. It's a static display component: you construct one per direction you need to support and toggle its `visible` property based on your model's state; it doesn't track any Property itself.
+`OffScaleIndicatorNode` (from `scenerystack/scenery-phet`) is a small `Node` wrapping a `Panel` that contains a text label and an `ArrowNode`, used to tell the user that a data point (or points) has gone off the visible edge of a plot — "points off scale," with an arrow pointing in whichever direction the data actually went. It's a static display component: you construct one per direction you need to support and toggle its `visible` property based on your model's state; it doesn't track any Property itself.
 
 ```ts
 import { OffScaleIndicatorNode } from 'scenerystack/scenery-phet';
@@ -35,7 +35,7 @@ offScaleUpIndicator.visible = false;
 offScaleUpIndicator.visible = pointsAreAboveChartTop;
 ```
 
-For every direction except `'right'`, the arrow is placed to the left of the text; for `'right'`, the text comes first and the arrow points away to the right — so the arrow always points outward, away from the label, toward the edge of the plot it corresponds to.
+For every direction except `'right'`, the arrow is placed to the left of the text; for `'right'`, the text comes first and the arrow points away to the right. In every case the arrow points toward the edge of the plot it corresponds to.
 
 ## Constructor
 

@@ -19,7 +19,7 @@ sourceRefs:
 
 # CarouselComboBox
 
-`CarouselComboBox<T>` (from `scenerystack/sun`) behaves like [`ComboBox`](/api/sun/combo-box) from the outside — a button showing the current selection, bound to a `Property<T>` over a fixed set of `ComboBoxItem<T>`s — but its popup is a [`Carousel`](/api/sun/carousel) with a [`PageControl`](/api/sun/page-control) instead of a scrolling list box. `ComboBox`'s own list box has no pagination, so once an item list gets long enough that it would overflow the screen, `CarouselComboBox` lets users page through it instead.
+`CarouselComboBox<T>` (from `scenerystack/sun`) behaves like [`ComboBox`](/api/sun/combo-box) from the outside — a button showing the current selection, bound to a `Property<T>` over a fixed set of `ComboBoxItem<T>`s — but its popup is a [`Carousel`](/api/sun/carousel) with a [`PageControl`](/api/sun/page-control) instead of `ComboBox`'s non-scrolling list box. `ComboBox`'s own list box has no pagination, so once an item list gets long enough that it would overflow the screen, `CarouselComboBox` lets users page through it instead.
 
 ```ts
 import { CarouselComboBox, type ComboBoxItem } from 'scenerystack/sun';

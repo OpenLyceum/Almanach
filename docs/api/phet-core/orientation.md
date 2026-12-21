@@ -26,6 +26,10 @@ import { Orientation } from 'scenerystack/phet-core';
 ## A minimal example
 
 ```ts
+import { Vector2 } from 'scenerystack/dot';
+import { Orientation } from 'scenerystack/phet-core';
+import { Node } from 'scenerystack/scenery';
+
 function centerAlong( node: Node, orientation: Orientation, value: number ): void {
   // For HORIZONTAL this sets node.centerX; for VERTICAL it sets node.centerY.
   node[ orientation.centerCoordinate ] = value;
@@ -49,7 +53,7 @@ const size = Orientation.VERTICAL.toVector( 10, 20, Vector2 ); // Vector2( 20, 1
 
 ## Members
 
-Every `Orientation` value carries these fields (all set in the constructor, `readonly`):
+Every `Orientation` value carries these fields (the string keys are `readonly` and set in the constructor; `opposite` is assigned right after both values exist):
 
 | Member | `HORIZONTAL` value | `VERTICAL` value |
 | --- | --- | --- |

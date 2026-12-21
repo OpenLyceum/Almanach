@@ -71,7 +71,7 @@ new ScoreDisplayStars( scoreProperty: ReadOnlyProperty<number>, providedOptions?
 | `scoreDisplayStarsOptions` | `ScoreDisplayLabeledStars` | `undefined` | Forwarded to the internal `ScoreDisplayStars` (e.g. `numberOfStars`, `perfectScore`) |
 | `numberOfStars` | `ScoreDisplayStars` | `1` | Total stars in the row |
 | `perfectScore` | `ScoreDisplayStars` | `1` | The score corresponding to all stars filled; `score / perfectScore` determines how many stars are filled, partially filled, or empty |
-| `starNodeOptions` | `ScoreDisplayStars` (and forwarded through `ScoreDisplayLabeledStars`) | `{ starShapeOptions: { outerRadius: 10, innerRadius: 5 }, filledLineWidth: 1.5, emptyLineWidth: 1.5 }` | Passed to each `StarNode` |
+| `starNodeOptions` | `ScoreDisplayStars` (reachable from `ScoreDisplayLabeledStars` via `scoreDisplayStarsOptions`) | `{ starShapeOptions: { outerRadius: 10, innerRadius: 5 }, filledLineWidth: 1.5, emptyLineWidth: 1.5 }` | Passed to each `StarNode` |
 | `spacing` (inherited `HBoxOptions`) | `ScoreDisplayLabeledStars`, `ScoreDisplayStars` | `5` / `3` | Horizontal gap between children |
 
 ## Methods
@@ -80,7 +80,7 @@ All four are driven entirely by listening to `scoreProperty` — none exposes a 
 
 | Member | Description |
 | --- | --- |
-| `dispose()` | Unlinks the internal `scoreProperty` listener (and disposes any `DerivedStringProperty`, for `ScoreDisplayLabeledNumber`/`ScoreDisplayLabeledStars`) |
+| `dispose()` | `ScoreDisplayStars`/`ScoreDisplayNumberAndStar` unlink their internal `scoreProperty` listener; `ScoreDisplayLabeledNumber` disposes its internal `DerivedStringProperty`; `ScoreDisplayLabeledStars` disposes its "Score:" `Text` and its inner `ScoreDisplayStars` |
 
 ::: warning `ScoreDisplayStars` asserts if `score` exceeds `perfectScore`
 `ScoreDisplayStars`' internal listener runs `assert( score <= perfectScore, ... )` on every score change — a score that overshoots `perfectScore` (e.g. from a bonus not accounted for in `perfectScore`) throws with assertions enabled rather than silently drawing extra-full stars. Make sure `perfectScore` reflects the true maximum before wiring up a live `scoreProperty`.

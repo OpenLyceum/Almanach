@@ -42,8 +42,8 @@ An input listener is a plain object (or class instance) whose keys are event nam
 | `down` / `up` / `cancel` | Pointer press, release, or interrupted press (any pointer type) |
 | `move` | Pointer moved while over this Node |
 | `enter` / `exit` | Pointer entered/left this Node's subtree (fires once per subtree, unlike `over`/`out`) |
-| `over` / `out` | Pointer entered/left this specific Node |
-| `click` | A full press-and-release on the same target |
+| `over` / `out` | Pointer moved onto/off the leaf-most hit Node; these bubble, so an ancestor's listener also fires whenever the hit descendant changes |
+| `click` | A DOM `click` on the Node's PDOM element (e.g. a keyboard/assistive-technology activation); ordinary pointer presses arrive as `down`/`up`, not `click` |
 | `focus` / `blur` | Keyboard/PDOM focus gained or lost |
 | `keydown` / `keyup` | Key events while this Node has focus |
 
@@ -65,7 +65,7 @@ ball.addInputListener( {
 } );
 ```
 
-Events bubble: a listener on a parent `Node` still receives events that were hit-tested against one of its descendants, with `currentTarget` reflecting which ancestor the listener is actually attached to and `target`/`trail` reflecting where the pointer actually hit. Call `event.handled = true` inside a listener to stop the event bubbling to ancestors, or `event.abort()` to stop it from reaching any further listeners at all.
+Events bubble: a listener on a parent `Node` still receives events that were hit-tested against one of its descendants, with `currentTarget` reflecting which ancestor the listener is actually attached to and `target`/`trail` reflecting where the pointer actually hit. Call `event.handle()` (which sets `event.handled = true`) inside a listener to stop the event bubbling to ancestors, or `event.abort()` to stop it from reaching any further listeners at all.
 
 ## Pointer areas and pickability
 
@@ -95,7 +95,7 @@ button.addInputListener( new FireListener( {
 
 someNode.addInputListener( new PressListener( {
   press: event => { /* pressed down */ },
-  release: event => { /* released, still over the node */ }
+  release: event => { /* released anywhere, canceled, or interrupted; event may be null */ }
 } ) );
 ```
 

@@ -90,7 +90,7 @@ const spectrumSlider = new Slider( valueProperty, range, {
 
 ## WavelengthSpectrumNode and WavelengthNumberControl: the wavelength-specific composites
 
-`WavelengthSpectrumNode` is a [`SpectrumNode`](/api/scenery-phet/spectrum-node) subclass that hard-codes `valueToColor` to `VisibleColor.wavelengthToColor` and defaults its `minValue`/`maxValue` to `VisibleColor.MIN_WAVELENGTH`/`MAX_WAVELENGTH` — a static, non-interactive rendering of the visible spectrum bar, useful as a legend or backdrop.
+`WavelengthSpectrumNode` is a [`SpectrumNode`](/api/scenery-phet/spectrum-node) subclass that defaults `valueToColor` to `VisibleColor.wavelengthToColor` and replaces `minValue`/`maxValue` with `minWavelength`/`maxWavelength` options (defaulting to `VisibleColor.MIN_WAVELENGTH`/`MAX_WAVELENGTH`) — a static, non-interactive rendering of the visible spectrum bar, useful as a legend or backdrop.
 
 `WavelengthNumberControl` goes further and assembles the entire interactive control: it's a [`NumberControl`](/api/scenery-phet/number-control) whose slider is built from `SpectrumSliderTrack`/`SpectrumSliderThumb` (both wired to `VisibleColor.wavelengthToColor` by default), plus the standard title and numeric ("### nm") readout.
 

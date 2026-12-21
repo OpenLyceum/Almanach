@@ -45,8 +45,8 @@ const homeScreenIcon = new ScreenIcon( createIntroIconNode(), {
 const introTandem = Tandem.ROOT.createTandem( 'introScreen' );
 
 const introScreen = new Screen(
-  () => ( {} ), // createModel - real sims pass an actual model factory
-  () => ( {} ), // createView - real sims pass a ScreenView factory
+  () => new IntroModel(), // createModel - must return a TModel (has reset())
+  model => new IntroScreenView( model ), // createView - must return a ScreenView
   {
     name: new Property( 'Intro' ),
     homeScreenIcon: homeScreenIcon,

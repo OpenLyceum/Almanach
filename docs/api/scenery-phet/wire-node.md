@@ -22,7 +22,7 @@ sourceRefs:
 
 ```ts
 import { WireNode } from 'scenerystack/scenery-phet';
-import { DerivedProperty } from 'scenerystack/axon';
+import { DerivedProperty, Property } from 'scenerystack/axon';
 import { Vector2 } from 'scenerystack/dot';
 ```
 
@@ -33,10 +33,10 @@ import { Vector2 } from 'scenerystack/dot';
 ```ts
 // Typically these are DerivedProperties following the probe/body Nodes' translations.
 const probePositionProperty = new DerivedProperty( [ probeNode.boundsProperty ], () => probeNode.centerBottom );
-const probeNormalProperty = new DerivedProperty( [], () => new Vector2( 0, 50 ) );
+const probeNormalProperty = new Property( new Vector2( 0, 50 ) );
 
 const bodyPositionProperty = new DerivedProperty( [ bodyNode.boundsProperty ], () => bodyNode.centerTop );
-const bodyNormalProperty = new DerivedProperty( [], () => new Vector2( 0, -50 ) );
+const bodyNormalProperty = new Property( new Vector2( 0, -50 ) );
 
 const wireNode = new WireNode(
   probePositionProperty, probeNormalProperty,

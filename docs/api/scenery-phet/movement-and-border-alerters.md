@@ -29,8 +29,8 @@ const movementAlerter = new MovementAlerter( ball.positionProperty, {
   modelViewTransform: modelViewTransform
 } );
 
-// Typically called at the end of a drag (see PhET a11y convention below).
-someDragListener.endDrag = () => movementAlerter.endDrag();
+// Typically called from a drag listener's `end` callback (see the full example below):
+movementAlerter.endDrag();
 ```
 
 ## Alerter: the generic base
@@ -89,7 +89,8 @@ ballNode.addInputListener( new RichDragListener( {
 | Option | Default | Effect |
 | --- | --- | --- |
 | `boundsProperty` | Infinite bounds (never triggers) | The drag-bounds `Property<Bounds2>` to check the position against |
-| `leftAlert` / `rightAlert` / `topAlert` / `bottomAlert` | Default per-edge phrases | The alertable for each edge; pass `null` to skip alerting that edge |
+| `leftAlert` / `rightAlert` / `topAlert` / `bottomAlert` | Default per-edge phrases | The alertable for each edge; pass `null` to skip alerting that edge. Non-`Utterance` values are wrapped in an `Utterance` as an object response |
+| `utteranceOptions` | `{}` | Options applied to the `Utterance`s created to wrap non-`Utterance` alerts |
 
 `getAlertOnEndDrag( position, domEvent? )` is the method `MovementAlerter.endDrag()` calls; if the position is in a corner (touching two edges at once), an optional `domEvent` lets it prefer whichever edge matches the key that was actually pressed.
 

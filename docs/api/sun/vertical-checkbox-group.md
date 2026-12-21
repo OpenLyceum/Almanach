@@ -47,11 +47,11 @@ Each `VerticalCheckboxGroupItem` needs its own `property` and a `createNode()` t
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `spacing` | `10` | Vertical spacing between checkboxes (this is a `VBoxOptions` passthrough) |
+| `spacing` | `10` | Vertical spacing between checkboxes (a `VBoxOptions` passthrough, with a group-specific default) |
 | `checkboxOptions` | — | Options applied to every individual `Checkbox` (`boxWidth`, `checkboxColor`, …) |
 | `touchAreaXDilation` | `5` | X dilation of each checkbox's touch area (Y dilation is computed automatically from `spacing`) |
 | `mouseAreaXDilation` | `5` | Same, for mouse areas |
-| `align` | `'left'` | Inherited `VBoxOptions` default — left-aligns all checkboxes |
+| `align` | `'left'` | `VBoxOptions` passthrough that `VerticalCheckboxGroup` defaults to `'left'` (plus `stretch: true`) — left-aligns all checkboxes |
 
 Per-item `options` (on each `VerticalCheckboxGroupItem`) override `checkboxOptions` for that one checkbox, same precedence as `RectangularRadioButtonGroupItem.options` overriding `radioButtonOptions`.
 

@@ -92,7 +92,7 @@ isRunningProperty.link( isRunning => {
 ```
 
 ::: tip Register every sound generator once, up front
-`soundManager.addSoundGenerator` should be called once per `SoundClip` at construction time, not on every play — `soundManager` handles overlapping/looping playback internally. Calling `addSoundGenerator` repeatedly on the same clip is unnecessary and will register it more than once.
+`soundManager.addSoundGenerator` should be called once per `SoundClip` at construction time, not on every play — `soundManager` handles overlapping/looping playback internally. Calling `addSoundGenerator` repeatedly on the same clip is unnecessary and fails an assertion (`soundManager` refuses to add the same sound generator twice).
 :::
 
 ::: warning Sounds queued before `soundManager.initialize()` don't play until it runs

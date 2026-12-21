@@ -73,7 +73,8 @@ ball.scale( 1.5 );                                    // scale about its own ori
 | --- | --- |
 | `x` / `y` / `translation` | Position of this Node's origin in its parent's coordinate frame |
 | `rotation` | Rotation in radians about the local origin |
-| `localBounds` | Bounding box of this Node's own content, in its own local frame |
+| `selfBounds` | Bounding box of this Node's own content only (no children), in its own local frame |
+| `localBounds` | Bounding box of this Node *and all its children*, in its own local frame |
 | `bounds` | Bounding box of this Node *and all its children*, in the parent's frame |
 
 Converting a point between frames uses the Node's transform chain directly:
@@ -84,7 +85,7 @@ const globalPoint = ball.localToGlobalPoint( someLocalPoint ); // all the way to
 ```
 
 ::: tip `bounds` is not the same as `localBounds`
-`localBounds` is one Node's own content, unaffected by its children. `bounds` includes every descendant, already transformed into the parent's frame — it's what determines layout and hit-testing for anything that treats this Node as a single unit (see [Scenery Layout](/guides/scenery-layout)).
+Both include every descendant; the difference is the frame. `localBounds` is expressed in the Node's own local frame (unaffected by its own `translation`/`rotation`/`scale`), while `bounds` is the same box transformed into the parent's frame. For just the Node's own content without children, use `selfBounds`. `bounds` is what determines layout and hit-testing for anything that treats this Node as a single unit (see [Scenery Layout](/guides/scenery-layout)).
 :::
 
 ## Where to go next

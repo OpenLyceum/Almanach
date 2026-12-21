@@ -53,7 +53,7 @@ Adding, removing, or reordering `row.children` afterward re-lays-out the remaini
 | `resize` | `true` | Whether the FlowBox keeps re-running layout after construction; set `false` and call `updateLayout()` manually for performance-sensitive cases |
 | `forward` | `true` | If `false`, children are laid out in reverse order (useful for RTL locales via `forwardProperty`) |
 | `margin` / `xMargin` / `yMargin` / `leftMargin` / `rightMargin` / `topMargin` / `bottomMargin` | `0` | Per-cell margins, settable box-wide or per-child via `layoutOptions` |
-| `minContentWidth` / `minContentHeight` / `maxContentWidth` / `maxContentHeight` | — | Clamp the FlowBox's own content size |
+| `minContentWidth` / `minContentHeight` / `maxContentWidth` / `maxContentHeight` | — | Clamp each cell's content size (excluding margins); settable box-wide or per-child via `layoutOptions` |
 
 Per-child overrides (`align`, `stretch`, `grow`, `margin`, …) can also be set on an individual child via that child's `layoutOptions`, taking precedence over the FlowBox-wide value:
 
@@ -66,7 +66,7 @@ someChild.layoutOptions = { grow: 1, stretch: true };
 | Method | Effect |
 | --- | --- |
 | `getCell( node )` | Returns the internal `FlowCell` tracking a given child, for advanced layout inspection |
-| `updateLayout()` (via `constraint`) | Forces an immediate re-layout, useful when `resize: false` |
+| `updateLayout()` | Forces an immediate re-layout, useful when `resize: false` |
 | `setForward( forward )` / `.forward` | Toggles child order, or bind `forwardProperty` to a locale/orientation `Property` |
 | `dispose()` | Releases layout listeners; call this when discarding the box for good |
 

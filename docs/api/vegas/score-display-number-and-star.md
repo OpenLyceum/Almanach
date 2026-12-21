@@ -16,11 +16,12 @@ sourceRefs:
 
 # ScoreDisplayNumberAndStar
 
-`ScoreDisplayNumberAndStar` (from `scenerystack/vegas`) is an `HBox` that renders a score as "`N` ★" — a number followed by a single star icon. When the score is `0`, the number is omitted and the star is drawn grayed-out (empty). It's a compact alternative to `ScoreDisplayStars` (which draws one star per point) for contexts where space is limited, such as inside a [`LevelSelectionButton`](/api/vegas/level-selection-button)'s `createScoreDisplay` option.
+`ScoreDisplayNumberAndStar` (from `scenerystack/vegas`) is an `HBox` that renders a score as "`N` ★" — a number followed by a single star icon. When the score is `0`, the number is omitted and the star is drawn grayed-out (empty). It's a compact alternative to `ScoreDisplayStars` (which draws a row of `numberOfStars` stars, filled in proportion to `score / perfectScore`) for contexts where space is limited, such as inside a [`LevelSelectionButton`](/api/vegas/level-selection-button)'s `createScoreDisplay` option.
 
 ```ts
 import { ScoreDisplayNumberAndStar } from 'scenerystack/vegas';
 import { NumberProperty } from 'scenerystack/axon';
+import { PhetFont } from 'scenerystack/scenery-phet';
 ```
 
 ## A minimal example

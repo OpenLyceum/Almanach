@@ -51,7 +51,7 @@ new Quadratic( start: Vector2, control: Vector2, end: Vector2 )
 | --- | --- |
 | `start`, `control`, `end` | The three defining points, each with a getter and setter (setters recompute cached bounds/tangents) |
 | `startTangent` / `endTangent` | Normalized tangent direction at each endpoint — points from `start` toward `control`, and from `control` toward `end`, respectively |
-| `tCriticalX` / `tCriticalY` | The parametric `t` where the x- or y-derivative is zero (`NaN` if that extremum falls outside `[0, 1]`) — used internally to compute tight bounds |
+| `tCriticalX` / `tCriticalY` | The parametric `t` where the x- or y-derivative is zero (`NaN` only when that derivative is constant; the value can fall outside `[0, 1]`, so callers check the range) — used internally to compute tight bounds |
 | `bounds` | The tight `Bounds2` around the curve (accounting for the extrema above, not just the three defining points) |
 | `subdivided( t )` | Splits into two `Quadratic`s at parametric `t`, each an exact piece of the original curve |
 | `getArcLength()` | Approximate arc length, computed via recursive subdivision (see [Segment](/api/kite/shape)'s shared `getArcLength()`) |

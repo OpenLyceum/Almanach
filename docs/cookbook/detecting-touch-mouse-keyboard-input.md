@@ -33,7 +33,7 @@ draggableIcon.addInputListener( {
     switch( event.pointer.type ) {
       case 'touch':
         // Touch presses benefit from a visibly larger "being held" affordance.
-        draggableIcon.scale( 1.15 );
+        draggableIcon.setScaleMagnitude( 1.15 );
         break;
       case 'mouse':
         draggableIcon.cursor = 'grabbing';
@@ -46,7 +46,7 @@ draggableIcon.addInputListener( {
     }
   },
   up: event => {
-    draggableIcon.scale( 1 );
+    draggableIcon.setScaleMagnitude( 1 );
     draggableIcon.cursor = 'pointer';
   }
 } );
@@ -63,7 +63,7 @@ draggableIcon.addInputListener( {
   touchdown: event => {
     // Fires only for Touch pointers - equivalent to checking
     // event.pointer.type === 'touch' inside a plain `down` handler.
-    draggableIcon.scale( 1.15 );
+    draggableIcon.setScaleMagnitude( 1.15 );
   },
   mousedown: event => {
     draggableIcon.cursor = 'grabbing';

@@ -31,7 +31,7 @@ import { Property } from 'scenerystack/axon';
 type Units = 'meters' | 'feet';
 const unitsProperty = new Property<Units>( 'meters' );
 
-// The list box pops up above this Node, so it renders in front of everything else.
+// The popup list box is added to this Node; add it last so the list renders in front of everything else.
 const listParent = new Node();
 
 const items: ComboBoxItem<Units>[] = [
@@ -41,8 +41,8 @@ const items: ComboBoxItem<Units>[] = [
 
 const unitsComboBox = new ComboBox( unitsProperty, items, listParent );
 
-// listParent must be added to the scene graph as an ancestor of unitsComboBox,
-// typically near the top of the ScreenView so the popup list isn't clipped.
+// listParent must be in the scene graph, typically as a late child near the top of
+// the ScreenView (it needs no maxWidth) so the popup list isn't clipped or hidden.
 screenView.addChild( unitsComboBox );
 screenView.addChild( listParent );
 ```
@@ -55,7 +55,7 @@ screenView.addChild( listParent );
 | --- | --- |
 | `property` | The settable `Property<T>` whose value the combo box displays and controls |
 | `items` | `ComboBoxItem<T>[]` — `{ value, createNode, tandemName?, accessibleName?, soundPlayer? }`, in the order they appear in the list |
-| `listParent` | The `Node` the popup list box is added to; give it an ancestor high enough in the scene graph that the list isn't clipped or drawn behind other content |
+| `listParent` | The `Node` the popup list box is added to; place it high enough in the scene graph that the list isn't clipped or drawn behind other content (asserts that `listParent.maxWidth` is `null`) |
 
 ## Options
 

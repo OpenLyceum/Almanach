@@ -50,7 +50,7 @@ new UnitConversionProperty( property: TReadOnlyProperty<number> | TRangedPropert
 | --- | --- | --- |
 | `factor` | — | **Required.** The multiplicative factor from the source's units to this Property's units — `this.value === factor * property.value` |
 | `bidirectional` | `true` | Unlike the general `MappedProperty`/`DynamicProperty` (which default to one-way), `UnitConversionProperty` defaults to two-way sync, since `map`/`inverseMap` are always derivable from `factor` |
-| `map` / `inverseMap` | derived from `factor` | Overridable, but normally left alone — `UnitConversionProperty` builds `value => value * factor` and `value => value / factor` for you |
+| `map` / `inverseMap` | derived from `factor` | Overridable, but normally left alone — `UnitConversionProperty` builds `value => value * factor` and `value => value / factor` for you. The range conversion always uses `factor`, even if you override `map` |
 
 ## Members
 

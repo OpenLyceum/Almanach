@@ -83,6 +83,7 @@ A typical bamboo chart is a `Node` (or the `ScreenView` itself) with several bam
 
 ```ts
 import { GridLineSet } from 'scenerystack/bamboo';
+import { Node } from 'scenerystack/scenery';
 
 const verticalGridLines = new GridLineSet( chartTransform, Orientation.VERTICAL, 1, {
   stroke: 'lightGray'

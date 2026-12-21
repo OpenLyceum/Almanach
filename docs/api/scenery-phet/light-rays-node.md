@@ -49,7 +49,7 @@ new LightRaysNode( bulbRadius: number, providedOptions?: LightRaysNodeOptions )
 | --- | --- | --- |
 | `minRays` / `maxRays` | `8` / `60` | Number of rays at brightness `0` (rays only appear above brightness `0`) and brightness `1` |
 | `minRayLength` / `maxRayLength` | `0` / `200` | Ray length at the low and high ends of the brightness range |
-| `shortRayLineWidth` / `mediumRayLineWidth` / `longRayLineWidth` | `0.5` / `1` / `1.5` | Stroke widths interpolated across as computed ray length grows |
+| `shortRayLineWidth` / `mediumRayLineWidth` / `longRayLineWidth` | `0.5` / `1` / `1.5` | Stroke width is interpolated linearly from `shortRayLineWidth` (ray length ≤ 30% of `maxRayLength`) to `longRayLineWidth` (≥ 60%); `mediumRayLineWidth` is stored but not used in this version |
 | `stroke` (inherited `PathOptions`) | `'yellow'` | Color of the rays |
 
 ## Methods

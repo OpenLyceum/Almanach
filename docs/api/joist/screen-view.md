@@ -66,7 +66,7 @@ new ScreenView( providedOptions?: ScreenViewOptions )
 | Member | Description |
 | --- | --- |
 | `layoutBounds` | The fixed `Bounds2` this view's content is designed against — use `this.layoutBounds.center`, `.maxX`, etc. to position children |
-| `visibleBoundsProperty` | `Property<Bounds2>`, in the same coordinate frame as `layoutBounds`; shrinks from the full `layoutBounds` when the actual browser window is a different aspect ratio, so UI meant to be reachable (buttons, controls) should stay inside it rather than assuming all of `layoutBounds` is always shown |
+| `visibleBoundsProperty` | `Property<Bounds2>`, in the same coordinate frame as `layoutBounds`; initially equal to `layoutBounds`, and updated on each `layout()`. Because the view is scaled to fit `layoutBounds` entirely (`Math.min` of the two axis ratios), it grows *beyond* `layoutBounds` along one axis when the browser window's aspect ratio differs — use it to extend backgrounds or pin UI to the actual window edges |
 | `step( dt )` | No-op by default — override in a subclass if the view itself needs per-frame updates (most simulations only need the model to step) |
 | `getVoicingOverviewContent()` / `getVoicingDetailsContent()` / `getVoicingHintContent()` | Supply the Voicing feature's "Overview"/"Details"/"Hint" responses; default implementations delegate to `screenSummaryContent` |
 

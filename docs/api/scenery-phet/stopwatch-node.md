@@ -55,7 +55,7 @@ new StopwatchNode( stopwatch: Stopwatch, providedOptions?: StopwatchNodeOptions 
 | Member | Description |
 | --- | --- |
 | `positionProperty` | `Property<Vector2>` — position in view coordinates |
-| `isVisibleProperty` | `Property<boolean>` — becoming invisible stops the stopwatch and resets its time |
+| `isVisibleProperty` | `Property<boolean>` — any visibility change (shown or hidden) stops the stopwatch and resets its time to `0` |
 | `isRunningProperty` | `Property<boolean>` — whether time is currently advancing |
 | `timeProperty` | `NumberProperty` — elapsed time, in units the client defines (seconds by default) |
 | `step( dt )` | Advances the stopwatch by `dt`, clamped to `timeProperty.range.max`, auto-pausing at the max |

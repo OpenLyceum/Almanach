@@ -73,14 +73,14 @@ Each of these is a `KeyboardHelpSection` (or, for the two "content" types, a lay
 | `TimeControlsKeyboardHelpSection` | Play/pause toggle, built from `PlayControlButton.TOGGLE_PLAY_HOTKEY_DATA` (labeled per-platform, since the modifier differs on macOS) | `headingString` |
 | `ComboBoxKeyboardHelpSection` | The four-step combo-box interaction: Space/Enter to open, arrows to move through options, Enter to choose, Escape to close without changing — rendered as a numbered list | `thingAsLowerCaseSingular`/`Plural` fill in "option(s)" with your own noun |
 | `FaucetControlsKeyboardHelpSection` | Left/right arrows to adjust flow, Shift+arrows for smaller steps, Page Up/Down for larger steps, Home/End to close/open fully, matching `FaucetNode`'s [own hotkeys](/api/scenery-phet/faucet-node) | `tapToDispenseEnabled`, `reverseAlternativeInput` (for a faucet facing left) |
-| `GrabReleaseKeyboardHelpSection` | The single-row "Press Space or Enter to grab or release {thing}" explanation for the [grab/drag interaction](/api/scenery-phet/grab-drag-interaction) | Constructor takes `thingAsTitle`/`thingAsLowerCase` strings, not options |
+| `GrabReleaseKeyboardHelpSection` | The single-row "Press Space or Enter to grab or release {thing}" explanation for the [grab/drag interaction](/api/scenery-phet/grab-drag-interaction) | Constructor takes `thingAsTitle`/`thingAsLowerCase` as `TReadOnlyProperty<string>`s (filled into "Grab or Release {{thing}}"), plus optional section options |
 
 ```ts
 import { GrabReleaseKeyboardHelpSection } from 'scenerystack/scenery-phet';
 import { StringProperty } from 'scenerystack/axon';
 
 const ballGrabHelp = new GrabReleaseKeyboardHelpSection(
-  new StringProperty( 'Grab or Release Ball' ),
+  new StringProperty( 'Ball' ), // heading becomes "Grab or Release Ball"
   new StringProperty( 'ball' )
 );
 ```

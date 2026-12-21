@@ -36,7 +36,7 @@ const transitionNode = new TransitionNode( visibleBoundsProperty, {
 transitionNode.slideLeftTo( panelB, { duration: 0.5 } );
 ```
 
-`TransitionNode` isn't self-stepping the way [`Animation`](/api/twixt/animation) is by default — call `transitionNode.step( dt )` from your `ScreenView`'s (or model's) `step()` callback for as long as the Node is displayed, so any in-progress transition actually advances.
+The `Transition` each `*To` method creates is an ordinary [`Animation`](/api/twixt/animation), so by default it is driven by axon's `stepTimer` and advances on its own. `transitionNode.step( dt )` exists for manual stepping: pass `stepEmitter: null` in the `*To` method's `config` and then call `transitionNode.step( dt )` from your `ScreenView`'s (or model's) `step()`. Don't do both, or the transition advances twice per frame.
 
 ## Constructor
 
@@ -65,8 +65,8 @@ Each `*To` method starts a new transition to `content` (or to nothing, if `conte
 | `slideLeftTo/slideRightTo/slideUpTo/slideDownTo( content, config? )` | Slides the current content out and the new content in, in the named direction |
 | `wipeLeftTo/wipeRightTo/wipeUpTo/wipeDownTo( content, config? )` | Reveals the new content via a moving clip-area wipe, in the named direction |
 | `dissolveTo( content, config? )` | Cross-fades opacity between the current and new content |
-| `step( dt )` | Advances any in-progress transition by `dt` seconds — call this every frame |
-| `interrupt()` | Immediately stops the current transition (if any), leaving both Nodes at their current animated values |
+| `step( dt )` | Advances any in-progress transition by `dt` seconds — only needed when the transition was started with `stepEmitter: null` |
+| `interrupt()` | Immediately stops the current transition (if any). Stopping fires its `endedEmitter`, so both Nodes' animated attributes are reset, the outgoing content is removed (or hidden, if cached), and the incoming content becomes the current content. Each `*To` method, and any change to `transitionBoundsProperty`, calls this first |
 
 `config` in each case is the same shape as the corresponding `Transition` static factory's options (`SlideTransitionOptions`, `WipeTransitionOptions`, or `DissolveTransitionOptions`) — in practice, usually just `{ duration, easing }`.
 

@@ -21,6 +21,7 @@ sourceRefs:
 
 ```ts
 import { StepBackwardButton } from 'scenerystack/scenery-phet';
+import { DerivedProperty } from 'scenerystack/axon';
 ```
 
 ## A minimal example

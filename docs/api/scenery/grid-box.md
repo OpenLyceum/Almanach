@@ -49,15 +49,15 @@ Each child's cell position and span are set through that child's `layoutOptions`
 | --- | --- | --- |
 | `rows` | — | Sets children all at once from a 2D `(Node \| null)[][]` (`rows[row][column]`); mutually exclusive with `children`/`columns` |
 | `columns` | — | Same idea, transposed (`columns[column][row]`); mutually exclusive with `children`/`rows` |
-| `autoRows` | `null` | When set, children auto-place into 1-column-wide cells, wrapping to a new column after this many rows |
+| `autoRows` | `null` | When set, children auto-place into 1×1 cells, filling down a column and wrapping to a new column after this many rows |
 | `autoColumns` | `null` | Same idea, wrapping to a new row after this many columns |
 | `resize` | `true` | Whether the GridBox keeps re-running layout after construction |
 | `spacing` | `0` | Shorthand for setting both `xSpacing` and `ySpacing` |
-| `xSpacing` / `ySpacing` | `0` | Gap between columns / between rows |
+| `xSpacing` / `ySpacing` | `0` | Gap between columns / between rows (a `number`, or a `number[]` of per-gap values) |
 | `xAlign` | `'center'` | Horizontal alignment within a cell: `'left'`, `'right'`, `'center'`, or `'origin'` |
 | `yAlign` | `'center'` | Vertical alignment within a cell: `'top'`, `'bottom'`, `'center'`, or `'origin'` |
 | `margin` / `xMargin` / `yMargin` / `leftMargin` / `rightMargin` / `topMargin` / `bottomMargin` | `0` | Per-cell margins, box-wide or overridable per child |
-| `minContentWidth` / `minContentHeight` / `maxContentWidth` / `maxContentHeight` | — | Clamp the GridBox's own content size |
+| `minContentWidth` / `minContentHeight` / `maxContentWidth` / `maxContentHeight` | — | Clamp each cell's content size (excluding margins); box-wide or overridable per child |
 
 ## Per-child `layoutOptions` (grid position)
 

@@ -54,14 +54,14 @@ Exactly one way of setting the value (`property`, `object` + `attribute`, or `se
 | `setValue` (+ `getValue`) | `null` | Custom setter (and, unless `from` is given, getter) for values that aren't a `Property` or plain attribute |
 | `to` | `null` | Absolute end value |
 | `delta` | `null` | End value computed as `add( startingValue, delta )` |
-| `speed` | `null` | Seconds per unit of `distance()` between start and end — lets this target determine the animation's duration instead of a fixed `duration` |
+| `speed` | `null` | Seconds per unit of `distance()` — lets this target determine the animation's duration instead of a fixed `duration`. As implemented in 3.0.0, `getPreferredDuration()` computes `speed * distance( startingValue, delta )` and asserts that `delta` is set, so `speed` currently only works together with `delta` |
 | `from` | `null` | Overrides the starting value instead of calling `getValue()` |
 | `easing` | `Easing.CUBIC_IN_OUT` | This target's interpolation curve |
 | `blend` | number/`Vector2`/`Vector3`/`Vector4`/`Color`-aware default | `(start, end, ratio) => value` — how to interpolate between the start and end values |
 | `distance` | number/`Vector2`/`Vector3`/`Vector4`-aware default | `(a, b) => number` — used only when `speed` determines duration |
 | `add` | number/`Vector2`/`Vector3`/`Vector4`-aware default | `(start, delta) => value` — used only when `delta` is provided |
 
-The default `blend`/`distance`/`add` implementations already handle `number`, `Vector2`, `Vector3`, `Vector4`, and (for `blend`) `Color` — supply your own only for other value types, or types whose objects don't already implement `.blend()`/`.distance()`/`.plus()`.
+The default `blend`/`distance`/`add` implementations handle `number`s directly and otherwise call the object's own `.blend()`/`.distance()`/`.plus()` (which covers `Vector2`, `Vector3`, `Vector4`, and, for `blend`, `Color`) — supply your own only for types whose objects don't implement those methods; the defaults throw otherwise.
 
 `AnimationTarget` also exposes `computeStartEnd()` (resolves `startingValue`/`endingValue` right before the animation begins, so `getValue()` reflects the value at start time, not construction time), `update( ratio )` (applies `blend(start, end, easing.value(ratio))` via `setValue`), `hasPreferredDuration()`, and `getPreferredDuration()` — all called internally by `Animation`, not typically by sim code.
 
@@ -71,7 +71,7 @@ The default `blend`/`distance`/`add` implementations already handle `number`, `V
 new Easing( value: (t: number) => number, derivative: (t: number) => number, secondDerivative: (t: number) => number )
 ```
 
-An `Easing` is a triple of functions over `[0, 1] -> [0, 1]` (`value`), plus its first and second derivatives — the derivatives exist so `Animation` chains and speed-based durations can reason about velocity/acceleration at the boundaries, not just position. In practice you reach for one of the built-in static instances rather than constructing one from raw functions:
+An `Easing` is a triple of functions over `[0, 1] -> [0, 1]` (`value`), plus its first and second derivatives. `AnimationTarget` only ever calls `easing.value( ratio )`; the derivatives are exposed for callers that want velocity/acceleration information but aren't used by twixt itself. In practice you reach for one of the built-in static instances rather than constructing one from raw functions:
 
 | Static member | Curve |
 | --- | --- |
@@ -88,5 +88,5 @@ A single `Animation` with a `targets` array keeps multiple values (e.g. `x` and 
 :::
 
 ::: warning Only one target may use `speed` to determine duration
-`Animation` requires exactly one length source overall — either its own `duration` option, or exactly one target's `speed`. Giving multiple targets a `speed`, or combining `speed` with a top-level `duration`, is not a supported configuration.
+`Animation` requires exactly one length source overall — either its own `duration` option, or exactly one target's `speed`. Giving multiple targets a `speed`, combining `speed` with a top-level `duration`, or providing neither fails an assertion ("Exactly one duration/speed option should be used").
 :::

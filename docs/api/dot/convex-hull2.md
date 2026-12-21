@@ -47,6 +47,6 @@ Returns an ordered `Vector2[]` (counter-clockwise) tracing the hull boundary. Ar
 
 Convex hulls come up whenever you need the smallest polygon enclosing a scattered set of points — for example, drawing a boundary/highlight around a cluster of draggable objects, computing a rough bounding shape for collision purposes that's tighter than an axis-aligned [`Bounds2`](/api/dot/bounds2) but simpler than the objects' exact outlines, or building the correct arm/interaction shape for a Voronoi- or hull-based interactive diagram.
 
-::: tip Collinear points are excluded by default
-Pass `includeCollinear: false` (as most callers do) unless you specifically need every point that lies exactly on a hull edge represented in the result — the default (excluding them) gives you the minimal vertex set describing the same polygon, which is usually what you want for drawing or further geometric processing.
+::: tip Usually pass `false` for `includeCollinear`
+`includeCollinear` is a required positional boolean (there is no default). Pass `false` (as most callers do) unless you specifically need every point that lies exactly on a hull edge represented in the result — excluding them gives you the minimal vertex set describing the same polygon, which is usually what you want for drawing or further geometric processing.
 :::

@@ -32,7 +32,7 @@ const gameAudioPlayer = new GameAudioPlayer();
 // when the user answers a challenge:
 isCorrect ? gameAudioPlayer.correctAnswer() : gameAudioPlayer.wrongAnswer();
 
-// when a level's challenges are all done:
+// when a challenge has been completed:
 gameAudioPlayer.challengeComplete();
 
 // at the end of a level, based on the final score:

@@ -26,7 +26,7 @@ import { Fraction } from 'scenerystack/phetcommon';
 const a = new Fraction( 1, 3 );
 const b = new Fraction( 1, 6 );
 
-const sum = a.plus( b );        // Fraction( 9, 18 ) -- lcm-based denominator, NOT auto-reduced
+const sum = a.plus( b );        // Fraction( 3, 6 ) -- lcm-based denominator (lcm(3, 6) = 6), NOT auto-reduced
 sum.reduce();                   // mutates sum in place to Fraction( 1, 2 )
 
 a.getValue();                   // 0.3333333333333333 -- the fraction still exposes a numeric value
@@ -68,6 +68,7 @@ Both arguments must be integers — asserted at construction and on every subseq
 | `isLessThan( fraction )` | Value comparison, computed via exact subtraction (not floating-point division) to avoid precision loss |
 | `sign` (getter) | `Math.sign( this.getValue() )` |
 | `abs()` | Returns a new `Fraction` with both components made non-negative |
+| `set( fraction )` / `setToSum( n1, d1, n2, d2 )` | **Mutating** setters — copy another fraction's components, or set this to `n1/d1 + n2/d2` over the LCM of the denominators; both return `this` |
 | `add( f )` / `subtract( f )` / `multiply( f )` / `divide( f )` | **Mutating** operations — modify `this` and return it. Sums/differences use the LCM of the two denominators; none of these reduce the result automatically |
 | `plus( f )` / `minus( f )` / `times( f )` / `divided( f )` | Non-mutating equivalents — each returns a new `Fraction`, leaving `this` unchanged |
 | `plusInteger( n )` / `minusInteger( n )` / `timesInteger( n )` / `dividedInteger( n )` | Convenience non-mutating operations against a plain integer, keeping this fraction's existing denominator (for `plusInteger`/`minusInteger`/`timesInteger`) |
@@ -75,5 +76,5 @@ Both arguments must be integers — asserted at construction and on every subseq
 | `toStateObject()` | Serializes to `{ numerator, denominator }` |
 
 ::: warning Arithmetic results are not automatically reduced
-`plus()`, `minus()`, `times()`, `divided()` (and their mutating counterparts) deliberately leave the result unreduced — e.g. `new Fraction(1,3).plus(new Fraction(1,6))` gives `Fraction(9, 18)`, not `Fraction(1, 2)`. Call `.reduce()` (mutating) or `.reduced()` (non-mutating) explicitly whenever you need a fraction in lowest terms, such as before comparing two fractions with `equals()`, which checks the numerator/denominator pair exactly rather than the reduced value.
+`plus()`, `minus()`, `times()`, `divided()` (and their mutating counterparts) deliberately leave the result unreduced — e.g. `new Fraction(1,3).plus(new Fraction(1,6))` gives `Fraction(3, 6)`, not `Fraction(1, 2)`. Call `.reduce()` (mutating) or `.reduced()` (non-mutating) explicitly whenever you need a fraction in lowest terms, such as before comparing two fractions with `equals()`, which checks the numerator/denominator pair exactly rather than the reduced value.
 :::

@@ -19,7 +19,7 @@ sourceRefs:
 
 # NavigationBar
 
-`NavigationBar` is the strip shown at the bottom of every running [`Sim`](/api/joist/sim): the sim's title on the left, a row of per-[`Screen`](/api/joist/screen) buttons and a home button for multi-screen sims, and the PhET/accessibility menu buttons on the right. `Sim` constructs exactly one `NavigationBar` internally — you never build one yourself, and its constructor even takes the owning `Sim` instance as an argument. Documented here because you'll see it referenced when reading `Sim`/`Screen` internals or customizing sim chrome via [`LookAndFeel`](/api/joist/sim), and because its static size constants are occasionally useful for layout math.
+`NavigationBar` is the strip shown at the bottom of every running [`Sim`](/api/joist/sim): the sim's title on the left, a row of per-[`Screen`](/api/joist/screen) buttons and a home button for multi-screen sims, and the PhET/accessibility menu buttons on the right. `Sim` constructs exactly one `NavigationBar` internally — you never build one yourself, and its constructor even takes the owning `Sim` instance as an argument. Documented here because you'll see it referenced when reading `Sim`/`Screen` internals or customizing sim chrome via [`LookAndFeel`](/api/joist/look-and-feel), and because its static size constants are occasionally useful for layout math.
 
 ```ts
 import { NavigationBar } from 'scenerystack/sim';
@@ -44,7 +44,7 @@ Constructed once by `Sim` during startup; not intended to be called from simulat
 | Aspect | Detail |
 | --- | --- |
 | Single-screen sims | Shows only the sim title (left) and PhET/a11y buttons (right) — no home button or per-screen buttons, since there's nothing to switch between |
-| Multi-screen sims | Adds a home button and one button per entry in `sim.simScreens`, laid out and centered via `ManualConstraint`, with each screen's width driven by its `navigationBarIcon`'s label |
+| Multi-screen sims | Adds a home button and one button per entry in `sim.simScreens`, laid out and centered via `ManualConstraint`/`RelaxedManualConstraint`; each button's width is capped at an equal share of the available space (`maxButtonWidth`) and the buttons are spaced with equal distance between their centers (the home button appears only when a `HomeScreen` exists) |
 | Fill when on the home screen | The bar's background matches `HomeScreen.BACKGROUND_COLOR` (black) while the home screen is selected, so it visually blends into the [`HomeScreen`](/api/joist/home-screen) rather than showing as a separate bar |
 | `layout( scale, width, height )` | Called by `Sim` on window resize to rescale/reposition the bar's contents; not meant to be called directly by simulation code |
 

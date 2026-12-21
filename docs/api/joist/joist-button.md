@@ -23,15 +23,17 @@ sourceRefs:
 import { JoistButton } from 'scenerystack/joist';
 import type { TReadOnlyProperty } from 'scenerystack/axon';
 import type { Color, Node } from 'scenerystack/scenery';
+import type { Tandem } from 'scenerystack/tandem';
 ```
 
 ## A minimal example
 
 ```ts
 class MyChromeButton extends JoistButton {
-  public constructor( content: Node, navigationBarFillProperty: TReadOnlyProperty<Color> ) {
+  public constructor( content: Node, navigationBarFillProperty: TReadOnlyProperty<Color>, tandem: Tandem ) {
     super( content, navigationBarFillProperty, {
-      listener: () => console.log( 'pressed' )
+      listener: () => console.log( 'pressed' ),
+      tandem: tandem // required by JoistButtonOptions
     } );
   }
 }
@@ -53,6 +55,7 @@ new JoistButton(
 
 | Option | Default | Effect |
 | --- | --- | --- |
+| `tandem` | — (required) | `JoistButtonOptions` makes `tandem` required (`PickRequired<…, 'tandem'>`) |
 | `listener` | `null` | Callback invoked when the button fires |
 | `highlightExtensionWidth` / `highlightExtensionHeight` | `0` | Grows the highlight shape beyond `content`'s bounds |
 | `highlightCenterOffsetX` / `highlightCenterOffsetY` | `0` | Shifts the highlight's center relative to `content`'s center |

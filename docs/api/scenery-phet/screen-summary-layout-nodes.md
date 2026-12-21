@@ -49,13 +49,15 @@ Instead, `ScreenView` exposes a `screenSummaryContent` constructor option (and m
 
 ```ts
 import { ScreenView, ScreenSummaryContent } from 'scenerystack/sim';
+import { StringProperty } from 'scenerystack/axon';
 
 class MyScreenView extends ScreenView {
   public constructor( model: MyModel, providedOptions: MyScreenViewOptions ) {
     super( {
+      // Section content takes string Properties (or arrays/Nodes), not plain strings.
       screenSummaryContent: new ScreenSummaryContent( {
-        playAreaContent: 'A ball moves across a frictionless track.',
-        controlAreaContent: 'Reset the sim, or change the track shape.'
+        playAreaContent: new StringProperty( 'A ball moves across a frictionless track.' ),
+        controlAreaContent: new StringProperty( 'Reset the sim, or change the track shape.' )
       } ),
       ...providedOptions
     } );

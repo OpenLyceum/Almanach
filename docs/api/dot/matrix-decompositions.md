@@ -54,7 +54,7 @@ Factors a square matrix `A` into a lower-triangular `L` and upper-triangular `U`
 | `det()` | The determinant, computed from the pivoted diagonal |
 | `solve( b )` | Solves `Ax = b` for `x`, given the already-computed factorization |
 
-A separate `LUDecompositionDecimal` export provides the same factorization using arbitrary-precision decimal arithmetic instead of floating point, for cases where floating-point rounding error in an ordinary `LUDecomposition` would matter.
+A separate `LUDecompositionDecimal` export (`new LUDecompositionDecimal( matrix, Decimal )`, where `Decimal` is the decimal.js constructor you supply) provides the same factorization using arbitrary-precision decimal arithmetic instead of floating point, for cases where floating-point rounding error in an ordinary `LUDecomposition` would matter.
 
 ## `QRDecomposition` — solving non-square (least-squares) systems
 

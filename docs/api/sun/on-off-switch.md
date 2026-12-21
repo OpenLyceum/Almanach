@@ -59,5 +59,5 @@ const soundSwitch = new OnOffSwitch( soundEnabledProperty, {
 | `accessibleSwitch` | `true` | Adds `role="switch"` and `aria-checked` PDOM semantics; set `false` if you need non-boolean-style ARIA |
 
 ::: warning `OnOffSwitch` requires reference-equality Properties
-Both `OnOffSwitch` and its `ToggleSwitch` base assert that the bound `Property`'s `valueComparisonStrategy` is `'reference'` (the default for `BooleanProperty`) — they compare `property.value` against `true`/`false` with `===`. If you've customized `valueComparisonStrategy` on the Property you're binding, `OnOffSwitch` will fail its assertion.
+`OnOffSwitch`'s `ToggleSwitch` base asserts that the bound `Property`'s `valueComparisonStrategy` is `'reference'` (the default for `BooleanProperty`) — it compares `property.value` against `true`/`false` with `===`. If you've customized `valueComparisonStrategy` on the Property you're binding, `OnOffSwitch` will fail its assertion.
 :::

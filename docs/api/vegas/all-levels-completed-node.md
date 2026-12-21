@@ -18,7 +18,7 @@ sourceRefs:
 
 `AllLevelsCompletedNode` (from `scenerystack/vegas`) is a pseudo-dialog `Node` — a `Panel` wrapping a smiley `FaceNode`, a "you completed all levels" message, and a "Done" button — shown when a player finishes every level of a game. It's a plain `Node` rather than a true `Dialog`, so the caller is responsible for showing/hiding/positioning it (typically inside a semi-transparent overlay).
 
-**Why this page exists instead of `RewardNode`**: `RewardNode` is real source in the SceneryStack repository (`vegas/js/RewardNode.ts`), but it is **not** re-exported from `vegas.ts`, the barrel file that defines what's actually importable via `scenerystack/vegas` — so `import { RewardNode } from 'scenerystack/vegas'` does not work against the published package. `AllLevelsCompletedNode` is a real, exported, and conceptually adjacent class (both are shown at a game-completion moment), so it was substituted here.
+**Why this page exists instead of `RewardNode`**: `RewardNode` is real source in the SceneryStack repository (`vegas/js/RewardNode.ts`), but it is **not** re-exported from `vegas.ts`, the barrel file that defines what's actually importable via `scenerystack/vegas` — so `import { RewardNode } from 'scenerystack/vegas'` does not work against the published package (it is re-exported from `scenerystack/sim` instead, together with `RewardDialog`). `AllLevelsCompletedNode` is a real, exported, and conceptually adjacent class (both are shown at a game-completion moment), so it was substituted here.
 
 ```ts
 import { AllLevelsCompletedNode } from 'scenerystack/vegas';

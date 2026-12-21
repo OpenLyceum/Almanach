@@ -54,6 +54,9 @@ These are `ParallelDOM`'s actual mutator keys (`ACCESSIBILITY_OPTION_KEYS` in so
 | `innerContent` | Lower-level: text content placed inside the primary sibling element |
 | `inputType` / `inputValue` / `pdomChecked` | Lower-level: for `tagName: 'input'` elements — the `type` attribute, `value`, and checked state |
 | `ariaLabel` / `ariaRole` | Lower-level: raw `aria-label` and `role` attributes |
+| `accessibleRoleDescription` | Sets `aria-roledescription` on the primary sibling |
+| `pdomNamespace` | Lower-level: the namespace used to create the primary element |
+| `accessibleParagraphContent` | Lower-level: the content that `accessibleParagraph` is rendered into |
 | `labelTagName` / `labelContent` / `appendLabel` | A sibling label element, its content, and whether it's ordered after (rather than before) the primary sibling |
 | `descriptionTagName` / `descriptionContent` / `appendDescription` | A sibling description element, its content, and ordering |
 | `focusHighlight` / `focusHighlightLayerable` / `groupFocusHighlight` | The Node's focus highlight — see [Focus Highlights](/accessibility/focus-highlights) for the full picture |

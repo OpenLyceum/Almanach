@@ -20,25 +20,28 @@ sourceRefs:
 `AccessibleNumberSpinner` (from `scenerystack/sun`) is a trait — like [`AccessibleSlider`](/api/sun/accessible-slider), a function from a `Node` subclass to a new class with behavior mixed in, not a `Node` you instantiate directly. [`NumberSpinner`](/api/sun/number-spinner) is defined as `class NumberSpinner extends AccessibleNumberSpinner( Node, 0 )`; reach for it yourself only when building a custom spinner-like component that needs the same keyboard repeat-on-hold behavior `NumberSpinner` gets for free.
 
 ```ts
-import { AccessibleNumberSpinner } from 'scenerystack/sun';
-import { Node } from 'scenerystack/scenery';
+import { AccessibleNumberSpinner, type AccessibleNumberSpinnerOptions } from 'scenerystack/sun';
+import { Node, type NodeOptions } from 'scenerystack/scenery';
 import { NumberProperty, Property } from 'scenerystack/axon';
 import { Range } from 'scenerystack/dot';
 
 class MyCustomSpinnerNode extends AccessibleNumberSpinner( Node, 0 ) {
   public constructor( valueProperty: NumberProperty, rangeProperty: Property<Range> ) {
-    super( {
+
+    // The mixin's constructor is typed as Node's, so pass a pre-typed options object
+    const options: AccessibleNumberSpinnerOptions & NodeOptions = {
       valueProperty: valueProperty,
       enabledRangeProperty: rangeProperty,
       keyboardStep: 1,
       pageKeyboardStep: 5
-    } );
+    };
+    super( options );
     // ...add your own increment/decrement visuals here
   }
 }
 ```
 
-`AccessibleNumberSpinner( Type, optionsArgPosition )` shares its `optionsArgPosition` convention with `AccessibleSlider`. It mixes in the same underlying `AccessibleValueHandler` as `AccessibleSlider` (so `keyboardStep`/`shiftKeyboardStep`/`pageKeyboardStep`/`enabledRangeProperty` all mean the same thing there — see [`AccessibleSlider`](/api/sun/accessible-slider)), but layers spinner-specific behavior on top: a `CallbackTimer`-driven press-and-hold repeat (arrow keys fire once immediately, then repeat), and defaults tuned for a spinner rather than a slider — `ariaOrientation: Orientation.VERTICAL` and an `accessibleRoleDescription` announcing it as a "number spinner" (PhET's own custom ARIA role description, since native `input[type=range]` semantics don't quite fit; spinners use `role="range"` under the hood rather than number-input semantics, deliberately excluding numeric-key entry).
+`AccessibleNumberSpinner( Type, optionsArgPosition )` shares its `optionsArgPosition` convention with `AccessibleSlider`. It mixes in the same underlying `AccessibleValueHandler` as `AccessibleSlider` (so `keyboardStep`/`shiftKeyboardStep`/`pageKeyboardStep`/`enabledRangeProperty` all mean the same thing there — see [`AccessibleSlider`](/api/sun/accessible-slider)), but layers spinner-specific behavior on top: a `CallbackTimer`-driven press-and-hold repeat (arrow keys fire once immediately, then repeat), and defaults tuned for a spinner rather than a slider — `ariaOrientation: Orientation.VERTICAL` and an `accessibleRoleDescription` announcing it as a "number spinner" (PhET's own custom ARIA role description: under the hood the spinner is an `input` of `type="range"` rather than a `type="number"` input, deliberately excluding numeric-key entry, and the role description tells screen readers it is a spinner).
 
 ## Behavior it adds beyond AccessibleValueHandler
 
@@ -63,5 +66,5 @@ class MyCustomSpinnerNode extends AccessibleNumberSpinner( Node, 0 ) {
 | `pdomIncrementDownEmitter` / `pdomDecrementDownEmitter` | `TEmitter<[boolean]>`s that fire on keyboard-driven increment/decrement key-down and key-up — `NumberSpinner` uses these to style its arrow buttons as "pressed" during keyboard interaction, matching the visual feedback of a mouse press |
 
 ::: tip You're almost always consuming this indirectly
-As with `AccessibleSlider`, simulation code essentially never invokes this trait directly — it's documented so [`NumberSpinner`](/api/sun/number-spinner)'s keyboard-step-family options and press-and-hold behavior have a page explaining exactly where they come from.
+As with `AccessibleSlider`, simulation code essentially never invokes this trait directly — it's documented so [`NumberSpinner`](/api/sun/number-spinner)'s keyboard and press-and-hold behavior has a page explaining exactly where it comes from. Note that `NumberSpinner` itself does not accept `keyboardStep`/`shiftKeyboardStep`/`pageKeyboardStep` (it asserts if you pass them): it sets all three to `0` and instead listens to `pdomIncrementDownEmitter`/`pdomDecrementDownEmitter` to click its own arrow buttons, so keyboard steps always match `deltaValue`.
 :::

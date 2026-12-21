@@ -73,7 +73,7 @@ const scoreMessageProperty = new PatternStringProperty( messagePatternProperty, 
 
 ## Runtime locale
 
-`localeProperty` (from `scenerystack/joist`) reflects the simulation's active locale and is normally set once at startup from the `?locale=` query parameter, not changed mid-session by application code:
+`localeProperty` (from `scenerystack/joist`) reflects the simulation's active locale. It is set at startup (from `init()`'s `locale` option or the `?locale=` query parameter) and is not normally changed by application code, though the user can switch it mid-session from Preferences when more than one locale is available (see [Internationalization Deep Dive](/guides/internationalization-deep-dive)):
 
 ```ts
 import { localeProperty } from 'scenerystack/joist';

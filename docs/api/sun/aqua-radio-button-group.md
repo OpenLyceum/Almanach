@@ -73,7 +73,7 @@ Reach for the orientation-fixed subclasses for an ordinary fixed-layout group �
 | `mouseAreaXDilation` / `mouseAreaYDilation` | `0` / `0` | Same, for mouse areas |
 | `voicingHintResponse` | `null` | Spoken the first time focus lands in the group; falls back to `accessibleHelpText` |
 
-Every item requires a unique `value`, and the group asserts that `property.value` matches one of the supplied items' values at construction — there is no "nothing selected" state.
+Give every item a distinct `value` and keep `property.value` equal to one of them — the group does not assert either; if the Property holds a value no item has, simply no button appears selected.
 
 ## Methods
 

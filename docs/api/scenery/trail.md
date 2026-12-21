@@ -20,7 +20,7 @@ sourceRefs:
 `Trail` (from `scenerystack/scenery`) represents one path through the scene graph — an ordered array of [`Node`](/api/scenery/node)s from some root down to a descendant, plus the child index at each step. Because a `Node` can appear under more than one parent (a DAG, not just a tree), a single `Node` can be reached by multiple distinct trails; `Trail` is what disambiguates *which* instance of a Node is meant when computing bounds, transforms, or picking. Scenery hands you a `Trail` on every input event (`event.trail`) and uses trails internally to walk the [`Display`](/api/scenery/display)'s rendered tree.
 
 ```ts
-import { Node, Circle } from 'scenerystack/scenery';
+import { Node, Circle, Trail } from 'scenerystack/scenery';
 import { Vector2 } from 'scenerystack/dot';
 
 const root = new Node();
@@ -34,8 +34,8 @@ const trail = new Trail( [ root, group, dot ] );
 
 trail.lastNode();  // dot
 trail.rootNode();  // root
-trail.getMatrix();          // Matrix3: dot's full transform relative to root
-trail.localToGlobalPoint( new Vector2( 0, 0 ) ); // dot's local origin, in root's frame
+trail.getMatrix();          // Matrix3: dot's full transform, including root's own transform
+trail.localToGlobalPoint( new Vector2( 0, 0 ) ); // dot's local origin, in root's parent ("global") frame
 ```
 
 ## Building and inspecting a Trail
@@ -67,9 +67,9 @@ trail.localToGlobalPoint( new Vector2( 0, 0 ) ); // dot's local origin, in root'
 
 | Method | Effect |
 | --- | --- |
-| `getMatrix()` | `Matrix3` transforming the leaf Node's local coordinates into the root's coordinate frame |
+| `getMatrix()` | `Matrix3` transforming the leaf Node's local coordinates into the root's *parent* ("global") frame — the root's own transform is included (`getAncestorMatrix()` excludes it) |
 | `getTransform()` | Same, wrapped as a `Transform3` |
-| `localToGlobalPoint( point )` / `globalToLocalPoint( point )` | Converts a `Vector2` between the leaf's local frame and the trail's root frame |
+| `localToGlobalPoint( point )` / `globalToLocalPoint( point )` | Converts a `Vector2` between the leaf's local frame and the global frame (the root's parent frame) |
 | `localToGlobalBounds( bounds )` / `globalToLocalBounds( bounds )` | Same, for a `Bounds2` |
 | `getTransformTo( otherTrail )` / `getMatrixTo( otherTrail )` | Transform between two trails that share a common ancestor |
 

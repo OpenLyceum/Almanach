@@ -47,9 +47,9 @@ new TinyEmitter<T>(
 | Parameter | Default | Effect |
 | --- | --- | --- |
 | `onBeforeNotify` | `undefined` | Called with the same arguments as `emit()`, just before listeners are notified |
-| `hasListenerOrderDependencies` | `undefined` | Set `true` to assert that listener order must stay fixed (relevant only under the `?listenerOrder` debug query parameter) |
+| `hasListenerOrderDependencies` | `undefined` | Set `true` to keep listener order fixed, exempting this emitter from the `?listenerOrder` debug query parameter's shuffling/reversing |
 | `reentrantNotificationStrategy` | `'stack'` | `'stack'`: a nested `emit()` call (triggered from within a listener) fully resolves before the outer `emit()` continues notifying. `'queue'`: nested `emit()` calls are queued and notified breadth-first, after the current round finishes |
-| `disableListenerLimit` | `undefined` | Skips the dev-mode assertion that flags runaway listener counts |
+| `disableListenerLimit` | `undefined` | Skips the dev-mode `?listenerLimit` assertion that flags runaway listener counts |
 
 ## Methods
 

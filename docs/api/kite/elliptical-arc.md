@@ -60,8 +60,8 @@ new EllipticalArc(
 | `start` / `end` | The endpoint `Vector2`s |
 | `startTangent` / `endTangent` | Normalized tangent direction at each endpoint |
 | `actualEndAngle` | `endAngle` remapped relative to `startAngle` to reflect the true angular sweep |
-| `angleDifference` | The signed angular sweep, accounting for `anticlockwise` |
-| `isFullPerimeter` | `true` if the arc sweeps a complete ellipse |
+| `angleDifference` | The angular sweep in the direction given by `anticlockwise`; always `>= 0` (and can exceed `2π`) |
+| `isFullPerimeter` | `true` if the arc sweeps at least `2π` in its direction (a complete ellipse) |
 | `unitTransform` | The `Transform3` mapping this ellipse to/from a unit circle |
 | `unitArcSegment` | The equivalent circular [`Arc`](/api/kite/arc) on that unit circle |
 | `bounds` | The tight `Bounds2` around the swept arc |

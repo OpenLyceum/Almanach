@@ -43,6 +43,8 @@ const laserPointerNode = new LaserPointerNode( onProperty, {
 | --- | --- | --- |
 | `bodySize` / `nozzleSize` | `Dimension2(110,78)` / `Dimension2(20,60)` | Dimensions of the main casing and the narrower nozzle |
 | `topColor` / `bottomColor` / `highlightColor` | grays / near-white | Vertical gradient colors for both body and nozzle |
+| `highlightColorStop` | `0.3` | Gradient stop for `highlightColor`; must be in the exclusive range `(0, 1)` (asserted) |
+| `stroke` / `lineWidth` / `cornerRadius` | `'black'` / `1` / `5` | Outline and corner rounding of body and nozzle |
 | `hasButton` | `true` | Whether an on/off button is drawn at all — other button options are ignored if `false` |
 | `buttonType` | `'toggle'` | `'toggle'` uses a `RoundStickyToggleButton` (press to latch on, press again to turn off); `'momentary'` uses a `RoundMomentaryButton` (on only while held) |
 | `buttonOptions` | `{ baseColor: 'red', radius: 22, … }` | Forwarded to the underlying round button |

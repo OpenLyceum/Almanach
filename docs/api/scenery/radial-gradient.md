@@ -40,6 +40,6 @@ const sphere = new Circle( 20, { fill: gradient } );
 
 `addColorStop( ratio, color )` is inherited from the same `Gradient` base class [`LinearGradient`](/api/scenery/linear-gradient) uses — stops must be added in non-decreasing `ratio` order, and `color` accepts `null`, a CSS string, a [`Color`](/api/scenery/color), or a `Property` resolving to one of those.
 
-::: tip Safari gets a workaround for coincident-center radial gradients
-Scenery detects Safari and nudges both circles' centers to their midpoint internally to work around a browser gradient-rendering bug — you don't need to do anything for this, but it's worth knowing if a `RadialGradient`'s rendered center looks *slightly* off from the coordinates you passed specifically on Safari; the visual difference is designed to be imperceptible.
+::: tip Safari collapses offset centers to their midpoint
+On Safari, scenery works around a browser gradient-rendering bug by moving both circles' centers to the midpoint of the two centers you passed. Concentric gradients (same center for both circles) are unaffected, but an offset "highlight-style" gradient renders as concentric on Safari — keep that in mind if the offset matters visually.
 :::

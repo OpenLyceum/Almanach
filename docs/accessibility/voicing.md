@@ -43,21 +43,22 @@ const instructions = new VoicingText( 'Drag the ball to launch it.' );
 For an interactive Node, compose `Voicing` with `Node` and set the response strings as options:
 
 ```ts
-import { Node, Voicing } from 'scenerystack/scenery';
+import { Node, Voicing, type NodeOptions, type VoicingOptions } from 'scenerystack/scenery';
 
 class LaunchButtonNode extends Voicing( Node ) {
   public constructor() {
-    super( {
+    const options: VoicingOptions & NodeOptions = {
       tagName: 'button',
       accessibleName: 'Launch',
       voicingNameResponse: 'Launch',
       voicingHintResponse: 'Launches the ball at the current angle and speed.'
-    } );
+    };
+    super( options );
   }
 }
 ```
 
-Every Node that composes `Voicing` speaks its full response automatically when it receives focus — you don't need to call anything for the focus case.
+Every Node that composes `Voicing` speaks its name, object, and hint responses automatically when it receives focus (everything except the context response) — you don't need to call anything for the focus case.
 
 ## Speaking on demand
 

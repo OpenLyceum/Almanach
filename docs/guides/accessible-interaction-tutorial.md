@@ -52,7 +52,7 @@ planetNode.addInputListener( new RichDragListener( {
   positionProperty: positionProperty,
   dragBoundsProperty: new Property( new Bounds2( -200, -200, 200, 200 ) ),
   keyboardDragListenerOptions: {
-    dragSpeed: 150,      // model units/second while a key is held
+    dragSpeed: 150,      // view (parent) coordinates/second while a key is held
     shiftDragSpeed: 50   // finer control with Shift held
   }
 } ) );
@@ -84,10 +84,10 @@ planetNode.accessibleHelpText = 'Move with arrow keys. Drag with a mouse or touc
 
 ## Step 4: focus order
 
-If this Node isn't naturally reached in a sensible order via scene-graph traversal (e.g. it's added before some controls that should logically come first), set `pdomOrder` explicitly on its `ScreenView`:
+If this Node isn't naturally reached in a sensible order via scene-graph traversal (e.g. it's added before some controls that should logically come first), set `pdomOrder` explicitly on the `ScreenView`'s play-area or control-area Node (setting `pdomOrder` on the `ScreenView` itself throws):
 
 ```ts
-screenView.pdomOrder = [
+screenView.pdomPlayAreaNode.pdomOrder = [
   massControlPanel,
   planetNode,
   resetAllButton

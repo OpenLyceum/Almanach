@@ -37,6 +37,8 @@ scoreStringProperty.value; // '12 points'
 
 Values may be plain strings/numbers or Properties of strings/numbers — both work in the `values` record, and only the Property ones become dependencies that trigger re-derivation.
 
+Numeric values are substituted via `StringUtils.wrapLTR` (or `StringUtils.toFixedLTR` when `decimalPlaces` applies), so the actual string contains invisible left-to-right embedding marks around each number; the comments above show the visible text.
+
 ## Constructor
 
 ```ts
@@ -53,7 +55,7 @@ new PatternStringProperty( patternProperty, values, providedOptions? )
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `maps` | `{}` | Per-key functions converting a value to `string \| number` before substitution — **required** for any key whose value isn't already `string`, `number`, or a Property of those |
+| `maps` | — | Per-key functions converting a value to `string \| number` before substitution — **required** for any key whose value isn't already `string`, `number`, or a Property of those |
 | `decimalPlaces` | `null` | Rounds numeric values (after any `map`) to a fixed number of decimals; either one number applied to every numeric value, or a per-key record |
 | `formatNames` | `[]` | Back-compat shim for patterns written for `StringUtils.format`'s `{0}`/`{1}` style — lists the placeholder names those positional indices map to |
 

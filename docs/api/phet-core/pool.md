@@ -27,6 +27,11 @@ class Vector2Scratch {
   public x = 0;
   public y = 0;
 
+  // `initialize` must accept the same arguments as the constructor.
+  public constructor( x: number, y: number ) {
+    this.initialize( x, y );
+  }
+
   public initialize( x: number, y: number ): this {
     this.x = x;
     this.y = y;
@@ -37,7 +42,7 @@ class Vector2Scratch {
     Vector2Scratch.pool.freeToPool( this );
   }
 
-  // Must come after `initialize` is defined -- Pool reads it off the prototype.
+  // Pool reads `initialize` off the prototype by default.
   public static readonly pool = new Pool( Vector2Scratch );
 }
 
@@ -53,10 +58,10 @@ scratch.freeToPool();
 ## Constructor
 
 ```ts
-new Pool<T extends Constructor>( type: T, providedOptions?: PoolOptions<T> )
+new Pool<T extends Constructor>( type: T, ...providedOptionsSpread: PossiblyRequiredParameterSpread<PoolOptions<T>> )
 ```
 
-`type` is the class being pooled. If `type.prototype.initialize` exists with a compatible signature, `providedOptions` is optional; otherwise TypeScript requires you to pass an `initialize` option explicitly (`Pool` needs some function to call to "re-run the constructor" on a recycled instance).
+`type` is the class being pooled. If its instances have an `initialize` method whose parameters match the constructor's (`( ...args: ConstructorParameters<T> ) => InstanceType<T>`), the options argument is optional; otherwise TypeScript requires you to pass an `initialize` option explicitly (`Pool` needs some function to call to "re-run the constructor" on a recycled instance).
 
 ## Options
 
@@ -80,5 +85,5 @@ new Pool<T extends Constructor>( type: T, providedOptions?: PoolOptions<T> )
 | `maxPoolSize` (getter/setter) | The cap `freeToPool()` checks against |
 
 ::: tip `Pool` supersedes the older `Poolable.mixInto()` mixin
-`scenerystack/phet-core` also exports `Poolable`, but its own source comment marks it `@deprecated - Please use Pool.ts instead as the new pooling pattern`. `Poolable.mixInto( MyType, options )` retrofits static `pool`/`createFromPool`/`dirtyFromPool` members onto an existing class via mutation, whereas `Pool` is a plain, explicit object you construct and assign yourself (`static readonly pool = new Pool( MyType )`) — prefer `Pool` in new code, and treat `Poolable` as something you might still encounter reading older call sites, not something to reach for.
+The phet-core source also contains `Poolable` (still used internally by a few classes such as `dot`'s `Bounds3`, but **not** exported from `scenerystack/phet-core`), and its own source comment marks it `@deprecated - Please use Pool.ts instead as the new pooling pattern`. `Poolable.mixInto( MyType, options )` retrofits static `pool`/`createFromPool`/`dirtyFromPool` members onto an existing class via mutation, whereas `Pool` is a plain, explicit object you construct and assign yourself (`static readonly pool = new Pool( MyType )`) — prefer `Pool` in new code, and treat `Poolable` as something you might still encounter reading older call sites, not something to reach for.
 :::

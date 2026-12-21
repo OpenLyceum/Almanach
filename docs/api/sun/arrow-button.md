@@ -46,13 +46,14 @@ The constructor takes the direction and the fire callback directly (not through 
 | Option | Default | Effect |
 | --- | --- | --- |
 | `arrowHeight` | `20` | Arrow size from tip to base |
-| `arrowWidth` | `arrowHeight * √3 / 2` | Width of the arrow's base |
+| `arrowWidth` | `20 * √3 / 2` (≈ 17.3) | Width of the arrow's base — computed from the default height, so it does *not* follow a custom `arrowHeight` |
 | `arrowFill` / `arrowStroke` / `arrowLineWidth` | `'black'` / `null` / `1` | Styling of the arrow `Path` |
 | `numberOfArrows` | `1` | Draws several overlapping arrows (a ">>" fast-forward look) instead of one |
-| `arrowSpacing` | `-arrowHeight / 2` | Offset between stacked arrows when `numberOfArrows > 1` |
+| `arrowSpacing` | `-10` (minus half the default height) | Offset between stacked arrows when `numberOfArrows > 1` |
 | `fireOnHold` | `true` | Press-and-hold repeat firing is on by default (opposite of `RectangularPushButton`) |
 | `fireOnHoldDelay` / `fireOnHoldInterval` | `400` / `100` | Timing (ms) for the repeat firing |
-| `cornerRadius` | `4` | Smaller default than the general-purpose rectangular button |
+| `cornerRadius` | `4` | Same as the `RectangularButton` default |
+| `baseColor` | `'white'` | White button background rather than the default rectangular-button color |
 | `touchAreaXDilation` / `touchAreaYDilation` | `7` / `7` | Expand the touch hit area beyond the small visual button |
 
 ::: tip Pass the direction and callback positionally, not as options

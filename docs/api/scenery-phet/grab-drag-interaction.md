@@ -23,8 +23,8 @@ sourceRefs:
 Dragging a `Node` with a `KeyboardDragListener` works as soon as the Node is focusable, but a lone focusable draggable object is a trap for keyboard users: arrow keys move it immediately on focus, competing with Tab for moving between other elements on the page. `GrabDragInteraction` (from `scenerystack/scenery-phet`) solves this with the standard two-state PDOM pattern used throughout PhET sims: the object starts as an "idle" `button` in the tab order ("Grab Ball"); pressing Space/Enter turns it into a focused, `application`-role "grabbed" `div` where the arrow keys now drag it; Escape (or Space/Enter again) releases it back to idle. It works like a mixin — you construct it with the target `Node` and a `KeyboardDragListener`, and it mutates that Node's PDOM content and swaps its input listeners as the state changes; you don't subclass anything.
 
 ```ts
-import { GrabDragInteraction, KeyboardDragListener } from 'scenerystack/scenery-phet';
-import { Node, RichDragListener } from 'scenerystack/scenery';
+import { GrabDragInteraction } from 'scenerystack/scenery-phet';
+import { KeyboardDragListener, Node, RichDragListener } from 'scenerystack/scenery';
 
 const ballNode = new Node( { cursor: 'pointer' } );
 
@@ -68,8 +68,8 @@ new GrabDragInteraction(
 | `objectToGrabString` | The name filled into the default "Grab {{thing}}" idle-state label |
 | `onGrab` / `onRelease` | Callbacks `( inputType ) => void`, called on the idle→grabbed / grabbed→idle transition; `inputType` is `'alternative'` (keyboard), `'pointer'`, or `'programmatic'` |
 | `listenersWhileIdle` / `listenersWhileGrabbed` | Extra `TInputListener`s active only in that state — **never add listeners to the Node directly**, they must be registered here so `GrabDragInteraction` can swap them |
-| `grabCueOptions`, `grabCuePosition`, `dragCueOptions` (via `dragCueNode`), `dragCuePosition` | Position and style the "Press Space to grab" / drag cue relative to the Node |
-| `shouldShowGrabCueNode` / `shouldShowDragCueNode` | Predicates controlling whether each cue is currently visible; default to "until the user has successfully grabbed once with a keyboard" |
+| `grabCueOptions`, `grabCuePosition` / `grabCueOffset`, `dragCueNode`, `dragCuePosition` / `dragCueOffset` | Style and position the "Press Space to grab" cue and the (optional, client-supplied) drag cue relative to the Node; positions are `'center' \| 'top' \| 'bottom' \| 'left' \| 'right'` (defaults `'bottom'` / `'center'`) |
+| `shouldShowGrabCueNode` / `shouldShowDragCueNode` | Predicates controlling whether each cue is currently visible; the grab cue defaults to "until the user has successfully grabbed once with a keyboard" (and the Node is `inputEnabled`), the drag cue to the tracker's `shouldShowDragCue` |
 | `grabDragUsageTracker` | A shared `GrabDragUsageTracker` (see below), for coordinating cue visibility across multiple `GrabDragInteraction` instances |
 | `supportsGestureDescription` | Whether to use the shorter, screen-reader-gesture-tuned label/help text instead of the desktop keyboard phrasing |
 | `enabledProperty` | Disabling forces the interaction back to idle and blocks grabbing |

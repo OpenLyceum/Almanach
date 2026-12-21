@@ -20,7 +20,7 @@ sourceRefs:
 
 # Announcer, AriaLiveAnnouncer, and SpeechSynthesisAnnouncer
 
-An `Announcer` (from `scenerystack/utterance-queue`) is the output side of [`UtteranceQueue`](/api/utterance-queue/utterance-queue): the queue resolves an [`Utterance`](/api/utterance-queue/utterance)'s alert content, then calls `announcer.announce( utterance, resolvedResponse )`. Concrete subclasses implement *how* the text reaches the user — via hidden `aria-live` elements (`AriaLiveAnnouncer`) or the browser's Web Speech API (`SpeechSynthesisAnnouncer`).
+An `Announcer` (from `scenerystack/utterance-queue`) is the output side of [`UtteranceQueue`](/api/utterance-queue/utterance-queue): the queue resolves an [`Utterance`](/api/utterance-queue/utterance)'s alert content, then calls `announcer.announce( resolvedResponse, utterance, options? )`. Concrete subclasses implement *how* the text reaches the user — via hidden `aria-live` elements (`AriaLiveAnnouncer`) or the browser's Web Speech API (`SpeechSynthesisAnnouncer`).
 
 ```ts
 import {
@@ -48,8 +48,13 @@ queue.addToBack( new Utterance( { alert: 'Temperature increased' } ) );
 Voicing features use `SpeechSynthesisAnnouncer`, which drives `window.speechSynthesis`:
 
 ```ts
+import { DisplayGlobals } from 'scenerystack/scenery';
+
 const announcer = new SpeechSynthesisAnnouncer();
-await announcer.initialize(); // picks a voice, handles browser quirks
+
+// Synchronous; the emitter signals user input, which browsers require before the first speech.
+announcer.initialize( DisplayGlobals.userGestureEmitter );
+announcer.enabledProperty.value = true; // starts false
 
 const queue = new UtteranceQueue( announcer );
 queue.addToBack( new Utterance( { alert: 'Beaker is half full' } ) );

@@ -17,7 +17,7 @@ sourceRefs:
 
 # SliderTrack, DefaultSliderTrack, and SliderThumb
 
-[`HSlider`](/api/sun/hslider)/`VSlider`/[`Slider`](/api/sun/slider) build their visuals from two swappable pieces: a track (the line the thumb moves along, handling click-and-drag-to-set-value) and a thumb (the draggable handle). `DefaultSliderTrack` and the default rectangular thumb are what you get out of the box; pass `trackNode`/`thumbNode` to any slider constructor to replace either one with your own `Node` while keeping the drag-to-value behavior.
+[`HSlider`](/api/sun/hslider)/`VSlider`/[`Slider`](/api/sun/slider) build their visuals from two swappable pieces: a track (the line the thumb moves along, handling click-and-drag-to-set-value) and a thumb (the draggable handle). `DefaultSliderTrack` and the default rectangular thumb are what you get out of the box; pass `trackNode`/`thumbNode` to any slider constructor to replace either one while keeping the drag-to-value behavior. `thumbNode` can be any `Node`, but `trackNode` is typed `SliderTrack | null`, so a custom track must be a `SliderTrack` (or subclass such as `DefaultSliderTrack`) wrapping your visual.
 
 ```ts
 import { HSlider, DefaultSliderTrack } from 'scenerystack/sun';
@@ -51,6 +51,7 @@ Most visual changes — track color, track size, thumb color, thumb size — are
 ```ts
 import { SliderTrack } from 'scenerystack/sun';
 import { Rectangle } from 'scenerystack/scenery';
+import { Range, Dimension2 } from 'scenerystack/dot';
 
 const visual = new Rectangle( 0, 0, 160, 3, { fill: 'purple' } );
 const track = new SliderTrack( volumeProperty, visual, new Range( 0, 100 ), {
@@ -66,7 +67,7 @@ const track = new SliderTrack( volumeProperty, visual, new Range( 0, 100 ), {
 
 | Option | Effect |
 | --- | --- |
-| `size` | `Dimension2` used for layout math (the visual `Node` isn't resized automatically to match) |
+| `size` | `Dimension2` used for layout math, default `100 x 5` (the visual `Node` isn't resized automatically to match) |
 | `enabledRangeProperty` | Narrower range that actually constrains dragging; defaults to the full `range` |
 | `constrainValue` | `(value: number) => number`, applied before the value is set |
 | `startDrag` / `drag` / `endDrag` | Hooks into the drag lifecycle |
@@ -88,11 +89,11 @@ const track = new SliderTrack( volumeProperty, visual, new Range( 0, 100 ), {
 
 ## SliderThumb
 
-`SliderThumb` is a `Rectangle`-based thumb with a vertical center line, sized and colored by options — the default thumb every `HSlider`/`VSlider`/`Slider` uses unless you pass `thumbNode`. It highlights itself on pointer-over via an internal `PressListener`.
+`SliderThumb` is a `Rectangle`-based thumb with a vertical center line, sized and colored by options — the default thumb every `HSlider`/`VSlider`/`Slider` uses unless you pass `thumbNode`. It highlights itself on pointer-over via an internal `PressListener`. Its constructor takes a required options object (`new SliderThumb( options )`).
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `size` | `22 x 45` | Thumb dimensions (pass `2 x height` for width to get a square-ish/circular-feeling thumb) |
+| `size` | `22 x 45` | Thumb dimensions when constructed directly; sliders pass their own `thumbSize` (default `17 x 34`) |
 | `fill` | `'rgb( 50, 145, 184 )'` | Normal fill |
 | `fillHighlighted` | `'rgb( 71, 207, 255 )'` | Fill while the pointer is over or dragging the thumb |
 | `stroke` | `'black'` | Thumb stroke |

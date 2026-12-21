@@ -41,7 +41,7 @@ someLayerNode.children = [ water, carbonDioxide, ammonia ];
 protected constructor( atomNodes: AtomNode[], providedOptions?: MoleculeNodeOptions )
 ```
 
-Each concrete subclass builds its own `AtomNode[]` (using real bond geometry — e.g. `H2ONode` places two hydrogens below-and-to-the-sides of a larger oxygen) and calls `super( atomNodes, providedOptions )`. `HorizontalMoleculeNode` is one such intermediate subclass that lays out a linear sequence of elements left-to-right for you (used by `CO2Node`, among others), which is why some molecule Node constructors take an `Element[]` instead of pre-built `AtomNode[]`.
+Each concrete subclass builds its own `AtomNode[]` (using real bond geometry — e.g. `H2ONode` places two hydrogens below-and-to-the-sides of a larger oxygen) and calls `super( atomNodes, providedOptions )`. `HorizontalMoleculeNode` is one such intermediate subclass: its `protected` constructor takes an `Element[]` instead of pre-built `AtomNode[]` and lays the atoms out in a horizontal row, each overlapping the previous one (used by `CO2Node`, `N2ONode`, `HClNode` and the other linear molecules, which simply call `super( [ Element.O, Element.C, Element.O ], providedOptions )`). Every public molecule Node constructor takes only an optional options object.
 
 ## `MoleculeNodeOptions`
 
@@ -62,7 +62,7 @@ Each concrete subclass builds its own `AtomNode[]` (using real bond geometry —
 | `CH4Node` | Methane |
 | `N2ONode` | Nitrous oxide |
 
-(and ~35 more — `C2H4Node`, `SO2Node`, `PCl5Node`, `HClNode`, etc. — one per molecule nitroglycerin models.) Each accepts the same `atomNodeOptions` plus standard `NodeOptions`; check the specific subclass's `*NodeOptions` type for any molecule-specific additions.
+(and ~35 more — `C2H4Node`, `SO2Node`, `PCl5Node`, `HClNode`, etc. — one per molecule nitroglycerin models.) Each accepts the same `atomNodeOptions` plus standard `NodeOptions`; subclasses of `HorizontalMoleculeNode` also accept `direction` (`'leftToRight'` default, or `'rightToLeft'`) and `overlapPercent` (default `0.25`, as a fraction of each atom's width).
 
 ::: tip Reach for a named subclass, not `MoleculeNode` itself
 `MoleculeNode`'s constructor is `protected` specifically to prevent constructing a generic, ad hoc molecule shape — every real molecule in nitroglycerin has its own class encoding correct bond angles and atom placement. If the molecule you need isn't among the ~40 pre-built subclasses, compose your own `AtomNode`s directly (as `H2ONode` does internally) rather than trying to instantiate `MoleculeNode`.

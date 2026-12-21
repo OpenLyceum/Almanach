@@ -30,8 +30,8 @@ const font = new Font( {
 
 const label = new Text( 'Hello', { font } );
 
-font.font;   // "italic bold 16px 'Times New Roman', serif" — the combined CSS shorthand
-font.family; // "'Times New Roman', serif"
+font.font;   // 'italic bold 16px "Times New Roman", serif' — the combined CSS shorthand
+font.family; // '"Times New Roman", serif'
 ```
 
 `Font` is immutable: every property is set once at construction and there are no setters, only getters — to change a Text's font, construct a new `Font` (or use `Text`'s `fontSize`/`fontWeight`/etc. shorthand setters, which do this for you).
@@ -44,7 +44,7 @@ font.family; // "'Times New Roman', serif"
 | `variant` | `'normal'` | `'normal' \| 'small-caps'` |
 | `weight` | `'normal'` | A CSS font-weight keyword (`'normal'`, `'bold'`, `'bolder'`, `'lighter'`) or a `'100'`–`'900'` string/number |
 | `stretch` | `'normal'` | A CSS font-stretch keyword, e.g. `'condensed'`, `'expanded'` |
-| `size` | `'10px'` | A number (treated as a pixel count) or any valid CSS font-size string |
+| `size` | `'10px'` | A number (treated as a pixel count) or a CSS font-size string with a unit/keyword (a unitless numeric string like `'16'` asserts) |
 | `lineHeight` | `'normal'` | A CSS line-height value |
 | `family` | `'sans-serif'` | A comma-separated CSS font-family list |
 

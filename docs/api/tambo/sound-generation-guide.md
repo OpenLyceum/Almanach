@@ -23,7 +23,7 @@ sourceRefs:
 
 ## The mixer/registry: soundManager
 
-Everything routes through the single `soundManager` singleton. It owns the shared `AudioContext` signal chain — a limiter, a reverb send, per-category gain nodes, and a "ducking" stage that reduces overall volume while, say, Voicing speech is playing — and every sound generator connects into that graph via `soundManager.addSoundGenerator(generator, { categoryName? })`. Nothing plays until a sim calls `soundManager.initialize(...)` once at startup; calls to `addSoundGenerator` made before that are queued and flushed automatically.
+Everything routes through the single `soundManager` singleton. It owns the shared `AudioContext` signal chain — a limiter, a reverb send, per-category gain nodes, and a "ducking" stage that reduces overall volume while, say, Voicing speech is playing — and every sound generator connects into that graph via `soundManager.addSoundGenerator(generator, { categoryName? })`. Nothing plays until `soundManager.initialize(...)` has been called once at startup (joist does this for you when the sim supports sound); calls to `addSoundGenerator` made before that are queued and flushed automatically.
 
 ## The sound generators: implementations you register
 
@@ -37,7 +37,7 @@ Other `SoundGenerator` subclasses exist in the real package (`NoiseGenerator`, `
 
 ## Enabled-state gating: why a registered sound might still be silent
 
-Before any of the per-generator gates below, the sim has to turn sound on in two places: `init({ supportsSound: true })` (so `soundManager.enabledProperty` starts `true` and the navigation-bar speaker stays enabled) and `audioOptions.supportsSound: true` (so `Sim` calls `soundManager.initialize()`). See [Working with Sound](/guides/working-with-sound).
+Before any of the per-generator gates below, the sim has to turn sound on in two places: `init({ supportsSound: true })` (so `soundManager.enabledProperty` starts `true` and the navigation-bar speaker stays enabled) and `audioOptions.supportsSound: true` (so joist's `audioManager`, set up by `Sim`, calls `soundManager.initialize()`). See [Working with Sound](/guides/working-with-sound).
 
 Every `SoundGenerator` computes a `fullyEnabledProperty` by combining several signals — not just its own on/off switch:
 

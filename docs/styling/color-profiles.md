@@ -69,8 +69,12 @@ const bodyNode = new Circle( 25, {
 Screens take the background the same way:
 
 ```ts
+import { Screen } from 'scenerystack/sim';
+import { Tandem } from 'scenerystack/tandem';
+
 new Screen( createModel, createView, {
-  backgroundColorProperty: MySimColors.screenBackgroundColorProperty
+  backgroundColorProperty: MySimColors.screenBackgroundColorProperty,
+  tandem: Tandem.ROOT.createTandem( 'introScreen' )
 } );
 ```
 
@@ -83,6 +87,8 @@ import { colorProfileProperty } from 'scenerystack/scenery';
 
 colorProfileProperty.value = 'projector';
 ```
+
+`colorProfileProperty` only accepts profiles the simulation declares (its `validValues`). In a SceneryStack app that list comes from `init()`'s `colorProfiles` option, which defaults to `[ 'default' ]`, so pass `colorProfiles: [ 'default', 'projector' ]` to `init()` before setting `'projector'` or using `?colorProfile=projector`.
 
 ::: tip Why not plain constants?
 A `static readonly COLOR = 'black'` can never change at runtime and scatters color decisions across files. `ProfileColorProperty` gives you a single audit point for every color in the project, live profile switching for free, and (in PhET-iO contexts) external color customization — for the cost of one extra file.

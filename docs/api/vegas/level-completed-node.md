@@ -78,11 +78,13 @@ new LevelCompletedNode(
 | Option | Default | Effect |
 | --- | --- | --- |
 | `levelVisible` | `true` | Whether the "Level N" line is shown at all |
+| `ySpacing` | `30` | Vertical spacing between the panel's stacked children |
 | `starDiameter` | `62` | Diameter used to size the inner/outer radii passed to the `ScoreDisplayStars`' `StarNode`s |
 | `contentMaxWidth` | `400` | Applied as `maxWidth` to each child `Text`/`RichText`/button individually (not to the `Panel`'s content as a whole) |
 | `titleFont` / `infoFont` / `buttonFont` | bold 28px / bold 22px / 26px `PhetFont` | Fonts for the title, the info lines (level/score/time), and the "Continue" button |
 | `buttonFill` | `PhetColorScheme.BUTTON_YELLOW` | Fill color of the "Continue" button |
-| `fill` / `stroke` / `cornerRadius` (inherited `PanelOptions`) | `'rgb(180,205,255)'` / `'black'` / `35` | The panel's own background styling |
+| `fill` / `stroke` / `lineWidth` / `cornerRadius` / `xMargin` / `yMargin` (inherited `PanelOptions`) | `'rgb(180,205,255)'` / `'black'` / `2` / `35` / `20` / `20` | The panel's own background styling |
+| `tandem` | `Tandem.REQUIRED` | The "Continue" button is instrumented as `continueButton` under it |
 
 ## Methods
 

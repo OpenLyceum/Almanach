@@ -25,14 +25,14 @@ import { Shape, svgPath, svgNumber } from 'scenerystack/kite';
 const triangle = new Shape( 'M0,0 L100,0 L50,80 Z' );
 
 // Writing: serialize any Shape back to an SVG path-data string
-triangle.getSVGPath(); // 'M 0.00... 0.00... L 100.00... 0.00... L 50.00... 80.00... Z '
+triangle.getSVGPath(); // 'M 0.00... 0.00... L 100.00... 0.00... L 50.00... 80.00... L 0.00... 0.00... Z ' (close() adds a real closing segment)
 
 svgNumber( 1 / 3 ); // '0.33333333333333331483' - toFixed(20), not scientific notation
 ```
 
 ## Parsing: `new Shape( svgPathString )`
 
-`Shape`'s constructor accepts an SVG path-data string as its first argument (instead of, or in addition to, an array of pre-built `Subpath`s). Internally it runs the string through the `svgPath` parser (exported standalone as `svgPath` from `scenerystack/kite`, generated from a PEG.js grammar) to get a sequence of drawing commands, then replays those commands through the same fluent builder methods (`moveTo`, `lineTo`, `cubicCurveTo`, `arc`, ...) documented on [Shape](/api/kite/shape). This means anything valid in an SVG `d` attribute — absolute and relative commands, arcs, shorthand cubic/quadratic continuations — is supported, since it's the same grammar SVG itself uses.
+`Shape`'s constructor accepts an SVG path-data string as its first argument (instead of an array of pre-built `Subpath`s). Internally it runs the string through the `svgPath` parser (exported standalone as `svgPath` from `scenerystack/kite`, generated from a PEG.js grammar) to get a sequence of drawing commands, then replays those commands through the same fluent builder methods (`moveTo`, `lineTo`, `cubicCurveTo`, `arc`, ...) documented on [Shape](/api/kite/shape). This means anything valid in an SVG `d` attribute — absolute and relative commands, arcs, shorthand cubic/quadratic continuations — is supported, since it's the same grammar SVG itself uses.
 
 ```ts
 import { Shape } from 'scenerystack/kite';

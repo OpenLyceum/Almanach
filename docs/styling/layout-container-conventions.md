@@ -23,7 +23,8 @@ sourceRefs:
 `VBox` and `HBox` are just `FlowBox` pre-configured with `orientation: 'vertical'`/`'horizontal'`. Reach for `FlowBox` directly only when the orientation itself needs to change at runtime; otherwise `VBox`/`HBox` communicate intent at a glance:
 
 ```ts
-import { VBox, HBox, Text, Checkbox } from 'scenerystack/scenery';
+import { VBox, HBox, Text } from 'scenerystack/scenery';
+import { Checkbox } from 'scenerystack/sun';
 
 const controlsColumn = new VBox( {
   spacing: 8,

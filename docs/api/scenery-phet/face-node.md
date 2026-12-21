@@ -63,5 +63,5 @@ new FaceNode( headDiameter: number, providedOptions?: FaceNodeOptions )
 | `frown()` | Shows the frowning mouth, hides the smiling mouth; returns `this` |
 
 ::: tip Both mouths always exist; only one is ever hidden
-`FaceNode` builds both the smile and the frown `Path`s up front and toggles their `visible` flags — it never destroys or recreates geometry when you switch expressions, and it starts in the smiling state by default. `headDiameter` scales every other feature (eye size, mouth size, stroke widths) proportionally, so there's no separate way to resize the mouth or eyes independently of the head.
+`FaceNode` builds both the smile and the frown `Path`s up front and toggles their `visible` flags — it never destroys or recreates geometry when you switch expressions, and it starts in the smiling state by default. `headDiameter` scales every other feature (eye size, mouth size, mouth stroke width — but not `headLineWidth`) proportionally, so there's no separate way to resize the mouth or eyes independently of the head.
 :::

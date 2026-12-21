@@ -19,6 +19,7 @@ sourceRefs:
 
 ```ts
 import { MathSymbolFont } from 'scenerystack/scenery-phet';
+import { RichText, Text } from 'scenerystack/scenery';
 ```
 
 ## A minimal example

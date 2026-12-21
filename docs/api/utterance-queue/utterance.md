@@ -56,8 +56,8 @@ new Utterance( providedOptions?: UtteranceOptions )
 | `alert` | `null` | The content to speak: a string, `TReadOnlyProperty<string>`, a function returning either, or a `ResponsePacket` |
 | `predicate` | `() => true` | Checked right before announcing; if it returns `false` the Utterance is silently dropped, no retry |
 | `canAnnounceProperties` | `[]` | All must be `true` for this Utterance to announce at all (feeds `canAnnounceProperty`) |
-| `descriptionCanAnnounceProperties` | `[]` | Additional gate specific to `AriaLiveAnnouncer`/description output |
-| `voicingCanAnnounceProperties` | `[]` | Additional gate specific to `SpeechSynthesisAnnouncer`/voicing output |
+| `descriptionCanAnnounceProperties` | `[]` | Additional gate for description output; only checked by an `UtteranceQueue` created with `featureSpecificAnnouncingControlPropertyName: 'descriptionCanAnnounceProperty'` |
+| `voicingCanAnnounceProperties` | `[]` | Additional gate for voicing output; only checked by an `UtteranceQueue` created with `featureSpecificAnnouncingControlPropertyName: 'voicingCanAnnounceProperty'` |
 | `alertStableDelay` | `200` (ms) | How long the Utterance must go un-re-added before it's considered "stable" and eligible to speak |
 | `alertMaximumDelay` | `Number.MAX_VALUE` (ms) | Upper bound — forces announcement even if the Utterance never stabilizes |
 | `announcerOptions` | `{}` | Forwarded verbatim to the `Announcer`'s `announce()` call |

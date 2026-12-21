@@ -17,7 +17,7 @@ sourceRefs:
 
 # StatusBar
 
-`StatusBar` (from `scenerystack/scenery-phet`) is the base class for a `Rectangle` bar that spans the top of a screen and resizes/repositions itself to track the browser's visible bounds. It handles only geometry — sizing the bar to the current `visibleBoundsProperty`, and exposing a `positioningBoundsProperty` that subclasses use to lay out their own content flush with the bar's (margin-adjusted) left/right edges. `StatusBar` itself adds no content; it exists purely to be subclassed.
+`StatusBar` (from `scenerystack/scenery-phet`) is the base class for a `Node` whose background `Rectangle` bar spans the top of a screen and resizes/repositions itself to track the browser's visible bounds. It handles only geometry — sizing the bar to the current `visibleBoundsProperty`, and exposing a `positioningBoundsProperty` that subclasses use to lay out their own content flush with the bar's (margin-adjusted) left/right edges. `StatusBar` itself adds no content; it exists purely to be subclassed.
 
 ::: tip Looking for the game status bars?
 Most sims never construct `StatusBar` directly. If you're building a standard PhET game screen, use `vegas`'s [`FiniteStatusBar` or `InfiniteStatusBar`](/api/vegas/status-bars) instead — both extend this class and add the score display, level text, and buttons for you. This page documents the shared base they (and [`QuestionBar`](/api/scenery-phet/question-bar)) build on.
@@ -26,6 +26,8 @@ Most sims never construct `StatusBar` directly. If you're building a standard Ph
 ```ts
 import { StatusBar } from 'scenerystack/scenery-phet';
 import { Bounds2 } from 'scenerystack/dot';
+import { Text } from 'scenerystack/scenery';
+import type { TReadOnlyProperty } from 'scenerystack/axon';
 ```
 
 ## A minimal example
@@ -70,7 +72,7 @@ new StatusBar(
 | --- | --- | --- |
 | `barFill` / `barStroke` | `'lightGray'` / `null` | Paint for the bar's background `Rectangle` |
 | `barHeight` | `50` | Height of the bar, in the same units as `layoutBounds` |
-| `xMargin` / `yMargin` | `10` / `8` | Margin subtracted from the bar's bounds to produce `positioningBoundsProperty` |
+| `xMargin` / `yMargin` | `10` / `8` | `xMargin` is subtracted from the bar's left/right edges to produce `positioningBoundsProperty`; `yMargin` is accepted but not read by `StatusBar` itself (the positioning bounds span the bar's full height) |
 | `floatToTop` | `false` | `true` floats the bar to the top of the browser's actual `visibleBounds` (it can move as the window resizes); `false` keeps it fixed at the top of `layoutBounds` |
 | `dynamicAlignment` | `true` | `true` keeps content aligned to the left/right edges of `visibleBounds` (the real browser window); `false` aligns to `layoutBounds` instead |
 

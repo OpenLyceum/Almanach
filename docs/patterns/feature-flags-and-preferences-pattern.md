@@ -31,7 +31,7 @@ navOrder: 23
 import { QueryStringMachine } from 'scenerystack/query-string-machine';
 
 const MySimQueryParameters = QueryStringMachine.getAll( {
-  // ?showVelocityVectors=true
+  // ?showVelocityVectors (a 'flag' takes no value; use type 'boolean' for ?x=true/false)
   showVelocityVectors: {
     type: 'flag'
   }
@@ -58,7 +58,7 @@ export default MySimFeatures;
 import MySimFeatures from './MySimFeatures.js';
 
 if ( MySimFeatures.velocityVectorsFeatureEnabledProperty.value ) {
-  this.children.push( new VelocityVectorNode( model ) );
+  this.addChild( new VelocityVectorNode( model ) );
 }
 ```
 
@@ -75,7 +75,7 @@ if ( MySimFeatures.velocityVectorsFeatureEnabledProperty.value ) {
 // unrelated files, with no single Property to promote to a real preference later,
 // and no way to .link() a view update if the flag ever needs to change at runtime.
 if ( MySimQueryParameters.showVelocityVectors ) {
-  this.children.push( new VelocityVectorNode( model ) );
+  this.addChild( new VelocityVectorNode( model ) );
 }
 ```
 

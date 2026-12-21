@@ -84,15 +84,16 @@ new ContinuousPatternVibrationController( vibrationManageriOS: VibrationManageri
 | --- | --- | --- |
 | `activePattern` | `[]` | Initial on/off interval pattern, in **seconds** (unlike `vibrationManager`'s millisecond patterns); even indices are "on" |
 | `repeat` | `true` | Whether the active pattern loops after finishing |
-| `intensity` | `1` | Forwarded to `vibrationManageriOS.vibrateContinuous()` during "on" intervals |
-| `sharpness` | `1` | Forwarded to `vibrationManageriOS.vibrateContinuous()` during "on" intervals |
+| `intensity` | `1` | Forwarded to `vibrationManageriOS.vibrateContinuous()` during "on" intervals. Typed as the literal `1` in the options, so use `setIntensity()` for other values |
+| `sharpness` | `1` | Forwarded to `vibrationManageriOS.vibrateContinuous()` during "on" intervals. Typed as the literal `1` in the options, so use `setSharpness()` for other values |
 
 ## Methods
 
 | Member | Description |
 | --- | --- |
 | `start()` | Begins playing `activePattern` from the beginning |
-| `stop()` | Stops vibration and resets pattern position |
+| `stop()` | Stops vibration and resets pattern position (no-op if not running) |
+| `resetPattern()` | Rewinds to the start of `activePattern` without starting or stopping |
 | `step( dt )` | Advances pattern timing (`dt` in seconds); must be called every frame while running |
 | `setPattern( pattern )` | Sets a new pattern. If nothing is currently running, it becomes the active pattern immediately; if a pattern is running, it becomes "pending" and swaps in only once the current pattern loop finishes, to avoid an audible/tactile stutter mid-pattern |
 | `setNewActivePattern( pattern )` | Forces the active pattern immediately (used internally by `setPattern`/`step` at a loop boundary) |

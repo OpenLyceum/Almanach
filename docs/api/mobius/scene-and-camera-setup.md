@@ -70,7 +70,7 @@ new ThreeStage( providedOptions?: ThreeStageOptions )
 | --- | --- |
 | `threeScene` | `THREE.Scene` — add your `THREE.Object3D`s (meshes, lights, groups) here |
 | `threeCamera` | `THREE.PerspectiveCamera` — `near`/`far` are fixed to `1`/`100`; `fov`/`aspect` are set by the hosting Node |
-| `threeRenderer` | `THREE.WebGLRenderer \| null` — `null` if WebGL isn't available (see `ThreeUtils.isWebGLEnabled()`) |
+| `threeRenderer` | `THREE.WebGLRenderer \| null` — `null` if WebGL isn't available (see `ThreeUtils.isWebGLEnabled()`) or if constructing the renderer throws |
 | `canvasWidth` / `canvasHeight`, `width`/`height` getters | Current renderer dimensions |
 | `activeScale` | Scale factor applied to non-screen-coordinate interactions (e.g. rotation drags); maintained by the hosting Node's layout |
 | `dimensionsChangedEmitter` / `contextLostEmitter` / `contextRestoredEmitter` | `TEmitter`s for size changes and WebGL context loss/restore |

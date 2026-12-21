@@ -76,8 +76,8 @@ A `VBox` providing the standard vertical spacing and title/content indentation f
 | Option | Default | Effect |
 | --- | --- | --- |
 | `titleNode` | `null` | If provided, a heading for this section |
-| `contentNode` | `null` | If provided, the section's body — indented under `titleNode` by `contentLeftMargin` |
-| `contentLeftMargin` | `30` | Indentation applied to `contentNode` when a `titleNode` is also present |
+| `contentNode` | `null` | If provided, the section's body — indented by `contentLeftMargin` (under `titleNode`, if any) |
+| `contentLeftMargin` | `30` | Left margin (indentation) applied to `contentNode`; applied whether or not a `titleNode` is present |
 | `contentNodeOptions` | `{}` | Extra `NodeOptions` applied to the wrapper around `contentNode` |
 
 For a `customPreferences` entry with just one control and no separate heading (as in the example above), passing only `contentNode` (no `titleNode`) is the common case.

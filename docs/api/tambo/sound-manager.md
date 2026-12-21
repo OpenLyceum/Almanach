@@ -18,7 +18,7 @@ sourceRefs:
 
 # soundManager
 
-`soundManager` (from `scenerystack/tambo`) is a singleton — not a class you instantiate — that every tambo sound generator ultimately connects through. It owns the shared `AudioContext` signal chain (a dynamics compressor limiter, a convolver-based reverb send, per-category gain nodes, and a "ducking" gain stage), and exposes the register/unregister API that individual `SoundGenerator` instances (like `SoundClip` and `PitchedPopGenerator`) use to reach the speakers. `Sim` calls `soundManager.initialize(...)` once when `audioOptions.supportsSound` is true; until then, `addSoundGenerator` calls are queued and flushed automatically on initialization. Playback still starts muted unless `init({ supportsSound: true })` defaults `?supportsSound`, the initial value of `enabledProperty`. Set both flags. See [Working with Sound](/guides/working-with-sound).
+`soundManager` (from `scenerystack/tambo`) is a singleton — not a class you instantiate — that every tambo sound generator ultimately connects through. It owns the shared `AudioContext` signal chain (a dynamics compressor limiter, a convolver-based reverb send, per-category gain nodes, and a "ducking" gain stage), and exposes the register/unregister API that individual `SoundGenerator` instances (like `SoundClip` and `PitchedPopGenerator`) use to reach the speakers. joist's `audioManager` (initialized by `Sim`) calls `soundManager.initialize(...)` once when `audioOptions.supportsSound` is true; until then, `addSoundGenerator` calls are queued and flushed automatically on initialization. Playback still starts muted unless `init({ supportsSound: true })` defaults `?supportsSound`, the initial value of `enabledProperty`. Set both flags. See [Working with Sound](/guides/working-with-sound).
 
 ```ts
 import { soundManager } from 'scenerystack/tambo';
@@ -61,7 +61,7 @@ If `soundManager.initialize()` hasn't run yet (e.g. sound isn't supported in thi
 | `addSoundGenerator(soundGenerator, options?)` | Connects the sound generator into the graph — either a named `categoryName` gain node or the default convolver/dry paths — and adds it to the internal list |
 | `removeSoundGenerator(soundGenerator)` | Disconnects and removes a previously-added sound generator |
 | `setOutputLevelForCategory(categoryName, level)` / `getOutputLevelForCategory(categoryName)` | Per-category gain control, e.g. turning down all `'user-interface'` sounds independent of `'sim-specific'` ones |
-| `addDuckingProperty(property)` / `removeDuckingProperty(property)` | Registers a `TReadOnlyProperty<boolean>` that, when `true`, temporarily reduces overall output (used so sound effects duck under Voicing speech) |
+| `addDuckingProperty(property)` / `removeDuckingProperty(property)` | Registers a `TReadOnlyProperty<boolean>` that, when `true`, temporarily reduces overall output to a gain of `0.15` (joist's `audioManager` uses this so sound effects duck under Voicing speech when a sim supports both) |
 
 ::: tip Sound generators still gate themselves
 `soundManager.enabledProperty` being `true` doesn't guarantee a given `SoundClip` or `PitchedPopGenerator` actually plays — each `SoundGenerator` computes its own `fullyEnabledProperty` from `soundManager.enabledProperty` **and** its own `enabledProperty`, sonification level, associated-view-node visibility, and whether the sim is mid-reset or setting PhET-iO state. See [How tambo's Sound Generation Fits Together](/api/tambo/sound-generation-guide) for how these layers compose.

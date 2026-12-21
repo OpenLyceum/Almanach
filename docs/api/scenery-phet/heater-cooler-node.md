@@ -22,6 +22,7 @@ There is no `HeatCoolControl` export in `scenerystack/scenery-phet` — the real
 ```ts
 import { HeaterCoolerNode } from 'scenerystack/scenery-phet';
 import { NumberProperty } from 'scenerystack/axon';
+import { Range } from 'scenerystack/dot';
 ```
 
 ## A minimal example

@@ -51,12 +51,13 @@ new ProtractorNode( providedOptions?: ProtractorNodeOptions )
 | --- | --- | --- |
 | `angle` | `0` | Initial value (in radians) used to seed `angleProperty` |
 | `rotatable` | `false` | If `true`, adds an outer-ring hit target the user can drag to rotate the protractor; if `false`, the protractor is a static, non-interactive image |
+| `cursor` | `'pointer'` | Standard `Node` option, defaulted by `ProtractorNode` |
 
 ## Public API
 
 | Member | Description |
 | --- | --- |
-| `angleProperty` | `Property<number>` — the protractor's current rotation, in radians. Read it to know the current angle; when `rotatable` is `true`, dragging the outer ring also writes to it |
+| `angleProperty` | `Property<number>` — the protractor's current rotation, in radians. Read it to know the current angle; when `rotatable` is `true`, dragging the outer ring writes to it and setting it rotates the Node (when `rotatable` is `false`, nothing is linked to it, so setting it has no visual effect) |
 | `reset()` | Resets `angleProperty` to its initial value |
 | `ProtractorNode.createIcon( options )` (static) | Returns a plain `Image` of the protractor artwork, for use in toolboxes or checkboxes, independent of any live instance |
 

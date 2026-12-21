@@ -34,12 +34,13 @@ countProperty.value = 1;
 summaryStringProperty.value; // '1 item remaining'
 ```
 
-Structurally, `DerivedStringProperty` takes the exact same `dependencies` and `derivation` constructor arguments as `DerivedProperty` — it's `DerivedProperty` with `T` pinned to a string subtype, plus two default options applied for you:
+Structurally, `DerivedStringProperty` takes the exact same `dependencies` and `derivation` constructor arguments as `DerivedProperty` — it's `DerivedProperty` with `T` pinned to a string subtype, plus three default options applied for you:
 
 | Default | Value | Why |
 | --- | --- | --- |
 | `phetioValueType` | `StringIO` | So you don't have to specify it yourself every time |
 | `phetioFeatured` | `true` | Translated/derived strings are treated as PhET-iO-featured by default (override if this is an internal, non-featured string) |
+| `tandemNameSuffix` | `'StringProperty'` | Tandem names must end in `StringProperty` (change only with caution) |
 
 ## When to reach for this vs. `PatternStringProperty`
 

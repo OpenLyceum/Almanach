@@ -33,7 +33,7 @@ const incrementButton = new RectangularPushButton( {
 } );
 
 const decrementButton = new RectangularPushButton( {
-  content: new MinusNode(),
+  content: new MinusNode( {} ), // unlike PlusNode, MinusNode's options argument is required
   listener: () => model.decrement()
 } );
 ```

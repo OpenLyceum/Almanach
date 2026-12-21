@@ -26,6 +26,9 @@ import { vibrationManager, VibrationPatterns, Intensity } from 'scenerystack/tap
 ## A minimal example
 
 ```ts
+// Once at startup (simVisibleProperty / simActiveProperty: your own TReadOnlyProperty<boolean>s):
+vibrationManager.initialize( simVisibleProperty, simActiveProperty );
+
 // Somewhere in your framework's step/animation-frame loop:
 vibrationManager.step( dt ); // dt in seconds
 
@@ -47,7 +50,7 @@ vibrationManager.setVibrationIntensity( Intensity.LOW );
 
 | Member | Description |
 | --- | --- |
-| `initialize( simVisibleProperty, simActiveProperty )` | Wires up internal listeners so vibration stops automatically when the sim becomes invisible/inactive; intended to be called once by the hosting framework, not per-use |
+| `initialize( simVisibleProperty, simActiveProperty )` | Wires up the internal listener that actually calls `navigator.vibrate()` when the vibrating state or intensity changes, so call it once before vibrating; nothing in `scenerystack@3.0.0` (including joist) calls it for you. It also links the two Properties intending to stop vibration when the sim is hidden/inactive, though in 3.0.0 the code calls `stopVibrate()` when the sim is visible *and* active (the opposite of its own comment) |
 | `startVibrate( pattern )` | Starts a repeating vibration described by `pattern` — an array of millisecond on/off durations (even indices are "on") that repeats indefinitely until `stopVibrate()` is called. Falls back to continuous vibration if `pattern` is falsy |
 | `startTimedVibrate( time, pattern )` | Like `startVibrate`, but automatically calls `stopVibrate()` once `time` milliseconds have elapsed |
 | `startRepeatingVibrationPattern( pattern )` | An alternate, more experimental path (noted as such in source) that expands `pattern` into a long repeated sequence and hands it to `navigator.vibrate()` directly, rather than driving the motor via `step()` |

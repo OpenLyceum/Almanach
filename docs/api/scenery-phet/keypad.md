@@ -99,7 +99,7 @@ new NumberAccumulator( providedOptions?: NumberAccumulatorOptions )
 | Option | Default | Effect |
 | --- | --- | --- |
 | `maxDigitsRightOfMantissa` | `0` | Maximum digits allowed after the decimal point (`0` effectively disallows a fractional part) |
-| `maxDigits` | `Number.MAX_SAFE_INTEGER`'s digit count | Maximum total digits allowed (left + right of the decimal point) |
+| `maxDigits` | `15` (one less than `Number.MAX_SAFE_INTEGER`'s digit count; also the asserted upper bound) | Maximum total digits allowed (left + right of the decimal point) |
 
 It exposes the same `stringProperty` / `valueProperty` pair that `Keypad` re-exposes at the top level, and automatically strips a leading zero once a second digit is typed (so `0` → `5` becomes `5`, not `05`).
 
@@ -113,7 +113,7 @@ It exposes the same `stringProperty` / `valueProperty` pair that `Keypad` re-exp
 | `handleKeyPressed( keyID: KeyIDValue )` | *(abstract)* — subclasses must implement how a new key mutates the accumulated sequence |
 | `stringProperty` / `valueProperty` | *(abstract)* — subclasses must supply these as derived views over `accumulatedKeysProperty` |
 | `clearOnNextKeyPress` (getter/setter) | Same "clear on next key" behavior `Keypad.setClearOnNextKeyPress()` delegates to |
-| `handleClearOnNextKeyPress( keyID )` *(protected)* | Helper subclasses call at the top of `handleKeyPressed()` to honor the clear-on-next-press flag uniformly |
+| `handleClearOnNextKeyPress( keyID )` *(protected)* | Helper subclasses call at the top of `handleKeyPressed()` to honor the clear-on-next-press flag uniformly; returns the proposed starting key array (a copy of the current keys, or `[]` if clearing) |
 | `validateKeys( proposedKeys )` / `updateKeys( proposedKeys )` *(protected)* | Runs the constructor-supplied validator functions against a proposed new sequence, and commits it if valid |
 
 ::: tip Build a validator list, don't override validation logic directly

@@ -60,7 +60,7 @@ new SoundClip( wrappedAudioBuffer: WrappedAudioBuffer, providedOptions?: SoundCl
 | `loop` | `false` | Whether the clip wraps around and repeats, rather than playing once |
 | `trimSilence` | `true` | Detects and skips leading/trailing silence in the audio buffer when playing/looping |
 | `initialPlaybackRate` | `1` | Multiplier on playback speed (and pitch) — `0.5` is an octave down, `2` is an octave up |
-| `initiateWhenDisabled` | `false` | If `true`, a one-shot sound already in flight can still start even while the generator isn't fully enabled (ignored for loops) |
+| `initiateWhenDisabled` | `false` | If `true`, `play()` starts a one-shot sound even while the generator isn't fully enabled, so the tail of a long sound is heard if sound is re-enabled right away (ignored for loops) |
 | `rateChangesAffectPlayingSounds` | `true` | Whether `setPlaybackRate()` retunes buffers that are already playing, or only future plays |
 | `initialOutputLevel`, `sonificationLevel`, `associatedViewNode`, `enabledDuringReset`, ... | — | Inherited from the base `SoundGenerator` — see [How tambo's Sound Generation Fits Together](/api/tambo/sound-generation-guide) |
 
@@ -68,12 +68,12 @@ new SoundClip( wrappedAudioBuffer: WrappedAudioBuffer, providedOptions?: SoundCl
 
 | Method | Effect |
 | --- | --- |
-| `play( delay = 0 )` | Starts playback (after an optional delay, in seconds). If the shared `AudioContext` is still `suspended`, the call is deferred and fired once it resumes |
+| `play( delay = 0 )` | Starts playback (after an optional delay, in seconds). If the shared `AudioContext` is still `suspended`, the call is deferred and fired once it resumes (loops always; one-shots only if the context resumes within 0.2 s of the request) |
 | `stop( delay = 0.1 )` | Fades out and stops all currently-playing instances of this clip; the delay avoids audible clicks |
-| `setPlaybackRate( rate, timeConstant? )` / `getPlaybackRate()` / `.playbackRate` | Get/set the playback-rate multiplier |
+| `setPlaybackRate( rate, timeConstant? )` / `getPlaybackRate()` / `.playbackRate` | Set (via the method only) / get the playback-rate multiplier; `.playbackRate` is a read-only getter |
 | `get isPlaying` / `isPlayingProperty` | Whether the clip currently has an active buffer source |
 | `getNumberOfPlayingInstances()` | How many overlapping instances of this clip are currently sounding — useful for capping concurrent plays |
 
 ::: tip One-shots are cut off when the generator becomes disabled
-A non-looping `SoundClip` calls `this.stop()` automatically whenever `fullyEnabledProperty` transitions to `false` (e.g. sound gets globally disabled mid-playback) — unless `initiateWhenDisabled` changes the calculus for newly-started sounds. Loops are never auto-stopped this way; you're expected to call `stop()` yourself when the looping condition ends.
+A non-looping `SoundClip` calls `this.stop()` automatically whenever `fullyEnabledProperty` transitions to `false` (e.g. sound gets globally disabled mid-playback) — `initiateWhenDisabled` only affects whether new one-shots can *start* while disabled, not this auto-stop. Loops are never auto-stopped this way; you're expected to call `stop()` yourself when the looping condition ends.
 :::

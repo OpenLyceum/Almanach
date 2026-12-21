@@ -59,7 +59,7 @@ If `alignBounds` isn't provided, `AlignBox` sizes itself to fit the content plus
 | `getContent()` / `.content` | Returns the wrapped content `Node` |
 | `setAlignBounds( bounds )` | Updates the bounds content is aligned within |
 | `invalidateAlignment()` | Forces an immediate re-layout — useful when content changed in a way that doesn't automatically trigger it |
-| `getContentBounds()` | Returns the content's current bounds within the alignment frame |
+| `getContentBounds()` | Returns the content's current bounds expanded by the margins |
 | `dispose()` | Releases the box's internal listeners on the content and any `alignBoundsProperty`/`group` |
 
 ::: tip `sizable` defaults to `false`

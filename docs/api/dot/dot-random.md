@@ -15,7 +15,7 @@ sourceRefs:
 
 # dotRandom
 
-`dotRandom` (from `scenerystack/dot`) is a single, shared instance of [`Random`](/api/dot/random) that every part of a SceneryStack simulation should use for pseudo-randomness, rather than calling `Math.random()` directly or constructing a private `new Random()`. It's created once, seeded from the `randomSeed` PhET-iO query parameter when running under PhET-iO (falling back to an unpredictable seed otherwise), and then reused everywhere.
+`dotRandom` (from `scenerystack/dot`) is a single, shared instance of [`Random`](/api/dot/random) that every part of a SceneryStack simulation should use for pseudo-randomness, rather than calling `Math.random()` directly or constructing a private `new Random()`. It's created once, seeded from the `randomSeed` query parameter (`phet.chipper.queryParameters.randomSeed`, whose default is itself a `Math.random()` value, so runs are unpredictable unless a seed is supplied), and then reused everywhere.
 
 ```ts
 import { dotRandom } from 'scenerystack/dot';

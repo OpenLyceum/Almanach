@@ -21,6 +21,7 @@ sourceRefs:
 
 ```ts
 import { ResetAllButton } from 'scenerystack/scenery-phet';
+import { ScreenView } from 'scenerystack/sim';
 ```
 
 ## A minimal example
@@ -40,6 +41,11 @@ class MyScreenView extends ScreenView {
     } );
     this.addChild( resetAllButton );
   }
+
+  // ScreenView has no reset() of its own; define one for view-only state.
+  public reset(): void {
+    // ...
+  }
 }
 ```
 
@@ -54,6 +60,7 @@ class MyScreenView extends ScreenView {
 | `listener` | — | Callback fired when the button is pressed; this is where you call `model.reset()` |
 | `radius` | `SceneryPhetConstants.DEFAULT_BUTTON_RADIUS` | Button radius |
 | `interruptScreenViewInput` | `true` | Interrupts any in-progress input (drags, etc.) on ancestor `ScreenView`s before resetting |
+| `phetioRestoreScreenStateOnReset` | `true` | In PhET-iO builds, restores the screen to its last saved PhET-iO state after the reset finishes |
 | `baseColor` | `PhetColorScheme.RESET_ALL_BUTTON_BASE_COLOR` | The standard PhET orange |
 | `touchAreaDilation` | `5.2` | Tuned touch-area expansion — avoid overriding lightly |
 

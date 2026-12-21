@@ -36,7 +36,7 @@ volumeProperty.value = 1.5; // throws an assertion error in dev builds: outside 
 
 | Option | Effect |
 | --- | --- |
-| `range` | A `Range` (or a `Property<Range>` for a dynamic range) that values are validated against |
+| `range` | A `Range` (or a `Property<Range>` for a dynamic range) that values are validated against; defaults to `Range.EVERYTHING` (exported as `DEFAULT_RANGE`) |
 | `numberType` | `'FloatingPoint'` (default) or `'Integer'` — `'Integer'` adds a validator requiring `value % 1 === 0` |
 | `rangePropertyOptions` | Options forwarded to the internally-created `rangeProperty`, ignored if you passed a `Property<Range>` for `range` |
 

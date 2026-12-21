@@ -57,7 +57,7 @@ const linkText = new RichText(
 | `nodes` | A `Record<string, Node>` of Nodes to splice in for `<node id="...">` tags |
 | `tags` | A `Record<string, (node: Node) => Node>` for custom wrapping tags, e.g. `<blur>...</blur>` |
 | `align` | `'left'`, `'center'`, or `'right'` alignment across wrapped lines |
-| `lineWrap` | Maximum line width (in local coordinates) before wrapping; `null` disables wrapping |
+| `lineWrap` | Maximum line width (in local coordinates) before wrapping; `'stretch'` wraps to the preferred width given by a parent layout container; `null` disables wrapping |
 | `leading` | Extra vertical spacing between wrapped lines |
 | `subScale`, `subXSpacing`, `subYOffset`, `supScale`, `supXSpacing`, `supYOffset` | Fine-tune subscript/superscript sizing and placement |
 | `underlineLineWidth`, `underlineHeightScale`, `strikethroughLineWidth`, `strikethroughHeightScale` | Fine-tune `<u>`/`<s>` rendering |

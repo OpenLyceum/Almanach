@@ -76,7 +76,7 @@ const handSoapImageProperty = new LocalizedImageProperty( 'handSoap', {
 
 ## The Preferences "Localization" UI
 
-Three joist classes build the panels a sim's Preferences dialog shows for these two Properties — you rarely construct them directly (they're wired up automatically when `PreferencesModel`'s `localizationOptions` are configured), but you'll encounter them reading Preferences internals:
+Three joist classes build the panels a sim's Preferences dialog shows for these two Properties — you rarely construct them directly (they're wired up automatically by the Localization tab's `LocalizationPreferencesPanel`, driven by `PreferencesModel`'s `localizationOptions`), but you'll encounter them reading Preferences internals:
 
 | Class | Role |
 | --- | --- |
@@ -85,7 +85,7 @@ Three joist classes build the panels a sim's Preferences dialog shows for these 
 | `LocalePanel` | A `Panel` laying out one `LanguageSelectionNode` per entry in `localeProperty.availableRuntimeLocales`, in a `GridBox` — the full language picker shown in Preferences > Localization |
 
 ```ts
-// Roughly what PreferencesModel builds internally when includeLocalePanel is true:
+// Roughly what LocalizationPreferencesPanel builds internally when supportsDynamicLocale and includeLocalePanel are both true:
 const localePanel = new LocalePanel( localeProperty );
 ```
 

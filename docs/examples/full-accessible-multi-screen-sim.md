@@ -107,7 +107,11 @@ export default class BallNode extends Voicing( Circle ) {
       positionProperty: model.positionProperty,
       dragBoundsProperty: model.dragBoundsProperty,
       end: () => {
-        if ( !model.dragBoundsProperty.value.containsPoint( model.positionProperty.value ) ) {
+        // dragBoundsProperty clamps the position INTO the bounds, so "reached" means "on the edge".
+        const bounds = model.dragBoundsProperty.value;
+        const position = model.positionProperty.value;
+        if ( position.x === bounds.minX || position.x === bounds.maxX ||
+             position.y === bounds.minY || position.y === bounds.maxY ) {
           // Announced immediately, regardless of where focus currently is —
           // see /accessibility/describing-dynamic-state
           this.addAccessibleResponse( 'Boundary reached.' );

@@ -48,7 +48,7 @@ screenView.addChild( backgroundNode );
 `OutsideBackgroundNode` has no options object — every parameter is positional, and colors can only be customized by building `SkyNode`/`GroundNode` yourself instead of using the composite:
 
 ```ts
-const sky = new SkyNode( 0, -300, 800, 300, 150, {
+const sky = new SkyNode( 0, -300, 800, 300, -150, {
   topColor: 'midnightblue',
   bottomColor: 'skyblue'
 } );
@@ -60,14 +60,14 @@ const ground = new GroundNode( 0, 0, 800, 200, 100 );
 | Class | Constructor |
 | --- | --- |
 | `GradientBackgroundNode` | `( x, y, width, height, color1: TColor, color2: TColor, y1: number, y2: number )` — plain two-stop vertical gradient between `y1` and `y2` |
-| `SkyNode` | `( x, y, width, height, gradientEndHeight: number, providedOptions?: SkyNodeOptions )` |
-| `GroundNode` | `( x, y, width, height, gradientEndDepth: number, providedOptions?: GroundNodeOptions )` |
+| `SkyNode` | `( x, y, width, height, gradientEndHeight: number, providedOptions?: SkyNodeOptions )` — `gradientEndHeight` is an absolute y coordinate |
+| `GroundNode` | `( x, y, width, height, gradientEndDepth: number, providedOptions?: GroundNodeOptions )` — `gradientEndDepth` is an absolute y coordinate |
 | `OutsideBackgroundNode` | `( centerX, centerY, width, skyHeight, groundDepth )` — no options |
 
 `SkyNodeOptions` and `GroundNodeOptions` are both just `{ topColor?: TColor; bottomColor?: TColor }` — `SkyNode` defaults to a blue-to-pale-blue gradient, `GroundNode` to a green-to-darker-green one.
 
 ::: tip `gradientEndHeight` / `gradientEndDepth` control gradient extent, not visual extent
-For `SkyNode`, the rectangle always spans the full `height` you pass, but the gradient itself only transitions over `gradientEndHeight` (from the bottom of the sky, going up) — past that point the color is solid `topColor`. `GroundNode` works the same way in reverse. `OutsideBackgroundNode` passes half of `skyHeight`/`groundDepth` for these, giving a gradient that fades out before reaching the horizon on one side and before reaching the far edge on the other.
+Both are absolute y coordinates, not lengths. For `SkyNode`, the rectangle always spans the full `height` you pass, but the gradient runs from `topColor` at the top edge (`y`) to `bottomColor` at `gradientEndHeight` — below that y the color is solid `bottomColor`. `GroundNode` works the same way in reverse: `topColor` at `y`, `bottomColor` at `gradientEndDepth`, solid `bottomColor` beyond. `OutsideBackgroundNode` passes `skyHeight / 2` for the sky and `centerY + groundDepth / 2` for the ground.
 :::
 
 ## BackgroundNode
@@ -100,13 +100,15 @@ const labelWithBackground = new BackgroundNode( label, {
 const fadingPanel = new GradientRectangle( {
   rectWidth: 200,
   rectHeight: 100,
-  fill: 'white',
-  margin: 20,       // all four sides fade over a 20px band
-  roundMargins: true
+  fill: 'white'
 } );
+fadingPanel.margin = 20; // all four sides fade over a 20px band
+fadingPanel.roundMargins = true;
 ```
 
 ### `GradientRectangle` options
+
+These are registered as Node mutator keys (so they work at runtime in the options object), but `GradientRectangleOptions` is just `RectangleOptions` and does not declare them — in TypeScript, set them through the matching setters after construction, as above.
 
 | Option | Default | Effect |
 | --- | --- | --- |

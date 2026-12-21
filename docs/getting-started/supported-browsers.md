@@ -42,8 +42,8 @@ if ( platform.safari ) {
 | --- | --- |
 | `platform.safari` | Any Safari, including mobile (`platform.mobileSafari`) |
 | `platform.firefox` | Firefox, desktop or mobile |
-| `platform.chromium` | Chrome/Chromium-based browsers (excludes Edge) |
-| `platform.edge` | Chromium-based Edge |
+| `platform.chromium` | Chrome/Chromium-based browsers, including Chromium-based Edge (only legacy EdgeHTML Edge is excluded) |
+| `platform.edge` | Legacy (EdgeHTML) Edge only — it matches the old `Edge/` user-agent token; Chromium-based Edge reports `Edg/` and is detected as `platform.chromium` |
 | `platform.android` | Android's WebView/browser |
 | `platform.ie` | Internet Explorer (present for detection only — not a supported target) |
 
@@ -60,7 +60,7 @@ const heavyNode = new Node( {
 ```
 
 ::: tip Don't force a renderer unless you've measured a problem
-The historical `platform.firefox` example in scenery's own source (`if (platform.firefox) { node.renderer = 'canvas'; }`) is a workaround for a specific old performance issue, not a general pattern. Leave `renderer` unset by default; only pin it after profiling shows a specific subtree needs a specific backend.
+The `platform.firefox` example in `phet-core`'s `platform.ts` doc comment (`if (platform.firefox) { node.renderer = 'canvas'; }`) is only an illustration of the detection API, not a general pattern. Leave `renderer` unset by default; only pin it after profiling shows a specific subtree needs a specific backend.
 :::
 
 ## Where to go next

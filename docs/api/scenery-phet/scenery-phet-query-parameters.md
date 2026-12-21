@@ -35,8 +35,8 @@ sceneryPhetQueryParameters.fontFamily;      // string, defaults to 'Arial'
 | `backgroundColor` | `string` | `'white'` | Any CSS color format (`'green'`, `'ff8c00'`, `'rgb(255,0,255)'`) |
 | `fontFamily` | `string` | `'Arial'` | Any CSS `font-family`-compatible string |
 
-::: warning This is `scenery-phet`'s internal demo-application schema, not a general sim query-parameter API
-The source file's own doc comment labels these "Query parameters for the scenery-phet demo application" — the small internal gallery app used to visually exercise every `scenery-phet` component during development. They control that demo app's own screen background and font, not anything about how `scenery-phet` components behave inside a real simulation. If you're looking for a real sim's own query-parameter conventions, see the [Query Parameters Pattern](/patterns/query-parameters-pattern) and [`QueryStringMachine.getAll`](/api/query-string-machine/query-string-machine-getall) instead — most libraries define their own `<library>QueryParameters` module the same way this one does, but this specific instance isn't meant to be read by application code.
+::: warning Mostly `scenery-phet`'s internal demo-application schema, but `fontFamily` reaches every sim
+The source file's own doc comment labels these "Query parameters for the scenery-phet demo application" — the small internal gallery app used to visually exercise every `scenery-phet` component during development. `backgroundColor` is only read by that demo app. `fontFamily`, however, is read by [`PhetFont`](/api/scenery-phet/phet-font) as its default `family`, so `?fontFamily=...` changes the default font of every `PhetFont` in a real simulation too. If you're looking for a real sim's own query-parameter conventions, see the [Query Parameters Pattern](/patterns/query-parameters-pattern) and [`QueryStringMachine.getAll`](/api/query-string-machine/query-string-machine-getall) instead — most libraries define their own `<library>QueryParameters` module the same way this one does, and application code rarely needs to read this one directly.
 :::
 
 ## isResettingAllProperty

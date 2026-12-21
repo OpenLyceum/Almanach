@@ -19,19 +19,19 @@ sourceRefs:
 
 # Subpath
 
-`Subpath` (from `scenerystack/kite`) holds one connected, ordered run of [`Segment`](/api/kite/shape)s — the layer between individual segments and a whole [`Shape`](/api/kite/shape). Every `Shape` is really just an array of these: `shape.subpaths` is a `Subpath[]`, and each call to `moveTo()` on a `Shape` starts a new one. A single `moveTo().lineTo().lineTo()` traces one `Subpath`; calling `moveTo()` again (or drawing a shape with multiple disconnected pieces, like the two loops of a letter "B") starts another.
+`Subpath` (from `scenerystack/kite`) holds one connected, ordered run of [`Segment`](/api/kite/shape)s — the layer between individual segments and a whole [`Shape`](/api/kite/shape). Every `Shape` is really just an array of these: `shape.subpaths` is a `Subpath[]`, and each call to `moveTo()` on a `Shape` starts a new one (as does `close()`, which begins an empty subpath at the closed subpath's first point). A single `moveTo().lineTo().lineTo()` traces one `Subpath`; calling `moveTo()` again (or drawing a shape with multiple disconnected pieces, like the two loops of a letter "B") starts another.
 
 ```ts
 import { Shape } from 'scenerystack/kite';
 
 const shape = new Shape()
   .moveTo( 0, 0 ).lineTo( 100, 0 ).lineTo( 50, 80 ).close()   // subpath 0: a triangle
-  .moveTo( 200, 0 ).lineTo( 300, 0 );                          // subpath 1: an open line
+  .moveTo( 200, 0 ).lineTo( 300, 0 );                          // subpath 2: an open line
 
-shape.subpaths.length;          // 2
+shape.subpaths.length;          // 3 - Shape.close() also starts a new (empty, non-drawable) subpath 1 at the start point
 shape.subpaths[ 0 ].closed;     // true  - closed with .close()
 shape.subpaths[ 0 ].segments;   // the 3 Line segments making up the triangle
-shape.subpaths[ 1 ].closed;     // false - never closed
+shape.subpaths[ 2 ].closed;     // false - never closed
 ```
 
 ::: tip A `Subpath` being `closed` isn't the same as its first and last points coinciding

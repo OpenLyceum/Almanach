@@ -34,12 +34,12 @@ FocusManager.pdomFocus = null;
 
 ## Static members
 
-`pdomFocus` is a **static** accessor, because the DOM itself only allows one focused element at a time — it wouldn't make sense per-Display.
+`pdomFocus` is a **static** accessor (backed by the module-level `pdomFocusProperty`), because the DOM itself only allows one focused element at a time — it wouldn't make sense per-Display.
 
 | Member | Effect |
 | --- | --- |
 | `FocusManager.pdomFocus` | Static get/set `Focus \| null` — the `Focus` (a `Display` + `Trail` pair) whose Node currently has DOM/keyboard focus. Setting it to `null` blurs the active element |
-| `FocusManager.pdomFocusProperty` | Static `Property<Focus \| null>` mirroring `pdomFocus`, for listening to focus changes rather than polling |
+| `pdomFocusProperty` | Not a `FocusManager` static — a separate module-level `Property<Focus \| null>` exported from `scenerystack/scenery` that backs `pdomFocus`; link to it to listen for focus changes rather than polling (don't set it directly — set `FocusManager.pdomFocus`) |
 | `FocusManager.windowHasFocusProperty` | Static `TReadOnlyProperty<boolean>` — whether the browser window itself currently has focus (useful for pausing global keyboard listeners when the tab is backgrounded) |
 | `FocusManager.attachToWindow()` / `detachFromWindow()` | Static — wires/unwires the window `focus`/`blur` listeners behind `windowHasFocusProperty`; called for you when a `Display` initializes events |
 

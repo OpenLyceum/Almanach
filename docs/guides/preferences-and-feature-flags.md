@@ -54,7 +54,7 @@ onReadyToLaunch( () => {
 | `inputOptions` | Alternative input customization (e.g. gesture control settings) |
 | `localizationOptions` | Locale switching, region-and-culture selection |
 
-If none of these `Options` are supplied, the corresponding Preferences tab simply doesn't appear — the dialog only shows tabs relevant to what the simulation actually supports, so passing an empty `new PreferencesModel()` (the `Sim` default) yields a minimal dialog.
+The dialog only shows tabs for features the simulation actually supports. Omitted `supports*` flags are not simply `false`: most default from the corresponding feature query parameters (`?supportsSound`, `?supportsVoicing`, `?supportsInteractiveHighlights`, `?supportsGestureControl`, `?supportsDynamicLocale`, whose defaults come from `init()`), while `supportsProjectorMode` defaults to `false`. An empty `new PreferencesModel()` (what `Sim` creates when no `preferencesModel` is passed) therefore yields a minimal dialog only when `init()` enables none of those features.
 
 ::: warning `audioOptions.supportsSound` does not unmute playback
 `supportsSound` on `PreferencesModel` initializes tambo and shows Audio preferences. The navigation-bar speaker and `soundManager.enabledProperty` start from the `?supportsSound` query parameter, whose default comes from `init({ supportsSound: true })` in `src/init.ts`. Set both flags to the same value. `audioOptions` alone leaves every clip muted and disables the speaker button; `init()` alone does initialize tambo, because this option defaults from that query parameter, but declare it in `audioOptions` too so the two sites cannot drift. A sim with no sound sets neither. See [Working with Sound](/guides/working-with-sound).
@@ -76,7 +76,7 @@ Simulation-specific flags follow the same pattern using `QueryStringMachine` (fr
 import { QueryStringMachine } from 'scenerystack/query-string-machine';
 
 const myQueryParameters = QueryStringMachine.getAll( {
-  // ?showAnswers=true
+  // ?showAnswers (a 'flag' takes no value; use type 'boolean' for ?x=true/false)
   showAnswers: {
     type: 'flag'
   },

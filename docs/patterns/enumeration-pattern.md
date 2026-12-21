@@ -47,7 +47,7 @@ intensityProperty.link( intensity => {
 } );
 
 intensityProperty.value = Intensity.HIGH; // fine
-// intensityProperty.value = 'HIGH';      // compile-time AND runtime error - not an Intensity instance
+// intensityProperty.value = 'HIGH';      // compile-time error, plus a runtime assertion with ?ea - not an Intensity instance
 ```
 
 Branch on values with `===` or `switch`, exactly like you would with a real enum:
@@ -67,10 +67,10 @@ function describe( intensity: Intensity ): string {
 | | `'high' \| 'low'` string union | `EnumerationValue` + `Enumeration` |
 | --- | --- | --- |
 | Compile-time safety | Yes | Yes |
-| Runtime validation (typo / bad external write) | None | `EnumerationProperty` throws if the value isn't a member |
+| Runtime validation (typo / bad external write) | None | `EnumerationProperty` asserts if the value isn't a member (when assertions are enabled, e.g. `?ea`) |
 | Iterating all values | Requires a separately-maintained array | `Intensity.enumeration.values` (in declaration order) |
 | Stable object identity for `===` / `switch` | Strings only | Real instances |
 
 ::: tip Declare `enumeration` last, and never construct new instances elsewhere
-`Enumeration`'s constructor walks the class's static properties to find every `Intensity` instance, so `public static readonly enumeration = new Enumeration( Intensity )` must be the last static field in the class. `EnumerationValue`'s constructor also seals the class after construction — attempting `new Intensity()` from outside the class body throws, which is what guarantees `Intensity.HIGH` and `Intensity.LOW` are the only two instances that will ever exist.
+`Enumeration`'s constructor walks the class's static properties to find every `Intensity` instance, so `public static readonly enumeration = new Enumeration( Intensity )` must be the last static field in the class. Constructing the `Enumeration` also seals the class — attempting `new Intensity()` afterwards fails an `affirm` check in `EnumerationValue`'s constructor (active when assertions are enabled), which is what guarantees `Intensity.HIGH` and `Intensity.LOW` are the only two instances that will ever exist.
 :::
