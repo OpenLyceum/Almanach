@@ -25347,7 +25347,35 @@ class CountDisplay extends Voicing( Node ) {
 | `voicingSpeakContextResponse( options? )` | The context response |
 | `voicingSpeakHintResponse( options? )` | The hint response |
 
-Each speak call still respects the user's response-category preferences (via `responseCollector`) — if the user has disabled hints, `voicingHintResponse` content is silently skipped even when included.
+Each speak call still respects the user's response-category preferences (via `responseCollector`) — if the user has disabled hints, `voicingHintResponse` content is silently skipped even when included. Those preferences are the **Sim Voicing Options** checkboxes (Object Details, Surrounding Context Changes, Helpful Hints) that Joist adds to Preferences → Audio when `audioOptions.supportsVoicing` is `true`; a sim does not build its own.
+
+Don't push text onto `voicingUtteranceQueue` yourself. That queue sits below `responseCollector`, so a direct `addToBack` speaks even when the user has turned that category off, and even while the node is invisible.
+
+## What speaks without extra code
+
+| Source | PDOM | Voicing |
+| --- | --- | --- |
+| sun `Checkbox`, `ToggleSwitch`, `AccordionBox`, push buttons with `accessibleContextResponse*` | yes | yes, on user input |
+| `accessibleName` on sun controls | yes | copied to `voicingNameResponse` (`Voicing.BASIC_ACCESSIBLE_NAME_BEHAVIOR`) |
+| `ScreenSummaryContent` regions | screen summary | Voicing toolbar Overview / Details / Hint |
+| `addAccessibleResponse` / `addAccessibleContextResponse` / `addAccessibleHelpResponse` | yes | **no** |
+| slider `pdomCreateContextResponseAlert` | yes | **no** (the slider speaks `voicingObjectResponse` when a drag ends) |
+| a plain `Node` with `focusable: true` | yes | **no** (compose `Voicing`) |
+
+So a sim-level event (a collision, a preset, a mode change) needs both calls, made from one helper on a node that composes `Voicing`:
+
+```ts
+alertNode.addAccessibleContextResponse( presetAppliedStringProperty );
+alertNode.voicingSpeakContextResponse( { contextResponse: presetAppliedStringProperty } );
+```
+
+And a sun control that already declares `accessibleContextResponse*` needs neither: adding a `lazyLink` that speaks the same text makes it speak twice, and also on Reset All.
+
+For a custom focusable node, pass `accessibleNameBehavior: Voicing.BASIC_ACCESSIBLE_NAME_BEHAVIOR` so the `accessibleName` doubles as the voicing name, instead of setting both to the same string.
+
+Voicing is English-only in the Preferences dialog: with a runtime locale picker, the Voicing switch is disabled outside English.
+
+OpenLyceum's fleet rules for opted-in sims are in [Baton's ACCESSIBILITY.md](https://github.com/OpenLyceum/Baton/blob/main/ACCESSIBILITY.md#voicing-opt-in).
 
 ## Voicing vs. the PDOM
 
