@@ -25,12 +25,12 @@
     "coverage:status": "node scripts/coverage-status.ts"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "gray-matter": "^4.0.3",
-    "playwright": "^1.62.1",
+    "playwright": "^1.66.1",
     "scenerystack": "3.0.0",
     "typescript": "^7.1.2",
-    "vitepress": "^2.0.0-alpha.20"
+    "vitepress": "^2.0.0-alpha.21"
   },
   "overrides": {
     "lodash": "^4.18.0",
